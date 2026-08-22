@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:taskflow/core/auth/authorization_service.dart';
 import 'package:taskflow/domain/entities/entities.dart';
 import 'package:taskflow/domain/repositories/repositories.dart';
 import 'package:taskflow/domain/usecases/usecases.dart';
@@ -8,12 +9,14 @@ class MockAuthRepository extends Mock implements AuthRepository {}
 class MockProjectRepository extends Mock implements ProjectRepository {}
 class MockTaskRepository extends Mock implements TaskRepository {}
 class MockUserRepository extends Mock implements UserRepository {}
+class MockAuthorizationService extends Mock implements AuthorizationService {}
 
 void main() {
   late MockAuthRepository mockAuthRepository;
   late MockProjectRepository mockProjectRepository;
   late MockTaskRepository mockTaskRepository;
   late MockUserRepository mockUserRepository;
+  late MockAuthorizationService mockAuthorizationService;
 
   setUpAll(() {
     registerFallbackValue(Project(
@@ -43,6 +46,7 @@ void main() {
     mockProjectRepository = MockProjectRepository();
     mockTaskRepository = MockTaskRepository();
     mockUserRepository = MockUserRepository();
+    mockAuthorizationService = MockAuthorizationService();
   });
 
   group('Authentication Use Cases', () {
@@ -162,12 +166,25 @@ void main() {
       verify(() => mockProjectRepository.updateProject(project)).called(1);
     });
 
-    test('DeleteProjectUseCase delegates to repository deleteProject', () async {
+    test('DeleteProjectUseCase delegates to repository deleteProject after checks', () async {
+      final project = Project(
+        id: 'p_1',
+        orgId: 'org_1',
+        name: 'Project 1',
+        description: '',
+        taskCount: 0,
+        status: ProjectStatus.active,
+        createdAt: DateTime.now(),
+      );
+      when(() => mockProjectRepository.getProjectById('p_1')).thenAnswer((_) async => project);
+      when(() => mockAuthorizationService.checkProjectDelete('org_1')).thenAnswer((_) async => {});
       when(() => mockProjectRepository.deleteProject('p_1')).thenAnswer((_) async => {});
 
-      final useCase = DeleteProjectUseCase(mockProjectRepository);
+      final useCase = DeleteProjectUseCase(mockProjectRepository, mockAuthorizationService);
       await useCase('p_1');
 
+      verify(() => mockProjectRepository.getProjectById('p_1')).called(1);
+      verify(() => mockAuthorizationService.checkProjectDelete('org_1')).called(1);
       verify(() => mockProjectRepository.deleteProject('p_1')).called(1);
     });
   });
@@ -257,7 +274,7 @@ void main() {
       verify(() => mockTaskRepository.deleteTask('t_1')).called(1);
     });
 
-    test('AssignTaskUseCase delegates to repository assignTask', () async {
+    test('AssignTaskUseCase delegates to repository assignTask after checks', () async {
       final task = Task(
         id: 't_1',
         projectId: 'p_1',
@@ -269,13 +286,47 @@ void main() {
         dueDate: DateTime.now(),
         createdAt: DateTime.now(),
       );
-      when(() => mockTaskRepository.assignTask('t_1', 'user_1'))
-          .thenAnswer((_) async => task);
+      final project = Project(
+        id: 'p_1',
+        orgId: 'org_1',
+        name: 'Project 1',
+        description: '',
+        taskCount: 0,
+        status: ProjectStatus.active,
+        createdAt: DateTime.now(),
+      );
+      final user = User(
+        id: 'user_1',
+        name: 'User 1',
+        email: 'user@test.com',
+        avatarUrl: '',
+      );
 
-      final useCase = AssignTaskUseCase(mockTaskRepository);
+      when(() => mockTaskRepository.getTaskById('t_1')).thenAnswer((_) async => task);
+      when(() => mockProjectRepository.getProjectById('p_1')).thenAnswer((_) async => project);
+      when(() => mockUserRepository.getOrganizationMembers('org_1')).thenAnswer((_) async => [user]);
+      when(() => mockAuthorizationService.checkCrossOrgAssignment(
+        assigneeOrgId: 'org_1',
+        projectOrgId: 'org_1',
+      )).thenAnswer((_) => {});
+      when(() => mockTaskRepository.assignTask('t_1', 'user_1')).thenAnswer((_) async => task);
+
+      final useCase = AssignTaskUseCase(
+        mockTaskRepository,
+        mockProjectRepository,
+        mockUserRepository,
+        mockAuthorizationService,
+      );
       final result = await useCase('t_1', 'user_1');
 
       expect(result.assigneeId, equals('user_1'));
+      verify(() => mockTaskRepository.getTaskById('t_1')).called(1);
+      verify(() => mockProjectRepository.getProjectById('p_1')).called(1);
+      verify(() => mockUserRepository.getOrganizationMembers('org_1')).called(1);
+      verify(() => mockAuthorizationService.checkCrossOrgAssignment(
+        assigneeOrgId: 'org_1',
+        projectOrgId: 'org_1',
+      )).called(1);
       verify(() => mockTaskRepository.assignTask('t_1', 'user_1')).called(1);
     });
 

@@ -427,11 +427,34 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 21 — Authorization
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 21.01 — Current user context (Created clean-architecture service exposing active user's secure metadata)
+  - [x] 21.02 — Admin rule (Asserts current user has org_admin role, otherwise throws AuthorizationException)
+  - [x] 21.03 — Project-delete rule (Requires org_admin role plus user orgId match project orgId)
+  - [x] 21.04 — Member-management rule (Requires org_admin role plus user orgId match member management target orgId)
+  - [x] 21.05 — Cross-org assignment rule (Asserts assignee's orgId matches task project's orgId)
+  - [x] 21.06 — Authorization tests (`test/core/auth/authorization_service_test.dart`)
+- **Key Changes:**
+  - Created [`AuthorizationService`](file:///Users/rishavgautam/Documents/newPro/lib/core/auth/authorization_service.dart) holding core business rule checks and throwing `AuthorizationException` on failures.
+  - Registered `authorizationServiceProvider` in [`lib/core/di/providers.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/providers.dart).
+  - Updated `DeleteProjectUseCase` to assert `checkProjectDelete` before invoking the repository.
+  - Updated `AssignTaskUseCase` to query project and target user's membership to assert cross-org assignment checks.
+  - Created direct unit tests in [`test/core/auth/authorization_service_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/core/auth/authorization_service_test.dart) testing metadata context retrieval, admin rule checks, project delete authorization, member management scope, and cross-org validation.
+  - Updated unit tests in [`test/domain/usecases/usecases_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/domain/usecases/usecases_test.dart) to mock `AuthorizationService` and mock dependencies correctly.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (127/127 tests passed)
+
+---
+
+## Phase 22 — Project State
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 21.01 — Current user context
-  - [ ] 21.02 — Admin rule
-  - [ ] 21.03 — Project-delete rule
-  - [ ] 21.04 — Member-management rule
-  - [ ] 21.05 — Cross-org assignment rule
-  - [ ] 21.06 — Authorization tests
+  - [ ] 22.01 — ProjectListState
+  - [ ] 22.02 — ProjectNotifier
+  - [ ] 22.03 — Load projects
+  - [ ] 22.04 — Refresh projects
+  - [ ] 22.05 — Create project
+  - [ ] 22.06 — Update project
+  - [ ] 22.07 — Delete project

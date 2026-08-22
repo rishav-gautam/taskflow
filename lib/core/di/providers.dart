@@ -3,6 +3,7 @@ import '../../data/datasources/local_cache_data_source.dart';
 import '../../data/datasources/mock_data_source.dart';
 import '../../data/datasources/secure_storage.dart';
 import '../utils/clock.dart';
+import '../auth/authorization_service.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../data/repositories/notification_repository_impl.dart';
 import '../../data/repositories/project_repository_impl.dart';
@@ -23,6 +24,10 @@ final cacheDataSourceProvider = Provider<LocalCacheDataSource>((ref) {
 
 final secureStorageProvider = Provider<SecureStorage>((ref) {
   return SecureStorageImpl();
+});
+
+final authorizationServiceProvider = Provider<AuthorizationService>((ref) {
+  return AuthorizationService(ref.watch(secureStorageProvider));
 });
 
 final clockProvider = Provider<Clock>((ref) {
@@ -94,7 +99,10 @@ final updateProjectUseCaseProvider = Provider<UpdateProjectUseCase>((ref) {
 });
 
 final deleteProjectUseCaseProvider = Provider<DeleteProjectUseCase>((ref) {
-  return DeleteProjectUseCase(ref.watch(projectRepositoryProvider));
+  return DeleteProjectUseCase(
+    ref.watch(projectRepositoryProvider),
+    ref.watch(authorizationServiceProvider),
+  );
 });
 
 final getTasksUseCaseProvider = Provider<GetTasksUseCase>((ref) {
@@ -118,7 +126,12 @@ final deleteTaskUseCaseProvider = Provider<DeleteTaskUseCase>((ref) {
 });
 
 final assignTaskUseCaseProvider = Provider<AssignTaskUseCase>((ref) {
-  return AssignTaskUseCase(ref.watch(taskRepositoryProvider));
+  return AssignTaskUseCase(
+    ref.watch(taskRepositoryProvider),
+    ref.watch(projectRepositoryProvider),
+    ref.watch(userRepositoryProvider),
+    ref.watch(authorizationServiceProvider),
+  );
 });
 
 final unassignTaskUseCaseProvider = Provider<UnassignTaskUseCase>((ref) {
