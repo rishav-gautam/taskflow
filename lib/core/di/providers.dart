@@ -7,6 +7,7 @@ import '../../data/repositories/project_repository_impl.dart';
 import '../../data/repositories/task_repository_impl.dart';
 import '../../data/repositories/user_repository_impl.dart';
 import '../../domain/repositories/repositories.dart';
+import '../../domain/usecases/usecases.dart';
 
 final mockDataSourceProvider = Provider<MockDataSource>((ref) {
   return MockDataSourceImpl();
@@ -39,4 +40,73 @@ final userRepositoryProvider = Provider<UserRepository>((ref) {
 final notificationRepositoryProvider = Provider<NotificationRepository>((ref) {
   final dataSource = ref.watch(mockDataSourceProvider);
   return NotificationRepositoryImpl(dataSource);
+});
+
+// Usecases Providers
+final loginUseCaseProvider = Provider<LoginUseCase>((ref) {
+  return LoginUseCase(ref.watch(authRepositoryProvider));
+});
+
+final logoutUseCaseProvider = Provider<LogoutUseCase>((ref) {
+  return LogoutUseCase(ref.watch(authRepositoryProvider));
+});
+
+final checkSessionUseCaseProvider = Provider<CheckSessionUseCase>((ref) {
+  return CheckSessionUseCase(ref.watch(authRepositoryProvider));
+});
+
+final refreshTokenUseCaseProvider = Provider<RefreshTokenUseCase>((ref) {
+  return RefreshTokenUseCase(ref.watch(authRepositoryProvider));
+});
+
+final getProjectsUseCaseProvider = Provider<GetProjectsUseCase>((ref) {
+  return GetProjectsUseCase(ref.watch(projectRepositoryProvider));
+});
+
+final getProjectUseCaseProvider = Provider<GetProjectUseCase>((ref) {
+  return GetProjectUseCase(ref.watch(projectRepositoryProvider));
+});
+
+final createProjectUseCaseProvider = Provider<CreateProjectUseCase>((ref) {
+  return CreateProjectUseCase(ref.watch(projectRepositoryProvider));
+});
+
+final updateProjectUseCaseProvider = Provider<UpdateProjectUseCase>((ref) {
+  return UpdateProjectUseCase(ref.watch(projectRepositoryProvider));
+});
+
+final deleteProjectUseCaseProvider = Provider<DeleteProjectUseCase>((ref) {
+  return DeleteProjectUseCase(ref.watch(projectRepositoryProvider));
+});
+
+final getTasksUseCaseProvider = Provider<GetTasksUseCase>((ref) {
+  return GetTasksUseCase(ref.watch(taskRepositoryProvider));
+});
+
+final getTaskUseCaseProvider = Provider<GetTaskUseCase>((ref) {
+  return GetTaskUseCase(ref.watch(taskRepositoryProvider));
+});
+
+final createTaskUseCaseProvider = Provider<CreateTaskUseCase>((ref) {
+  return CreateTaskUseCase(ref.watch(taskRepositoryProvider));
+});
+
+final updateTaskUseCaseProvider = Provider<UpdateTaskUseCase>((ref) {
+  return UpdateTaskUseCase(ref.watch(taskRepositoryProvider));
+});
+
+final deleteTaskUseCaseProvider = Provider<DeleteTaskUseCase>((ref) {
+  return DeleteTaskUseCase(ref.watch(taskRepositoryProvider));
+});
+
+final assignTaskUseCaseProvider = Provider<AssignTaskUseCase>((ref) {
+  return AssignTaskUseCase(ref.watch(taskRepositoryProvider));
+});
+
+final unassignTaskUseCaseProvider = Provider<UnassignTaskUseCase>((ref) {
+  return UnassignTaskUseCase(ref.watch(taskRepositoryProvider));
+});
+
+final getOrganizationMembersUseCaseProvider = Provider<GetOrganizationMembersUseCase>((ref) {
+  return GetOrganizationMembersUseCase(ref.watch(userRepositoryProvider));
 });

@@ -254,10 +254,43 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 13 — Use Cases
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 13.01 — LoginUseCase (Handles user authentication)
+  - [x] 13.02 — LogoutUseCase (Clears user session)
+  - [x] 13.03 — CheckSessionUseCase (Verifies active user session)
+  - [x] 13.04 — RefreshTokenUseCase (Retrieves new access token)
+  - [x] 13.05 — GetProjectsUseCase (Retrieves organization-scoped projects)
+  - [x] 13.06 — GetProjectUseCase (Retrieves project by ID)
+  - [x] 13.07 — CreateProjectUseCase (Creates a new project)
+  - [x] 13.08 — UpdateProjectUseCase (Updates project details)
+  - [x] 13.09 — DeleteProjectUseCase (Deletes project and cascade clears tasks)
+  - [x] 13.10 — GetTasksUseCase (Retrieves tasks scoped by project)
+  - [x] 13.11 — GetTaskUseCase (Retrieves task by ID)
+  - [x] 13.12 — CreateTaskUseCase (Creates a new task)
+  - [x] 13.13 — UpdateTaskUseCase (Updates task details)
+  - [x] 13.14 — DeleteTaskUseCase (Deletes a task)
+  - [x] 13.15 — AssignTaskUseCase (Assigns task to organization user)
+  - [x] 13.16 — UnassignTaskUseCase (Removes assignee user from task)
+  - [x] 13.17 — GetOrganizationMembersUseCase (Retrieves users inside organization)
+  - [x] Use Cases tests (`test/domain/usecases/usecases_test.dart`)
+- **Key Changes:**
+  - Created 17 distinct clean architecture UseCase classes under [`lib/domain/usecases/`](file:///Users/rishavgautam/Documents/newPro/lib/domain/usecases/).
+  - Created barrel export [`lib/domain/usecases/usecases.dart`](file:///Users/rishavgautam/Documents/newPro/lib/domain/usecases/usecases.dart).
+  - Exposed all UseCase classes via Riverpod Providers in [`lib/core/di/providers.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/providers.dart).
+  - Added [`test/domain/usecases/usecases_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/domain/usecases/usecases_test.dart) mocking repositories using `mocktail` and verifying delegation behaviors.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (80/80 tests passed)
+
+---
+
+## Phase 14 — Secure Session Storage
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 13.01 — 13.04 Authentication Use Cases (Login, Logout, CheckSession, RefreshToken)
-  - [ ] 13.05 — 13.09 Projects Use Cases (GetProjects, GetProject, CreateProject, UpdateProject, DeleteProject)
-  - [ ] 13.10 — 13.16 Tasks Use Cases (GetTasks, GetTask, CreateTask, UpdateTask, DeleteTask, AssignTask, UnassignTask)
-  - [ ] 13.17 — Users Use Cases (GetOrganizationMembers)
-  - [ ] Use Cases tests
+  - [ ] 14.01 — SecureStorage contract
+  - [ ] 14.02 — FlutterSecureStorage integration
+  - [ ] 14.03 — Write credentials (Access Token, Refresh Token, User ID, Org ID, Role)
+  - [ ] 14.04 — Read credentials
+  - [ ] 14.05 — Clear credentials
+  - [ ] 14.06 — Secure storage tests
