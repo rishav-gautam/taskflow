@@ -159,7 +159,9 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter analyze`: Exit code 0 (No issues found)
   - `flutter test`: Exit code 0 (44/44 tests passed)
 
----## Phase 08 — Auth Repository
+---
+
+## Phase 08 — Auth Repository
 - **Status:** Completed ✅
 - **Micro-phases:**
   - [x] 08.01 — `AuthRepositoryImpl` (Implements login, logout, checkSession, and token refresh)
@@ -232,13 +234,30 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 12 — Riverpod Dependency Injection
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 12.01 — Data-source provider (Returns `MockDataSource` instance)
+  - [x] 12.02 — Cache provider (Returns placeholder `LocalCacheDataSource` instance)
+  - [x] 12.03 — Auth repository provider (Returns `AuthRepositoryImpl` instance)
+  - [x] 12.04 — Project repository provider (Returns `ProjectRepositoryImpl` instance)
+  - [x] 12.05 — Task repository provider (Returns `TaskRepositoryImpl` instance)
+  - [x] 12.06 — User repository provider (Returns `UserRepositoryImpl` instance)
+  - [x] 12.07 — Notification repository provider (Returns `NotificationRepositoryImpl` instance)
+  - [x] 12.08 — Test provider overrides (`test/core/di/providers_test.dart`)
+- **Key Changes:**
+  - Declared all Riverpod providers inside [`lib/core/di/providers.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/providers.dart).
+  - Created [`test/core/di/providers_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/core/di/providers_test.dart) verifying default implementations and testing provider overrides.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (63/63 tests passed)
+
+---
+
+## Phase 13 — Use Cases
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 12.01 — Data-source provider
-  - [ ] 12.02 — Cache provider
-  - [ ] 12.03 — Auth repository provider
-  - [ ] 12.04 — Project repository provider
-  - [ ] 12.05 — Task repository provider
-  - [ ] 12.06 — User repository provider
-  - [ ] 12.07 — Notification repository provider
-  - [ ] 12.08 — Test provider overrides
+  - [ ] 13.01 — 13.04 Authentication Use Cases (Login, Logout, CheckSession, RefreshToken)
+  - [ ] 13.05 — 13.09 Projects Use Cases (GetProjects, GetProject, CreateProject, UpdateProject, DeleteProject)
+  - [ ] 13.10 — 13.16 Tasks Use Cases (GetTasks, GetTask, CreateTask, UpdateTask, DeleteTask, AssignTask, UnassignTask)
+  - [ ] 13.17 — Users Use Cases (GetOrganizationMembers)
+  - [ ] Use Cases tests
