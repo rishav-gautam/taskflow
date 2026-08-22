@@ -182,9 +182,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                           : AppTheme.lightTextSecondary,
                     ),
                     tooltip: 'Edit project',
-                    onPressed: () {
-                      // TODO(phase-26): navigate to edit project screen.
-                    },
+                    onPressed: () => _openEditProject(context, project),
                   ),
                   IconButton(
                     icon: Icon(
@@ -400,6 +398,28 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
         ),
       ],
     );
+  }
+
+  // ── 26.02 — Open the edit screen; reload on a confirmed edit ───────────────
+
+  Future<void> _openEditProject(BuildContext context, Project project) async {
+    final changed = await context.push<bool>(
+      '/projects/${project.id}/edit',
+      extra: project,
+    );
+    if (changed == true) {
+      await _reloadProject();
+    }
+  }
+
+  /// Re-fetches the project so the header reflects an applied edit.
+  Future<void> _reloadProject() async {
+    try {
+      final project = await ref.read(getProjectUseCaseProvider).call(widget.id);
+      if (mounted) setState(() => _project = project);
+    } on Exception catch (_) {
+      // Keep the previously loaded project on a reload failure.
+    }
   }
 
   // ── Admin delete confirmation ──────────────────────────────────────────────

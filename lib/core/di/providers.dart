@@ -15,6 +15,8 @@ import '../../features/auth/state/auth_notifier.dart';
 import '../../features/auth/state/auth_state.dart';
 import '../../features/projects/state/create_project_controller.dart';
 import '../../features/projects/state/create_project_state.dart';
+import '../../features/projects/state/edit_project_controller.dart';
+import '../../features/projects/state/edit_project_state.dart';
 import '../../features/projects/state/project_list_state.dart';
 import '../../features/projects/state/project_notifier.dart';
 
@@ -164,6 +166,15 @@ final createProjectControllerProvider = StateNotifierProvider.autoDispose<
   return CreateProjectController(
     createProjectUseCase: ref.watch(createProjectUseCaseProvider),
     clock: ref.watch(clockProvider),
+  );
+});
+
+// Edit Project Controller — transient form controller (auto-disposed so each
+// visit to the edit screen starts from a fresh idle state).
+final editProjectControllerProvider = StateNotifierProvider.autoDispose<
+    EditProjectController, EditProjectState>((ref) {
+  return EditProjectController(
+    updateProjectUseCase: ref.watch(updateProjectUseCaseProvider),
   );
 });
 

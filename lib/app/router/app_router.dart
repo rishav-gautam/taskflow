@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/di/providers.dart';
+import '../../domain/entities/entities.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/state/auth_state.dart';
 import '../../features/project/presentation/project_details_screen.dart';
 import '../../features/projects/presentation/create_project_screen.dart';
+import '../../features/projects/presentation/edit_project_screen.dart';
 import '../../features/projects/presentation/project_list_page.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/task/presentation/task_details_screen.dart';
@@ -83,6 +85,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final id = state.pathParameters['id'] ?? '';
           return ProjectDetailsScreen(id: id);
+        },
+      ),
+      // Edit is a distinct 3-segment path; the current project is passed via
+      // `extra` when navigating from details, and re-fetched by id otherwise.
+      GoRoute(
+        path: '/projects/:id/edit',
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          final initial = state.extra is Project ? state.extra as Project : null;
+          return EditProjectScreen(id: id, initialProject: initial);
         },
       ),
       GoRoute(
