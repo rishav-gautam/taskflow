@@ -356,11 +356,37 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 24 — Project Details
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 24.01 — Project detail route (`/projects/:id` → `ProjectDetailsScreen`)
+  - [x] 24.02 — Header (`ProjectHeader` widget inside `SliverAppBar` flexibleSpace, gradient tinted by project status color, name, description, status pill)
+  - [x] 24.03 — Task summary counts (`TaskSummaryStrip` — 4 color-coded count chips derived live from loaded tasks, not from stale `taskCount`)
+  - [x] 24.04 — Project task list (`ProjectTaskTile` — status icon, title with strikethrough for done, description, priority badge)
+  - [x] 24.05 — Loading/error/empty states (spinner, cloud-off icon + retry button, folder icon + message)
+  - [x] 24.06 — Admin actions (edit + delete buttons in AppBar, visible only to `orgAdmin`; delete triggers confirmation dialog; non-admins see nothing)
+- **Key Changes:**
+  - Created [`lib/features/project/state/project_tasks_state.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/project/state/project_tasks_state.dart) — sealed class with 5 states.
+  - Created [`lib/features/project/state/project_tasks_notifier.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/project/state/project_tasks_notifier.dart) — `StateNotifier` scoped per projectId via `.family`.
+  - Replaced stub `ProjectDetailsScreen` with full implementation in [`lib/features/project/presentation/project_details_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/project/presentation/project_details_screen.dart).
+  - Created [`lib/features/project/presentation/widgets/project_header.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/project/presentation/widgets/project_header.dart).
+  - Created [`lib/features/project/presentation/widgets/task_summary_strip.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/project/presentation/widgets/task_summary_strip.dart).
+  - Created [`lib/features/project/presentation/widgets/project_task_tile.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/project/presentation/widgets/project_task_tile.dart).
+  - Created [`test/features/project/presentation/project_details_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/project/presentation/project_details_screen_test.dart) — 16 widget tests.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No errors)
+  - `flutter test`: Exit code 0 (176/176 tests passed)
+  - Git commit: `feat(phase-24): project details screen with header, task summary counts, task list, states, and admin actions`
+
+---
+
+## Phase 25 — Project Create
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 24.01 — Project detail route
-  - [ ] 24.02 — Header
-  - [ ] 24.03 — Task summary counts (derived from current tasks)
-  - [ ] 24.04 — Project task list
-  - [ ] 24.05 — Loading/error/empty states
-  - [ ] 24.06 — Admin actions
+  - [ ] 25.01 — `CreateProjectRequest`
+  - [ ] 25.02 — Create form UI
+  - [ ] 25.03 — Name validation
+  - [ ] 25.04 — Description validation
+  - [ ] 25.05 — Submit state (loading)
+  - [ ] 25.06 — Success navigation (pop back to list)
+  - [ ] 25.07 — Refresh project list after create
+  - [ ] 25.08 — Widget tests
