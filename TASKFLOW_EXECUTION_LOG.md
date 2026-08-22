@@ -405,14 +405,33 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 20 — Register
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 20.01 — Register UI (Animated layout matching design tokens, custom lightning logo and team intro subtitles)
+  - [x] 20.02 — Form fields (Full Name, Email, Password fields with descriptive prefix icons and inline validation helpers)
+  - [x] 20.03 — Validation (Requires non-empty Name, valid Email regex pattern, and at least 6-character Password length)
+  - [x] 20.04 — Simulated success (Register action simulates registration by saving session token, refresh token, and scoping metadata)
+  - [x] 20.05 — Navigation (GoRouter configuration handles automatic navigation to dashboard upon successful account creation)
+  - [x] 20.06 — Widget tests (`test/features/auth/presentation/register_screen_test.dart`)
+- **Key Changes:**
+  - Created interactive [`RegisterScreen`](file:///Users/rishavgautam/Documents/newPro/lib/features/auth/presentation/register_screen.dart).
+  - Added simulated registration support to `AuthNotifier` in [`lib/features/auth/state/auth_notifier.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/auth/state/auth_notifier.dart) that sets authenticated states and writes session data to `SecureStorage`.
+  - Configured redirect routes logic inside [`lib/app/router/app_router.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/router/app_router.dart) to allow `/register` for unauthenticated visitors.
+  - Wrote [`test/features/auth/presentation/register_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/auth/presentation/register_screen_test.dart) asserting validation blocks, visibility toggle switches, notifier integrations, error banners, and progress loader spinners.
+  - Updated router redirect tests inside [`test/app/router/app_router_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/app/router/app_router_test.dart) to test `/register` paths behavior under unauthenticated and authenticated states.
+  - Added `register` unit test in [`test/features/auth/state/auth_notifier_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/auth/state/auth_notifier_test.dart).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (121/121 tests passed)
+
+---
+
+## Phase 21 — Authorization
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 20.01 — Register layout
-  - [ ] 20.02 — Name field
-  - [ ] 20.03 — Email field
-  - [ ] 20.04 — Password field
-  - [ ] 20.05 — Client validation
-  - [ ] 20.06 — Registration submission
-  - [ ] 20.07 — Success login delegation
-  - [ ] 20.08 — Error handling
-  - [ ] 20.09 — Register widget tests
+  - [ ] 21.01 — Current user context
+  - [ ] 21.02 — Admin rule
+  - [ ] 21.03 — Project-delete rule
+  - [ ] 21.04 — Member-management rule
+  - [ ] 21.05 — Cross-org assignment rule
+  - [ ] 21.06 — Authorization tests

@@ -104,5 +104,29 @@ void main() {
       expect(authNotifier.state, equals(const AuthState.unauthenticated()));
       verify(() => mockLogoutUseCase()).called(1);
     });
+
+    test('register success transitions to authenticated and saves metadata to secure storage', () async {
+      when(() => mockSecureStorage.saveAccessToken(any(), any())).thenAnswer((_) async => {});
+      when(() => mockSecureStorage.saveRefreshToken(any(), any())).thenAnswer((_) async => {});
+      when(() => mockSecureStorage.saveSessionMetadata(
+        userId: any(named: 'userId'),
+        orgId: any(named: 'orgId'),
+        role: any(named: 'role'),
+      )).thenAnswer((_) async => {});
+
+      await authNotifier.register('Ava Thompson', 'ava@test.com', 'Password123!');
+
+      expect(authNotifier.state, isA<Authenticated>().having(
+        (s) => s.user.name,
+        'name',
+        equals('Ava Thompson'),
+      ));
+
+      verify(() => mockSecureStorage.saveSessionMetadata(
+        userId: 'new_user_1',
+        orgId: 'org_a1b2c3',
+        role: 'member',
+      )).called(1);
+    });
   });
 }

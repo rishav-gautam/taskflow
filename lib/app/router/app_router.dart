@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/di/providers.dart';
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/state/auth_state.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/project/presentation/project_details_screen.dart';
@@ -32,17 +33,17 @@ String? handleRedirect(AuthState authState, String matchedLocation) {
       return '/splash';
     },
     authenticated: (_) {
-      if (matchedLocation == '/splash' || matchedLocation == '/login') {
+      if (matchedLocation == '/splash' || matchedLocation == '/login' || matchedLocation == '/register') {
         return '/';
       }
       return null;
     },
     unauthenticated: () {
-      if (matchedLocation == '/login') return null;
+      if (matchedLocation == '/login' || matchedLocation == '/register') return null;
       return '/login';
     },
     error: (_) {
-      if (matchedLocation == '/login') return null;
+      if (matchedLocation == '/login' || matchedLocation == '/register') return null;
       return '/login';
     },
   );
@@ -62,6 +63,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/login',
         builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/register',
+        builder: (context, state) => const RegisterScreen(),
       ),
       GoRoute(
         path: '/',

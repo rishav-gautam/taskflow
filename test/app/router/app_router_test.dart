@@ -20,8 +20,9 @@ void main() {
     });
 
     test('unauthenticated redirects to /login if not already there', () {
-      // If on login, stay there
+      // If on login or register, stay there
       expect(handleRedirect(const AuthState.unauthenticated(), '/login'), isNull);
+      expect(handleRedirect(const AuthState.unauthenticated(), '/register'), isNull);
 
       // Otherwise, redirect to /login
       expect(handleRedirect(const AuthState.unauthenticated(), '/'), equals('/login'));
@@ -32,9 +33,10 @@ void main() {
       const user = User(id: 'u_1', name: 'Ava', email: 'ava@test.com', avatarUrl: '');
       const auth = AuthState.authenticated(user);
 
-      // Redirects to / from /splash or /login
+      // Redirects to / from /splash, /login or /register
       expect(handleRedirect(auth, '/splash'), equals('/'));
       expect(handleRedirect(auth, '/login'), equals('/'));
+      expect(handleRedirect(auth, '/register'), equals('/'));
 
       // Stays on deep links
       expect(handleRedirect(auth, '/'), isNull);
@@ -45,6 +47,7 @@ void main() {
       const auth = AuthState.error('Auth failed');
 
       expect(handleRedirect(auth, '/login'), isNull);
+      expect(handleRedirect(auth, '/register'), isNull);
       expect(handleRedirect(auth, '/'), equals('/login'));
       expect(handleRedirect(auth, '/splash'), equals('/login'));
     });
