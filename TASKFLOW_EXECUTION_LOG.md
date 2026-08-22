@@ -325,11 +325,29 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 16 — Auth State
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 16.01 — AuthState models (Freezed union representing initial, loading, authenticated, unauthenticated, and error states)
+  - [x] 16.02 — AuthNotifier notifier (Coordinates login, logout, and session restoration actions)
+  - [x] 16.03 — Session boot logic (Restores credentials, retrieves user profiles, and updates auth state)
+  - [x] 16.04 — Sign-in logic (Submits login requests, maps custom errors via ErrorMapper, and updates auth state)
+  - [x] 16.05 — Sign-out logic (Clears secure storage session data and transitions state)
+  - [x] 16.06 — Auth notifier tests (`test/features/auth/state/auth_notifier_test.dart`)
+- **Key Changes:**
+  - Created [`AuthState`](file:///Users/rishavgautam/Documents/newPro/lib/features/auth/state/auth_state.dart) and [`AuthNotifier`](file:///Users/rishavgautam/Documents/newPro/lib/features/auth/state/auth_notifier.dart).
+  - Registered `authNotifierProvider` in [`lib/core/di/providers.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/providers.dart).
+  - Created [`test/features/auth/state/auth_notifier_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/auth/state/auth_notifier_test.dart) asserting state transitions.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (100/100 tests passed)
+
+---
+
+## Phase 17 — Routing
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 16.01 — AuthState models (Initial, Loading, Authenticated, Unauthenticated, Error)
-  - [ ] 16.02 — AuthNotifier notifier
-  - [ ] 16.03 — Session boot logic
-  - [ ] 16.04 — Sign-in logic
-  - [ ] 16.05 — Sign-out logic
-  - [ ] 16.06 — Auth notifier tests
+  - [ ] 17.01 — Router configuration
+  - [ ] 17.02 — Routing guard logic (Redirect to login if unauthenticated; redirect to dashboard if authenticated)
+  - [ ] 17.03 — Route paths definitions
+  - [ ] 17.04 — Router provider
+  - [ ] 17.05 — Routing tests

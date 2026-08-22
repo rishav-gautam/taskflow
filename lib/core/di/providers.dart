@@ -10,6 +10,8 @@ import '../../data/repositories/task_repository_impl.dart';
 import '../../data/repositories/user_repository_impl.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/usecases/usecases.dart';
+import '../../features/auth/state/auth_notifier.dart';
+import '../../features/auth/state/auth_state.dart';
 
 final mockDataSourceProvider = Provider<MockDataSource>((ref) {
   return MockDataSourceImpl();
@@ -125,4 +127,15 @@ final unassignTaskUseCaseProvider = Provider<UnassignTaskUseCase>((ref) {
 
 final getOrganizationMembersUseCaseProvider = Provider<GetOrganizationMembersUseCase>((ref) {
   return GetOrganizationMembersUseCase(ref.watch(userRepositoryProvider));
+});
+
+// Auth Notifier Provider
+final authNotifierProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
+  return AuthNotifier(
+    loginUseCase: ref.watch(loginUseCaseProvider),
+    logoutUseCase: ref.watch(logoutUseCaseProvider),
+    checkSessionUseCase: ref.watch(checkSessionUseCaseProvider),
+    userRepository: ref.watch(userRepositoryProvider),
+    secureStorage: ref.watch(secureStorageProvider),
+  );
 });
