@@ -52,10 +52,31 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 03 — Domain Enums
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 03.01 — `TaskStatus` (`todo`, `in_progress`, `review`, `done` with values, labels, fromJson, toJson)
+  - [x] 03.02 — `TaskPriority` (`low`, `medium`, `high`, `urgent` with values, labels, fromJson, toJson)
+  - [x] 03.03 — `UserRole` (`org_admin`, `member` with isAdmin helper, fromJson, toJson)
+  - [x] 03.04 — `ProjectStatus` (`active`, `completed`, `archived` with values, labels, fromJson, toJson)
+  - [x] 03.05 — JSON enum conversion & unit tests (`lib/domain/entities/enums.dart`, `lib/core/utils/enum_ui_extensions.dart`, `test/domain/entities/enums_test.dart`)
+- **Key Changes:**
+  - Created `lib/domain/entities/enums.dart` (pure Dart domain layer).
+  - Created `lib/core/utils/enum_ui_extensions.dart` (UI theme colors and icons mapping).
+  - Created `test/domain/entities/enums_test.dart` (8 comprehensive enum tests).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (21/21 tests passed)
+
+---
+
+## Phase 04 — Domain Entities
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 03.01 — `TaskStatus` (`todo`, `in_progress`, `review`, `done`)
-  - [ ] 03.02 — `TaskPriority` (`low`, `medium`, `high`, `urgent`)
-  - [ ] 03.03 — `UserRole` (`org_admin`, `member`)
-  - [ ] 03.04 — `ProjectStatus` (`active`, `completed`, `archived`)
-  - [ ] 03.05 — JSON enum conversion & unit tests
+  - [ ] 04.01 — `Organization`
+  - [ ] 04.02 — `User`
+  - [ ] 04.03 — `OrgMember`
+  - [ ] 04.04 — `Project`
+  - [ ] 04.05 — `Task`
+  - [ ] 04.06 — `Comment`
+  - [ ] 04.07 — `Notification`
+  - [ ] 04.08 — Entity tests
