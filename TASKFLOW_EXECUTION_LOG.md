@@ -196,15 +196,31 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 10 — Task Repository
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 10.01 — Get tasks by project
+  - [x] 10.02 — Get task (Lookup by ID; throws `NotFoundException` if missing)
+  - [x] 10.03 — Create task (Converts entity to model and saves to mock store)
+  - [x] 10.04 — Update task (Updates task inside mock store)
+  - [x] 10.05 — Delete task (Removes task from mock store)
+  - [x] 10.06 — Update status (Changes task lifecycle status)
+  - [x] 10.07 — Update priority (Changes task importance level)
+  - [x] 10.08 — Assign task (Binds assignee user to task)
+  - [x] 10.09 — Unassign task (Removes assignee from task)
+  - [x] 10.10 — Repository tests (`test/data/repositories/task_repository_test.dart`)
+- **Key Changes:**
+  - Implemented `TaskRepositoryImpl` in `lib/data/repositories/task_repository_impl.dart`.
+  - Added [`test/data/repositories/task_repository_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/data/repositories/task_repository_test.dart) covering project filtering, task CRUD operations, assignment toggles, and associated comments queries.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (56/56 tests passed)
+
+---
+
+## Phase 11 — User Repository
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 10.01 — Get tasks by project
-  - [ ] 10.02 — Get task
-  - [ ] 10.03 — Create task
-  - [ ] 10.04 — Update task
-  - [ ] 10.05 — Delete task
-  - [ ] 10.06 — Update status
-  - [ ] 10.07 — Update priority
-  - [ ] 10.08 — Assign task
-  - [ ] 10.09 — Unassign task
-  - [ ] 10.10 — Repository tests
+  - [ ] 11.01 — Get current user
+  - [ ] 11.02 — Join org_members + users
+  - [ ] 11.03 — Get member role
+  - [ ] 11.04 — User repository tests
