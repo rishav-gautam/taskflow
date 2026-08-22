@@ -5,4 +5,5 @@ abstract interface class AuthRepository {
   Future<void> logout();
   Future<bool> checkSession();
   Future<String> refreshToken(String refreshToken);
+  Future<void> ensureValidToken();
 }

@@ -3,8 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/data/datasources/mock_data_source.dart';
 import 'package:taskflow/data/repositories/notification_repository_impl.dart';
 
+import 'package:mocktail/mocktail.dart';
+import 'package:taskflow/domain/repositories/auth_repository.dart';
+
+class MockAuthRepository extends Mock implements AuthRepository {}
+
 void main() {
   late MockDataSourceImpl dataSource;
+  late MockAuthRepository mockAuthRepository;
   late NotificationRepositoryImpl notificationRepository;
   late String rawJson;
 
@@ -18,7 +24,9 @@ void main() {
       enableDelay: false,
     );
     await dataSource.initialize();
-    notificationRepository = NotificationRepositoryImpl(dataSource);
+    mockAuthRepository = MockAuthRepository();
+    when(() => mockAuthRepository.ensureValidToken()).thenAnswer((_) async => {});
+    notificationRepository = NotificationRepositoryImpl(dataSource, mockAuthRepository);
   });
 
   group('NotificationRepositoryImpl tests', () {

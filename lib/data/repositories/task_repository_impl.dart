@@ -1,16 +1,19 @@
 import '../../core/errors/app_exception.dart';
 import '../../domain/entities/entities.dart';
+import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/task_repository.dart';
 import '../datasources/mock_data_source.dart';
 import '../models/models.dart';
 
 class TaskRepositoryImpl implements TaskRepository {
   final MockDataSource _dataSource;
+  final AuthRepository _authRepository;
 
-  TaskRepositoryImpl(this._dataSource);
+  TaskRepositoryImpl(this._dataSource, this._authRepository);
 
   @override
   Future<List<Task>> getTasksByProject(String projectId) async {
+    await _authRepository.ensureValidToken();
     final taskModels = await _dataSource.getTasks();
     return taskModels
         .where((t) => t.projectId == projectId)
@@ -20,6 +23,7 @@ class TaskRepositoryImpl implements TaskRepository {
 
   @override
   Future<Task> getTaskById(String id) async {
+    await _authRepository.ensureValidToken();
     final taskModels = await _dataSource.getTasks();
     final match = taskModels.cast<TaskModel?>().firstWhere(
           (t) => t != null && t.id == id,
@@ -38,6 +42,7 @@ class TaskRepositoryImpl implements TaskRepository {
 
   @override
   Future<Task> createTask(Task task) async {
+    await _authRepository.ensureValidToken();
     final model = TaskModel.fromDomain(task);
     final createdModel = await _dataSource.createTask(model);
     return createdModel.toDomain();
@@ -45,6 +50,7 @@ class TaskRepositoryImpl implements TaskRepository {
 
   @override
   Future<Task> updateTask(Task task) async {
+    await _authRepository.ensureValidToken();
     final model = TaskModel.fromDomain(task);
     final updatedModel = await _dataSource.updateTask(model);
     return updatedModel.toDomain();
@@ -52,6 +58,7 @@ class TaskRepositoryImpl implements TaskRepository {
 
   @override
   Future<void> deleteTask(String id) async {
+    await _authRepository.ensureValidToken();
     await _dataSource.deleteTask(id);
   }
 
@@ -85,6 +92,7 @@ class TaskRepositoryImpl implements TaskRepository {
 
   @override
   Future<List<Comment>> getCommentsForTask(String taskId) async {
+    await _authRepository.ensureValidToken();
     final commentModels = await _dataSource.getComments();
     return commentModels
         .where((c) => c.taskId == taskId)

@@ -3,10 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/core/errors/app_exception.dart';
 import 'package:taskflow/data/datasources/mock_data_source.dart';
 import 'package:taskflow/data/repositories/project_repository_impl.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:taskflow/domain/repositories/auth_repository.dart';
 import 'package:taskflow/domain/entities/entities.dart';
+
+class MockAuthRepository extends Mock implements AuthRepository {}
 
 void main() {
   late MockDataSourceImpl dataSource;
+  late MockAuthRepository mockAuthRepository;
   late ProjectRepositoryImpl projectRepository;
   late String rawJson;
 
@@ -20,7 +25,9 @@ void main() {
       enableDelay: false,
     );
     await dataSource.initialize();
-    projectRepository = ProjectRepositoryImpl(dataSource);
+    mockAuthRepository = MockAuthRepository();
+    when(() => mockAuthRepository.ensureValidToken()).thenAnswer((_) async => {});
+    projectRepository = ProjectRepositoryImpl(dataSource, mockAuthRepository);
   });
 
   group('ProjectRepositoryImpl tests', () {

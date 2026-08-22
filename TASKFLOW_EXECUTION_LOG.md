@@ -306,10 +306,30 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 15 — Token Expiry and Refresh
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 15.01 — Injectable clock (Abstracts DateTime.now() calculations via injectable `Clock` model)
+  - [x] 15.02 — Access-token expiry (Tracks and calculates 900-second token lifetime limits)
+  - [x] 15.03 — Refresh-token expiry (Tracks and calculates 604800-second token lifetime limits)
+  - [x] 15.04 — Simulated refresh (Triggers renewal interceptor automatically when token expires before API calls)
+  - [x] 15.05 — Refresh tests (`test/data/repositories/auth_repository_test.dart`)
+- **Key Changes:**
+  - Created [`Clock`](file:///Users/rishavgautam/Documents/newPro/lib/core/utils/clock.dart) contract and `SystemClock` implementation.
+  - Integrated `Clock` and `SecureStorage` into `AuthRepositoryImpl` to calculate expiry, check sessions, and handle auto-refreshes.
+  - Bound `ensureValidToken()` to `ProjectRepositoryImpl`, `TaskRepositoryImpl`, `UserRepositoryImpl`, and `NotificationRepositoryImpl` to enforce auto-refreshes.
+  - Rewrote [`test/data/repositories/auth_repository_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/data/repositories/auth_repository_test.dart) to verify valid access token, expired access + valid refresh (auto-renew), and fully expired refresh token states.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (93/93 tests passed)
+
+---
+
+## Phase 16 — Auth State
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 15.01 — Injectable clock
-  - [ ] 15.02 — Token expiration check
-  - [ ] 15.03 — Intercept repository calls
-  - [ ] 15.04 — Automatic token refresh flow
-  - [ ] 15.05 — Automatic refresh tests
+  - [ ] 16.01 — AuthState models (Initial, Loading, Authenticated, Unauthenticated, Error)
+  - [ ] 16.02 — AuthNotifier notifier
+  - [ ] 16.03 — Session boot logic
+  - [ ] 16.04 — Sign-in logic
+  - [ ] 16.05 — Sign-out logic
+  - [ ] 16.06 — Auth notifier tests

@@ -4,8 +4,9 @@ abstract interface class SecureStorage {
   Future<void> saveAccessToken(String token, DateTime expiresAt);
   Future<String?> getAccessToken();
   Future<DateTime?> getAccessTokenExpiresAt();
-  Future<void> saveRefreshToken(String token);
+  Future<void> saveRefreshToken(String token, DateTime expiresAt);
   Future<String?> getRefreshToken();
+  Future<DateTime?> getRefreshTokenExpiresAt();
   Future<void> saveSessionMetadata({
     required String userId,
     required String orgId,
@@ -21,6 +22,7 @@ class SecureStorageImpl implements SecureStorage {
   static const _keyAccessToken = 'access_token';
   static const _keyAccessTokenExpiresAt = 'access_token_expires_at';
   static const _keyRefreshToken = 'refresh_token';
+  static const _keyRefreshTokenExpiresAt = 'refresh_token_expires_at';
   static const _keyUserId = 'user_id';
   static const _keyOrgId = 'org_id';
   static const _keyRole = 'role';
@@ -49,13 +51,24 @@ class SecureStorageImpl implements SecureStorage {
   }
 
   @override
-  Future<void> saveRefreshToken(String token) async {
+  Future<void> saveRefreshToken(String token, DateTime expiresAt) async {
     await _storage.write(key: _keyRefreshToken, value: token);
+    await _storage.write(
+      key: _keyRefreshTokenExpiresAt,
+      value: expiresAt.toIso8601String(),
+    );
   }
 
   @override
   Future<String?> getRefreshToken() async {
     return _storage.read(key: _keyRefreshToken);
+  }
+
+  @override
+  Future<DateTime?> getRefreshTokenExpiresAt() async {
+    final raw = await _storage.read(key: _keyRefreshTokenExpiresAt);
+    if (raw == null) return null;
+    return DateTime.tryParse(raw);
   }
 
   @override
@@ -91,6 +104,7 @@ class SecureStorageImpl implements SecureStorage {
     await _storage.delete(key: _keyAccessToken);
     await _storage.delete(key: _keyAccessTokenExpiresAt);
     await _storage.delete(key: _keyRefreshToken);
+    await _storage.delete(key: _keyRefreshTokenExpiresAt);
     await _storage.delete(key: _keyUserId);
     await _storage.delete(key: _keyOrgId);
     await _storage.delete(key: _keyRole);

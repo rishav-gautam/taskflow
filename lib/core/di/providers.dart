@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/datasources/local_cache_data_source.dart';
 import '../../data/datasources/mock_data_source.dart';
 import '../../data/datasources/secure_storage.dart';
+import '../utils/clock.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../data/repositories/notification_repository_impl.dart';
 import '../../data/repositories/project_repository_impl.dart';
@@ -22,29 +23,39 @@ final secureStorageProvider = Provider<SecureStorage>((ref) {
   return SecureStorageImpl();
 });
 
+final clockProvider = Provider<Clock>((ref) {
+  return const SystemClock();
+});
+
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final dataSource = ref.watch(mockDataSourceProvider);
-  return AuthRepositoryImpl(dataSource);
+  final secureStorage = ref.watch(secureStorageProvider);
+  final clock = ref.watch(clockProvider);
+  return AuthRepositoryImpl(dataSource, secureStorage, clock);
 });
 
 final projectRepositoryProvider = Provider<ProjectRepository>((ref) {
   final dataSource = ref.watch(mockDataSourceProvider);
-  return ProjectRepositoryImpl(dataSource);
+  final authRepository = ref.watch(authRepositoryProvider);
+  return ProjectRepositoryImpl(dataSource, authRepository);
 });
 
 final taskRepositoryProvider = Provider<TaskRepository>((ref) {
   final dataSource = ref.watch(mockDataSourceProvider);
-  return TaskRepositoryImpl(dataSource);
+  final authRepository = ref.watch(authRepositoryProvider);
+  return TaskRepositoryImpl(dataSource, authRepository);
 });
 
 final userRepositoryProvider = Provider<UserRepository>((ref) {
   final dataSource = ref.watch(mockDataSourceProvider);
-  return UserRepositoryImpl(dataSource);
+  final authRepository = ref.watch(authRepositoryProvider);
+  return UserRepositoryImpl(dataSource, authRepository);
 });
 
 final notificationRepositoryProvider = Provider<NotificationRepository>((ref) {
   final dataSource = ref.watch(mockDataSourceProvider);
-  return NotificationRepositoryImpl(dataSource);
+  final authRepository = ref.watch(authRepositoryProvider);
+  return NotificationRepositoryImpl(dataSource, authRepository);
 });
 
 // Usecases Providers

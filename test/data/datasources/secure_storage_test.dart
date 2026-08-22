@@ -59,13 +59,17 @@ void main() {
       expect(date, isNull);
     });
 
-    test('saveRefreshToken writes refresh token to storage', () async {
+    test('saveRefreshToken writes refresh token and expiry to storage', () async {
+      final expiry = DateTime(2026, 8, 22, 12, 0, 0);
       when(() => mockStorage.write(key: 'refresh_token', value: 'refresh123'))
           .thenAnswer((_) async => {});
+      when(() => mockStorage.write(key: 'refresh_token_expires_at', value: expiry.toIso8601String()))
+          .thenAnswer((_) async => {});
 
-      await secureStorage.saveRefreshToken('refresh123');
+      await secureStorage.saveRefreshToken('refresh123', expiry);
 
       verify(() => mockStorage.write(key: 'refresh_token', value: 'refresh123')).called(1);
+      verify(() => mockStorage.write(key: 'refresh_token_expires_at', value: expiry.toIso8601String())).called(1);
     });
 
     test('getRefreshToken reads from storage', () async {
@@ -75,6 +79,17 @@ void main() {
 
       expect(token, equals('refresh123'));
       verify(() => mockStorage.read(key: 'refresh_token')).called(1);
+    });
+
+    test('getRefreshTokenExpiresAt returns parsed DateTime or null', () async {
+      final expiry = DateTime(2026, 8, 22, 12, 0, 0);
+      when(() => mockStorage.read(key: 'refresh_token_expires_at'))
+          .thenAnswer((_) async => expiry.toIso8601String());
+
+      final date = await secureStorage.getRefreshTokenExpiresAt();
+
+      expect(date, equals(expiry));
+      verify(() => mockStorage.read(key: 'refresh_token_expires_at')).called(1);
     });
 
     test('saveSessionMetadata writes userId, orgId, and role to storage', () async {
@@ -120,6 +135,7 @@ void main() {
       verify(() => mockStorage.delete(key: 'access_token')).called(1);
       verify(() => mockStorage.delete(key: 'access_token_expires_at')).called(1);
       verify(() => mockStorage.delete(key: 'refresh_token')).called(1);
+      verify(() => mockStorage.delete(key: 'refresh_token_expires_at')).called(1);
       verify(() => mockStorage.delete(key: 'user_id')).called(1);
       verify(() => mockStorage.delete(key: 'org_id')).called(1);
       verify(() => mockStorage.delete(key: 'role')).called(1);
