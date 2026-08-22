@@ -5,8 +5,8 @@ import '../../core/di/providers.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/state/auth_state.dart';
-import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/project/presentation/project_details_screen.dart';
+import '../../features/projects/presentation/project_list_page.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/task/presentation/task_details_screen.dart';
 
@@ -70,7 +70,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/',
-        builder: (context, state) => const DashboardScreen(),
+        builder: (context, state) => const ProjectListPage(),
       ),
       GoRoute(
         path: '/projects/:id',
