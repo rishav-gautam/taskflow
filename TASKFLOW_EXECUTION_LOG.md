@@ -91,16 +91,46 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 05 — JSON Models
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 05.01 — `OrganizationModel` (Freezed + json_serializable model)
+  - [x] 05.02 — `UserModel` (Freezed + json_serializable model)
+  - [x] 05.03 — `OrgMemberModel` (Freezed + json_serializable model)
+  - [x] 05.04 — `ProjectModel` (Freezed + json_serializable model)
+  - [x] 05.05 — `TaskModel` (Freezed + json_serializable model with custom due date format string serialization)
+  - [x] 05.06 — `CommentModel` (Freezed + json_serializable model)
+  - [x] 05.07 — `NotificationModel` (Freezed + json_serializable model)
+  - [x] 05.08 — `AuthCredentialModel` (Freezed + json_serializable model)
+  - [x] 05.09 — `AuthResponseModel` (Freezed + json_serializable model)
+  - [x] 05.10 — Generate serialization (`dart run build_runner build --delete-conflicting-outputs` -> wrote 27 outputs)
+  - [x] 05.11 — Model parsing tests (`test/data/models/models_test.dart`)
+- **Key Changes:**
+  - Created Freezed model classes mapping JSON keys (e.g. snake_case keys like `avatar_url`, `created_at`, `due_date`) to camelCase Dart attributes.
+  - Setup custom converters for domain enums (`UserRole`, `ProjectStatus`, `TaskStatus`, `TaskPriority`) to/from string values.
+  - Setup custom date formatter for `due_date` to output exactly `"YYYY-MM-DD"`.
+  - Added `toDomain()` and `fromDomain()` methods to all applicable model classes.
+  - Configured `invalid_annotation_target` to be ignored in [`analysis_options.yaml`](file:///Users/rishavgautam/Documents/newPro/analysis_options.yaml).
+  - Created [`test/data/models/models_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/data/models/models_test.dart) with 9 serialization & mapping unit tests.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (37/37 tests passed)
+
+---
+
+## Phase 06 — Mock Data Source
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 05.01 — `OrganizationModel`
-  - [ ] 05.02 — `UserModel`
-  - [ ] 05.03 — `OrgMemberModel`
-  - [ ] 05.04 — `ProjectModel`
-  - [ ] 05.05 — `TaskModel`
-  - [ ] 05.06 — `CommentModel`
-  - [ ] 05.07 — `NotificationModel`
-  - [ ] 05.08 — `AuthCredentialModel`
-  - [ ] 05.09 — `AuthResponseModel`
-  - [ ] 05.10 — Generate serialization (`build_runner`)
-  - [ ] 05.11 — Model parsing tests
+  - [ ] 06.01 — Data-source contract
+  - [ ] 06.02 — Asset loader
+  - [ ] 06.03 — Root JSON decoder
+  - [ ] 06.04 — Organizations collection
+  - [ ] 06.05 — Users collection
+  - [ ] 06.06 — Org members collection
+  - [ ] 06.07 — Projects collection
+  - [ ] 06.08 — Tasks collection
+  - [ ] 06.09 — Comments collection
+  - [ ] 06.10 — Notifications collection
+  - [ ] 06.11 — Auth collection
+  - [ ] 06.12 — In-memory working store
+  - [ ] 06.13 — Artificial delay
+  - [ ] 06.14 — Data-source tests
