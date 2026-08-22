@@ -344,10 +344,31 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 17 — Routing
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 17.01 — GoRouter foundation (Set up GoRouter routing paths structure)
+  - [x] 17.02 — Splash route (Registers `/splash` pointing to placeholder screen)
+  - [x] 17.03 — Login route (Registers `/login` pointing to placeholder screen)
+  - [x] 17.04 — Deep links routes (Registers `/`, `/projects/:id`, `/projects/:id/tasks/:taskId`)
+  - [x] 17.05 — Auth redirect guards (Redirects to `/splash` on boot, to `/login` when unauthenticated, and to `/` when authenticated)
+  - [x] 17.06 — Router provider (Exposes GoRouter provider with refreshListenable referencing auth changes)
+  - [x] 17.07 — Routing tests (`test/app/router/app_router_test.dart`)
+- **Key Changes:**
+  - Created simple stub presentation screens under features directories to make GoRouter definitions compile cleanly.
+  - Implemented `handleRedirect` redirect logic in [`lib/app/router/app_router.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/router/app_router.dart).
+  - Integrated `routerProvider` into the main application container [`lib/app/app.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/app.dart) using `MaterialApp.router`.
+  - Added [`test/app/router/app_router_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/app/router/app_router_test.dart) verifying redirects across all authentication states.
+  - Corrected the initial MaterialApp smoke test inside [`test/widget_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/widget_test.dart) to expect the splash screen location.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (105/105 tests passed)
+
+---
+
+## Phase 18 — Splash
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 17.01 — Router configuration
-  - [ ] 17.02 — Routing guard logic (Redirect to login if unauthenticated; redirect to dashboard if authenticated)
-  - [ ] 17.03 — Route paths definitions
-  - [ ] 17.04 — Router provider
-  - [ ] 17.05 — Routing tests
+  - [ ] 18.01 — Splash UI
+  - [ ] 18.02 — Session check
+  - [ ] 18.03 — Loading state
+  - [ ] 18.04 — Login redirect

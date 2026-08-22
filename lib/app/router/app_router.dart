@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../core/di/providers.dart';
+import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/state/auth_state.dart';
+import '../../features/dashboard/presentation/dashboard_screen.dart';
+import '../../features/project/presentation/project_details_screen.dart';
+import '../../features/splash/presentation/splash_screen.dart';
+import '../../features/task/presentation/task_details_screen.dart';
+
+class RouterNotifier extends ChangeNotifier {
+  final Ref _ref;
+
+  RouterNotifier(this._ref) {
+    _ref.listen<AuthState>(
+      authNotifierProvider,
+      (_, __) => notifyListeners(),
+    );
+  }
+}
+
+final routerNotifierProvider = Provider<RouterNotifier>((ref) {
+  return RouterNotifier(ref);
+});
+
+String? handleRedirect(AuthState authState, String matchedLocation) {
+  return authState.when(
+    initial: () => '/splash',
+    loading: () {
+      if (matchedLocation == '/splash') return null;
+      return '/splash';
+    },
+    authenticated: (_) {
+      if (matchedLocation == '/splash' || matchedLocation == '/login') {
+        return '/';
+      }
+      return null;
+    },
+    unauthenticated: () {
+      if (matchedLocation == '/login') return null;
+      return '/login';
+    },
+    error: (_) {
+      if (matchedLocation == '/login') return null;
+      return '/login';
+    },
+  );
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refreshListenable = ref.watch(routerNotifierProvider);
+
+  return GoRouter(
+    initialLocation: '/splash',
+    refreshListenable: refreshListenable,
+    routes: [
+      GoRoute(
+        path: '/splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/',
+        builder: (context, state) => const DashboardScreen(),
+      ),
+      GoRoute(
+        path: '/projects/:id',
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          return ProjectDetailsScreen(id: id);
+        },
+      ),
+      GoRoute(
+        path: '/projects/:id/tasks/:taskId',
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          final taskId = state.pathParameters['taskId'] ?? '';
+          return TaskDetailsScreen(projectId: id, taskId: taskId);
+        },
+      ),
+    ],
+    redirect: (context, state) {
+      final authState = ref.read(authNotifierProvider);
+      return handleRedirect(authState, state.matchedLocation);
+    },
+  );
+});

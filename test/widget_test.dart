@@ -10,6 +10,8 @@ void main() {
       ),
     );
 
-    expect(find.text('TaskFlow Initialized'), findsOneWidget);
+    // Initial state is loading/initial, which redirects to the splash route showing 'Splash Screen'
+    await tester.pumpAndSettle();
+    expect(find.text('Splash Screen'), findsOneWidget);
   });
 }

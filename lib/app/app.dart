@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'router/app_router.dart';
 import 'theme/light_theme.dart';
 import 'theme/dark_theme.dart';
 
@@ -8,17 +9,15 @@ class TaskFlowApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return MaterialApp(
+    final router = ref.watch(routerProvider);
+
+    return MaterialApp.router(
       title: 'TaskFlow',
       debugShowCheckedModeBanner: false,
       theme: createLightTheme(),
       darkTheme: createDarkTheme(),
       themeMode: ThemeMode.system,
-      home: const Scaffold(
-        body: Center(
-          child: Text('TaskFlow Initialized'),
-        ),
-      ),
+      routerConfig: router,
     );
   }
 }
