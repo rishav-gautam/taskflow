@@ -1,0 +1,55 @@
+name: taskflow
+description: "TaskFlow — Architecture & State Management Technical Assignment"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State Management & Architecture
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Navigation & Routing
+  go_router: ^14.8.1
+
+  # Secure Storage
+  flutter_secure_storage: ^9.2.4
+
+  # Data Modeling & Serialization
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+  equatable: ^2.0.7
+
+  # Local Persistence & Cache
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Formatting & Utilities
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+  # Code Generation
+  build_runner: ^2.4.15
+  freezed: ^2.5.8
+  json_serializable: ^6.9.4
+  riverpod_generator: ^2.6.4
+
+  # Testing & Mocking
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/mock-data.json
