@@ -6,6 +6,7 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/state/auth_state.dart';
 import '../../features/project/presentation/project_details_screen.dart';
+import '../../features/projects/presentation/create_project_screen.dart';
 import '../../features/projects/presentation/project_list_page.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/task/presentation/task_details_screen.dart';
@@ -71,6 +72,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/',
         builder: (context, state) => const ProjectListPage(),
+      ),
+      // Static route must precede '/projects/:id' so 'new' is not captured as an id.
+      GoRoute(
+        path: '/projects/new',
+        builder: (context, state) => const CreateProjectScreen(),
       ),
       GoRoute(
         path: '/projects/:id',

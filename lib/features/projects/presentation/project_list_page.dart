@@ -60,6 +60,13 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       backgroundColor:
           isDark ? AppTheme.darkBackground : AppTheme.lightBackground,
       appBar: _buildAppBar(context, isDark),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.push('/projects/new'),
+        backgroundColor: AppTheme.primary,
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add_rounded),
+        label: const Text('New Project'),
+      ),
       body: RefreshIndicator(
         color: AppTheme.primary,
         backgroundColor: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,

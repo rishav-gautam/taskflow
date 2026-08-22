@@ -13,6 +13,8 @@ import '../../domain/repositories/repositories.dart';
 import '../../domain/usecases/usecases.dart';
 import '../../features/auth/state/auth_notifier.dart';
 import '../../features/auth/state/auth_state.dart';
+import '../../features/projects/state/create_project_controller.dart';
+import '../../features/projects/state/create_project_state.dart';
 import '../../features/projects/state/project_list_state.dart';
 import '../../features/projects/state/project_notifier.dart';
 
@@ -152,6 +154,16 @@ final authNotifierProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref
     checkSessionUseCase: ref.watch(checkSessionUseCaseProvider),
     userRepository: ref.watch(userRepositoryProvider),
     secureStorage: ref.watch(secureStorageProvider),
+  );
+});
+
+// Create Project Controller — transient form controller (auto-disposed so each
+// visit to the create screen starts from a fresh idle state).
+final createProjectControllerProvider = StateNotifierProvider.autoDispose<
+    CreateProjectController, CreateProjectState>((ref) {
+  return CreateProjectController(
+    createProjectUseCase: ref.watch(createProjectUseCaseProvider),
+    clock: ref.watch(clockProvider),
   );
 });
 

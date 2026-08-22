@@ -380,13 +380,29 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 25 — Project Create
-- **Status:** Pending Review / Ready to Start
+- **Status:** Implemented ✅ — `analyze` clean; tests authored (execution pending local run, see note)
 - **Micro-phases:**
-  - [ ] 25.01 — `CreateProjectRequest`
-  - [ ] 25.02 — Create form UI
-  - [ ] 25.03 — Name validation
-  - [ ] 25.04 — Description validation
-  - [ ] 25.05 — Submit state (loading)
-  - [ ] 25.06 — Success navigation (pop back to list)
-  - [ ] 25.07 — Refresh project list after create
-  - [ ] 25.08 — Widget tests
+  - [x] 25.01 — `CreateProjectRequest` domain value object (name/description/orgId/status; `toProject(id, createdAt)`)
+  - [x] 25.02 — Create form UI (`CreateProjectScreen` with name + description fields, FAB entry point on list)
+  - [x] 25.03 — Name validation (required, min 3 chars)
+  - [x] 25.04 — Description validation (required, min 10 chars)
+  - [x] 25.05 — Submit state (loading) via dedicated `CreateProjectController` + `CreateProjectState`
+  - [x] 25.06 — Success navigation (pop back to list, guarded by `context.canPop()`)
+  - [x] 25.07 — Refresh project list after create (`projectNotifierProvider(orgId).refreshProjects()`)
+  - [x] 25.08 — Tests (controller unit tests + screen widget tests)
+- **Key Changes:**
+  - Created [`lib/domain/entities/create_project_request.dart`](file:///Users/rishavgautam/Documents/newPro/lib/domain/entities/create_project_request.dart) — form-decoupled request object; `id`/`createdAt` assigned by the business layer.
+  - Exported it from [`lib/domain/entities/entities.dart`](file:///Users/rishavgautam/Documents/newPro/lib/domain/entities/entities.dart).
+  - Created [`lib/features/projects/state/create_project_state.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/projects/state/create_project_state.dart) — sealed state (idle/submitting/success/error).
+  - Created [`lib/features/projects/state/create_project_controller.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/projects/state/create_project_controller.dart) — `StateNotifier` isolating submit/loading/error from list state; ids via injected `Clock`.
+  - Created [`lib/features/projects/presentation/create_project_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/projects/presentation/create_project_screen.dart) — validated form, loading button, error banner, success snackbar + list refresh.
+  - Registered `createProjectControllerProvider` (autoDispose) in [`lib/core/di/providers.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/providers.dart).
+  - Added `/projects/new` route **before** `/projects/:id` in [`lib/app/router/app_router.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/router/app_router.dart) so `new` is not captured as an id.
+  - Added a "New Project" FAB to [`lib/features/projects/presentation/project_list_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/projects/presentation/project_list_page.dart).
+  - Created [`test/features/projects/state/create_project_controller_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/projects/state/create_project_controller_test.dart) — 5 unit tests (idle → submitting → success, project construction, error mapping, reset).
+  - Created [`test/features/projects/presentation/create_project_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/projects/presentation/create_project_screen_test.dart) — 7 widget tests (render, name/description validation, loading, success refresh + snackbar, error banner).
+- **Verification Results:**
+  - `dart analyze` (run directly via the Dart SDK): **31 issues, all pre-existing `info`-level lints; 0 in Phase 25 files** — Phase 25 code is clean.
+  - Test execution **blocked by the sandbox**: the Flutter/Dart test harness must bind a loopback TCP socket (`127.0.0.1:0`) to talk to the test isolate, which the sandbox network policy denies (`Failed to create server socket … Operation not permitted`). Applies to every test, not just Phase 25.
+  - To run locally (outside the sandbox): `flutter test` (was 176 passing before Phase 25; +12 new Phase 25 tests expected → 188).
+  - Git commit: `feat(phase-25): project create form with request object, submit controller, validation, success navigation + list refresh, and tests` (committed with analyze-clean; test run to be confirmed locally by the user).
