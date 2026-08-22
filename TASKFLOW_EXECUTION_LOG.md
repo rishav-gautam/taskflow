@@ -70,13 +70,37 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 04 — Domain Entities
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 04.01 — `Organization` (Domain entity with Equatable support)
+  - [x] 04.02 — `User` (Domain entity with Equatable support)
+  - [x] 04.03 — `OrgMember` (Scoping relationship with UserRole support)
+  - [x] 04.04 — `Project` (Scoped project entity with ProjectStatus support)
+  - [x] 04.05 — `Task` (Task lifecycle entity with status/priority enums and nullable assignee)
+  - [x] 04.06 — `Comment` (Read-only task comments)
+  - [x] 04.07 — `Notification` (Task assignment events)
+  - [x] 04.08 — Entity tests (`test/domain/entities/entities_test.dart`)
+- **Key Changes:**
+  - Created separate files for each entity class under `lib/domain/entities/`.
+  - Created `lib/domain/entities/entities.dart` (barrel file exporting all entities and enums).
+  - Created `test/domain/entities/entities_test.dart` (7 unit tests checking values, copyWith, and equality).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (28/28 tests passed)
+
+---
+
+## Phase 05 — JSON Models
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 04.01 — `Organization`
-  - [ ] 04.02 — `User`
-  - [ ] 04.03 — `OrgMember`
-  - [ ] 04.04 — `Project`
-  - [ ] 04.05 — `Task`
-  - [ ] 04.06 — `Comment`
-  - [ ] 04.07 — `Notification`
-  - [ ] 04.08 — Entity tests
+  - [ ] 05.01 — `OrganizationModel`
+  - [ ] 05.02 — `UserModel`
+  - [ ] 05.03 — `OrgMemberModel`
+  - [ ] 05.04 — `ProjectModel`
+  - [ ] 05.05 — `TaskModel`
+  - [ ] 05.06 — `CommentModel`
+  - [ ] 05.07 — `NotificationModel`
+  - [ ] 05.08 — `AuthCredentialModel`
+  - [ ] 05.09 — `AuthResponseModel`
+  - [ ] 05.10 — Generate serialization (`build_runner`)
+  - [ ] 05.11 — Model parsing tests
