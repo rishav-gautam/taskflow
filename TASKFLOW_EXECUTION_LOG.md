@@ -31,13 +31,31 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 02 — Core Error System
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 02.01 — `AppException` (Base sealed class with Equatable, code, message, details)
+  - [x] 02.02 — `AuthException` (Authentication failure handling)
+  - [x] 02.03 — `AuthorizationException` (Permission/role enforcement errors)
+  - [x] 02.04 — `ValidationException` (Form and payload validation errors with field errors map)
+  - [x] 02.05 — `NotFoundException` (Resource lookup failures with resourceType and resourceId)
+  - [x] 02.06 — `AppTimeoutException` (Network and async operation timeouts)
+  - [x] 02.07 — `OfflineException` (Network unavailable error)
+  - [x] 02.08 — Error-to-message mapping & unit tests (`ErrorMapper` and `test/core/errors/app_exception_test.dart`)
+- **Key Changes:**
+  - Created `lib/core/errors/app_exception.dart`.
+  - Created `lib/core/errors/error_mapper.dart`.
+  - Created `test/core/errors/app_exception_test.dart` (12 unit tests).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (13/13 tests passed)
+
+---
+
+## Phase 03 — Domain Enums
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 02.01 — `AppException`
-  - [ ] 02.02 — `AuthException`
-  - [ ] 02.03 — `AuthorizationException`
-  - [ ] 02.04 — `ValidationException`
-  - [ ] 02.05 — `NotFoundException`
-  - [ ] 02.06 — `TimeoutException`
-  - [ ] 02.07 — `OfflineException`
-  - [ ] 02.08 — Error-to-message mapping & unit tests
+  - [ ] 03.01 — `TaskStatus` (`todo`, `in_progress`, `review`, `done`)
+  - [ ] 03.02 — `TaskPriority` (`low`, `medium`, `high`, `urgent`)
+  - [ ] 03.03 — `UserRole` (`org_admin`, `member`)
+  - [ ] 03.04 — `ProjectStatus` (`active`, `completed`, `archived`)
+  - [ ] 03.05 — JSON enum conversion & unit tests
