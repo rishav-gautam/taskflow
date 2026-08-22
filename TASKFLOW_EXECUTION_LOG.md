@@ -366,9 +366,32 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 18 — Splash
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 18.01 — Splash UI (Animated gradient theme showing brand icon, custom gradient title, and system theme adaptability)
+  - [x] 18.02 — Session check (Triggers AuthNotifier's restoreSession() check automatically upon screen mounting)
+  - [x] 18.03 — Loading state (Displays a clean, centered circular progress indicator while loading)
+  - [x] 18.04 — Login redirect (Redirects automatically to /login if no valid credentials found in secure storage)
+  - [x] 18.05 — Home redirect (Redirects automatically to / if valid access credentials found)
+  - [x] 18.06 — Splash widget test (`test/features/splash/presentation/splash_screen_test.dart`)
+- **Key Changes:**
+  - Implemented beautiful animated brand UI for [`SplashScreen`](file:///Users/rishavgautam/Documents/newPro/lib/features/splash/presentation/splash_screen.dart).
+  - Added [`test/features/splash/presentation/splash_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/splash/presentation/splash_screen_test.dart) asserting logo rendering, brand texts, and correct automatic invocation of session check.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (106/106 tests passed)
+
+---
+
+## Phase 19 — Login
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 18.01 — Splash UI
-  - [ ] 18.02 — Session check
-  - [ ] 18.03 — Loading state
-  - [ ] 18.04 — Login redirect
+  - [ ] 19.01 — Login layout
+  - [ ] 19.02 — Email field
+  - [ ] 19.03 — Password field
+  - [ ] 19.04 — Client validation
+  - [ ] 19.05 — Login submission
+  - [ ] 19.06 — Loading state
+  - [ ] 19.07 — Error state
+  - [ ] 19.08 — Success navigation
+  - [ ] 19.09 — Login widget tests
