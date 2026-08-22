@@ -159,9 +159,7 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter analyze`: Exit code 0 (No issues found)
   - `flutter test`: Exit code 0 (44/44 tests passed)
 
----
-
-## Phase 08 — Auth Repository
+---## Phase 08 — Auth Repository
 - **Status:** Completed ✅
 - **Micro-phases:**
   - [x] 08.01 — `AuthRepositoryImpl` (Implements login, logout, checkSession, and token refresh)
@@ -218,9 +216,29 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 11 — User Repository
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 11.01 — Get current user (Resolved via user profile lookup)
+  - [x] 11.02 — Join org_members + users (Finds users associated with org_members matching specific orgId)
+  - [x] 11.03 — Get member role (Looks up user role inside organization scope; throws `NotFoundException` if absent)
+  - [x] 11.04 — User repository tests (`test/data/repositories/user_repository_test.dart`)
+- **Key Changes:**
+  - Implemented `UserRepositoryImpl` in `lib/data/repositories/user_repository_impl.dart`.
+  - Added [`test/data/repositories/user_repository_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/data/repositories/user_repository_test.dart) covering user lookup, org scoping members, and member roles validation.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (59/59 tests passed)
+
+---
+
+## Phase 12 — Riverpod Dependency Injection
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 11.01 — Get current user
-  - [ ] 11.02 — Join org_members + users
-  - [ ] 11.03 — Get member role
-  - [ ] 11.04 — User repository tests
+  - [ ] 12.01 — Data-source provider
+  - [ ] 12.02 — Cache provider
+  - [ ] 12.03 — Auth repository provider
+  - [ ] 12.04 — Project repository provider
+  - [ ] 12.05 — Task repository provider
+  - [ ] 12.06 — User repository provider
+  - [ ] 12.07 — Notification repository provider
+  - [ ] 12.08 — Test provider overrides
