@@ -94,21 +94,21 @@ void main() {
       final comment1 = Comment(
         id: 'cmt_1',
         taskId: 'task_1',
-        userId: 'user_2',
-        content: 'Looks good',
+        authorId: 'user_2',
+        body: 'Looks good',
         createdAt: now,
       );
       final comment2 = Comment(
         id: 'cmt_1',
         taskId: 'task_1',
-        userId: 'user_2',
-        content: 'Looks good',
+        authorId: 'user_2',
+        body: 'Looks good',
         createdAt: now,
       );
-      final comment3 = comment1.copyWith(content: 'Looks great!');
+      final comment3 = comment1.copyWith(body: 'Looks great!');
 
       expect(comment1, equals(comment2));
-      expect(comment3.content, equals('Looks great!'));
+      expect(comment3.body, equals('Looks great!'));
     });
 
     test('Notification supports properties, copyWith, and equality', () {

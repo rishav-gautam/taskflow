@@ -10,8 +10,8 @@ _$CommentModelImpl _$$CommentModelImplFromJson(Map<String, dynamic> json) =>
     _$CommentModelImpl(
       id: json['id'] as String,
       taskId: json['task_id'] as String,
-      userId: json['user_id'] as String,
-      content: json['content'] as String,
+      authorId: json['author_id'] as String,
+      body: json['body'] as String,
       createdAt: DateTime.parse(json['created_at'] as String),
     );
 
@@ -19,7 +19,7 @@ Map<String, dynamic> _$$CommentModelImplToJson(_$CommentModelImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'task_id': instance.taskId,
-      'user_id': instance.userId,
-      'content': instance.content,
+      'author_id': instance.authorId,
+      'body': instance.body,
       'created_at': instance.createdAt.toIso8601String(),
     };

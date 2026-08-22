@@ -3,33 +3,33 @@ import 'package:equatable/equatable.dart';
 class Comment extends Equatable {
   final String id;
   final String taskId;
-  final String userId;
-  final String content;
+  final String authorId;
+  final String body;
   final DateTime createdAt;
 
   const Comment({
     required this.id,
     required this.taskId,
-    required this.userId,
-    required this.content,
+    required this.authorId,
+    required this.body,
     required this.createdAt,
   });
 
   @override
-  List<Object?> get props => [id, taskId, userId, content, createdAt];
+  List<Object?> get props => [id, taskId, authorId, body, createdAt];
 
   Comment copyWith({
     String? id,
     String? taskId,
-    String? userId,
-    String? content,
+    String? authorId,
+    String? body,
     DateTime? createdAt,
   }) {
     return Comment(
       id: id ?? this.id,
       taskId: taskId ?? this.taskId,
-      userId: userId ?? this.userId,
-      content: content ?? this.content,
+      authorId: authorId ?? this.authorId,
+      body: body ?? this.body,
       createdAt: createdAt ?? this.createdAt,
     );
   }

@@ -9,8 +9,8 @@ class CommentModel with _$CommentModel {
   const factory CommentModel({
     required String id,
     @JsonKey(name: 'task_id') required String taskId,
-    @JsonKey(name: 'user_id') required String userId,
-    required String content,
+    @JsonKey(name: 'author_id') required String authorId,
+    required String body,
     @JsonKey(name: 'created_at') required DateTime createdAt,
   }) = _CommentModel;
 
@@ -22,16 +22,16 @@ class CommentModel with _$CommentModel {
   Comment toDomain() => Comment(
         id: id,
         taskId: taskId,
-        userId: userId,
-        content: content,
+        authorId: authorId,
+        body: body,
         createdAt: createdAt,
       );
 
   factory CommentModel.fromDomain(Comment domain) => CommentModel(
         id: domain.id,
         taskId: domain.taskId,
-        userId: domain.userId,
-        content: domain.content,
+        authorId: domain.authorId,
+        body: domain.body,
         createdAt: domain.createdAt,
       );
 }

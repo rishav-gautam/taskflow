@@ -24,9 +24,9 @@ mixin _$CommentModel {
   String get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'task_id')
   String get taskId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'user_id')
-  String get userId => throw _privateConstructorUsedError;
-  String get content => throw _privateConstructorUsedError;
+  @JsonKey(name: 'author_id')
+  String get authorId => throw _privateConstructorUsedError;
+  String get body => throw _privateConstructorUsedError;
   @JsonKey(name: 'created_at')
   DateTime get createdAt => throw _privateConstructorUsedError;
 
@@ -50,8 +50,8 @@ abstract class $CommentModelCopyWith<$Res> {
   $Res call({
     String id,
     @JsonKey(name: 'task_id') String taskId,
-    @JsonKey(name: 'user_id') String userId,
-    String content,
+    @JsonKey(name: 'author_id') String authorId,
+    String body,
     @JsonKey(name: 'created_at') DateTime createdAt,
   });
 }
@@ -73,8 +73,8 @@ class _$CommentModelCopyWithImpl<$Res, $Val extends CommentModel>
   $Res call({
     Object? id = null,
     Object? taskId = null,
-    Object? userId = null,
-    Object? content = null,
+    Object? authorId = null,
+    Object? body = null,
     Object? createdAt = null,
   }) {
     return _then(
@@ -87,13 +87,13 @@ class _$CommentModelCopyWithImpl<$Res, $Val extends CommentModel>
                 ? _value.taskId
                 : taskId // ignore: cast_nullable_to_non_nullable
                       as String,
-            userId: null == userId
-                ? _value.userId
-                : userId // ignore: cast_nullable_to_non_nullable
+            authorId: null == authorId
+                ? _value.authorId
+                : authorId // ignore: cast_nullable_to_non_nullable
                       as String,
-            content: null == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
+            body: null == body
+                ? _value.body
+                : body // ignore: cast_nullable_to_non_nullable
                       as String,
             createdAt: null == createdAt
                 ? _value.createdAt
@@ -117,8 +117,8 @@ abstract class _$$CommentModelImplCopyWith<$Res>
   $Res call({
     String id,
     @JsonKey(name: 'task_id') String taskId,
-    @JsonKey(name: 'user_id') String userId,
-    String content,
+    @JsonKey(name: 'author_id') String authorId,
+    String body,
     @JsonKey(name: 'created_at') DateTime createdAt,
   });
 }
@@ -139,8 +139,8 @@ class __$$CommentModelImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? taskId = null,
-    Object? userId = null,
-    Object? content = null,
+    Object? authorId = null,
+    Object? body = null,
     Object? createdAt = null,
   }) {
     return _then(
@@ -153,13 +153,13 @@ class __$$CommentModelImplCopyWithImpl<$Res>
             ? _value.taskId
             : taskId // ignore: cast_nullable_to_non_nullable
                   as String,
-        userId: null == userId
-            ? _value.userId
-            : userId // ignore: cast_nullable_to_non_nullable
+        authorId: null == authorId
+            ? _value.authorId
+            : authorId // ignore: cast_nullable_to_non_nullable
                   as String,
-        content: null == content
-            ? _value.content
-            : content // ignore: cast_nullable_to_non_nullable
+        body: null == body
+            ? _value.body
+            : body // ignore: cast_nullable_to_non_nullable
                   as String,
         createdAt: null == createdAt
             ? _value.createdAt
@@ -176,8 +176,8 @@ class _$CommentModelImpl extends _CommentModel {
   const _$CommentModelImpl({
     required this.id,
     @JsonKey(name: 'task_id') required this.taskId,
-    @JsonKey(name: 'user_id') required this.userId,
-    required this.content,
+    @JsonKey(name: 'author_id') required this.authorId,
+    required this.body,
     @JsonKey(name: 'created_at') required this.createdAt,
   }) : super._();
 
@@ -190,17 +190,17 @@ class _$CommentModelImpl extends _CommentModel {
   @JsonKey(name: 'task_id')
   final String taskId;
   @override
-  @JsonKey(name: 'user_id')
-  final String userId;
+  @JsonKey(name: 'author_id')
+  final String authorId;
   @override
-  final String content;
+  final String body;
   @override
   @JsonKey(name: 'created_at')
   final DateTime createdAt;
 
   @override
   String toString() {
-    return 'CommentModel(id: $id, taskId: $taskId, userId: $userId, content: $content, createdAt: $createdAt)';
+    return 'CommentModel(id: $id, taskId: $taskId, authorId: $authorId, body: $body, createdAt: $createdAt)';
   }
 
   @override
@@ -210,8 +210,9 @@ class _$CommentModelImpl extends _CommentModel {
             other is _$CommentModelImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.taskId, taskId) || other.taskId == taskId) &&
-            (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.content, content) || other.content == content) &&
+            (identical(other.authorId, authorId) ||
+                other.authorId == authorId) &&
+            (identical(other.body, body) || other.body == body) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt));
   }
@@ -219,7 +220,7 @@ class _$CommentModelImpl extends _CommentModel {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, id, taskId, userId, content, createdAt);
+      Object.hash(runtimeType, id, taskId, authorId, body, createdAt);
 
   /// Create a copy of CommentModel
   /// with the given fields replaced by the non-null parameter values.
@@ -239,8 +240,8 @@ abstract class _CommentModel extends CommentModel {
   const factory _CommentModel({
     required final String id,
     @JsonKey(name: 'task_id') required final String taskId,
-    @JsonKey(name: 'user_id') required final String userId,
-    required final String content,
+    @JsonKey(name: 'author_id') required final String authorId,
+    required final String body,
     @JsonKey(name: 'created_at') required final DateTime createdAt,
   }) = _$CommentModelImpl;
   const _CommentModel._() : super._();
@@ -254,10 +255,10 @@ abstract class _CommentModel extends CommentModel {
   @JsonKey(name: 'task_id')
   String get taskId;
   @override
-  @JsonKey(name: 'user_id')
-  String get userId;
+  @JsonKey(name: 'author_id')
+  String get authorId;
   @override
-  String get content;
+  String get body;
   @override
   @JsonKey(name: 'created_at')
   DateTime get createdAt;

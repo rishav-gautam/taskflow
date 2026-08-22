@@ -77,7 +77,7 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - [x] 04.03 — `OrgMember` (Scoping relationship with UserRole support)
   - [x] 04.04 — `Project` (Scoped project entity with ProjectStatus support)
   - [x] 04.05 — `Task` (Task lifecycle entity with status/priority enums and nullable assignee)
-  - [x] 04.06 — `Comment` (Read-only task comments)
+  - [x] 04.06 — `Comment` (Read-only task comments - renamed fields to `authorId`/`body` to match JSON schema)
   - [x] 04.07 — `Notification` (Task assignment events)
   - [x] 04.08 — Entity tests (`test/domain/entities/entities_test.dart`)
 - **Key Changes:**
@@ -98,7 +98,7 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - [x] 05.03 — `OrgMemberModel` (Freezed + json_serializable model)
   - [x] 05.04 — `ProjectModel` (Freezed + json_serializable model)
   - [x] 05.05 — `TaskModel` (Freezed + json_serializable model with custom due date format string serialization)
-  - [x] 05.06 — `CommentModel` (Freezed + json_serializable model)
+  - [x] 05.06 — `CommentModel` (Freezed + json_serializable model - renamed fields to `authorId`/`body` to match JSON schema)
   - [x] 05.07 — `NotificationModel` (Freezed + json_serializable model)
   - [x] 05.08 — `AuthCredentialModel` (Freezed + json_serializable model)
   - [x] 05.09 — `AuthResponseModel` (Freezed + json_serializable model)
@@ -118,19 +118,37 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 06 — Mock Data Source
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 06.01 — Data-source contract (`MockDataSource` interface)
+  - [x] 06.02 — Asset loader (Supports standard Flutter `AssetBundle` or VM file parsing injection)
+  - [x] 06.03 — Root JSON decoder (Parses asset JSON data into collections)
+  - [x] 06.04 — Organizations collection
+  - [x] 06.05 — Users collection
+  - [x] 06.06 — Org members collection
+  - [x] 06.07 — Projects collection
+  - [x] 06.08 — Tasks collection
+  - [x] 06.09 — Comments collection
+  - [x] 06.10 — Notifications collection
+  - [x] 06.11 — Auth collection
+  - [x] 06.12 — In-memory working store (Mutations are held in-memory, cascade deletes projects -> tasks)
+  - [x] 06.13 — Artificial delay (Simulates 500ms network latency; can be toggled off in tests)
+  - [x] 06.14 — Data-source tests (`test/data/datasources/mock_data_source_test.dart`)
+- **Key Changes:**
+  - Created `lib/debug/mock_scenario.dart` and `lib/debug/mock_scenario_controller.dart` to simulate `normal`, `offline`, `error404`, `errorTimeout`, and `errorValidation` states.
+  - Implemented `MockDataSourceImpl` supporting in-memory CRUD operations, cascade deletes, error simulation throwing the correct `AppException` subclass.
+  - Added [`test/data/datasources/mock_data_source_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/data/datasources/mock_data_source_test.dart) covering mock data validation, project/task lifecycle, and all scenario-control exceptions.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (44/44 tests passed)
+
+---
+
+## Phase 07 — Repository Contracts
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 06.01 — Data-source contract
-  - [ ] 06.02 — Asset loader
-  - [ ] 06.03 — Root JSON decoder
-  - [ ] 06.04 — Organizations collection
-  - [ ] 06.05 — Users collection
-  - [ ] 06.06 — Org members collection
-  - [ ] 06.07 — Projects collection
-  - [ ] 06.08 — Tasks collection
-  - [ ] 06.09 — Comments collection
-  - [ ] 06.10 — Notifications collection
-  - [ ] 06.11 — Auth collection
-  - [ ] 06.12 — In-memory working store
-  - [ ] 06.13 — Artificial delay
-  - [ ] 06.14 — Data-source tests
+  - [ ] 07.01 — `AuthRepository`
+  - [ ] 07.02 — `ProjectRepository`
+  - [ ] 07.03 — `TaskRepository`
+  - [ ] 07.04 — `UserRepository`
+  - [ ] 07.05 — `NotificationRepository`

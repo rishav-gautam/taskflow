@@ -141,20 +141,20 @@ void main() {
       final jsonMap = {
         'id': 'cmt_3001',
         'task_id': 'task_2001',
-        'user_id': 'user_001',
-        'content': 'Great work',
+        'author_id': 'user_001',
+        'body': 'Great work',
         'created_at': '2025-12-02T10:00:00Z',
       };
 
       final model = CommentModel.fromJson(jsonMap);
       expect(model.id, equals('cmt_3001'));
       expect(model.taskId, equals('task_2001'));
-      expect(model.userId, equals('user_001'));
-      expect(model.content, equals('Great work'));
+      expect(model.authorId, equals('user_001'));
+      expect(model.body, equals('Great work'));
 
       final domain = model.toDomain();
       expect(domain.id, equals(model.id));
-      expect(domain.content, equals(model.content));
+      expect(domain.body, equals(model.body));
 
       final backToModel = CommentModel.fromDomain(domain);
       expect(backToModel, equals(model));
