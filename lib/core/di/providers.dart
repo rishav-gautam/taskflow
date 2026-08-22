@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/datasources/local_cache_data_source.dart';
 import '../../data/datasources/mock_data_source.dart';
+import '../../data/datasources/secure_storage.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../data/repositories/notification_repository_impl.dart';
 import '../../data/repositories/project_repository_impl.dart';
@@ -15,6 +16,10 @@ final mockDataSourceProvider = Provider<MockDataSource>((ref) {
 
 final cacheDataSourceProvider = Provider<LocalCacheDataSource>((ref) {
   return LocalCacheDataSourceImpl();
+});
+
+final secureStorageProvider = Provider<SecureStorage>((ref) {
+  return SecureStorageImpl();
 });
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {

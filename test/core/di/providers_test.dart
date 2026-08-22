@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:taskflow/core/di/providers.dart';
 import 'package:taskflow/data/datasources/local_cache_data_source.dart';
 import 'package:taskflow/data/datasources/mock_data_source.dart';
+import 'package:taskflow/data/datasources/secure_storage.dart';
 import 'package:taskflow/data/repositories/auth_repository_impl.dart';
 import 'package:taskflow/data/repositories/notification_repository_impl.dart';
 import 'package:taskflow/data/repositories/project_repository_impl.dart';
@@ -21,6 +22,7 @@ void main() {
 
       expect(container.read(mockDataSourceProvider), isA<MockDataSourceImpl>());
       expect(container.read(cacheDataSourceProvider), isA<LocalCacheDataSourceImpl>());
+      expect(container.read(secureStorageProvider), isA<SecureStorageImpl>());
       expect(container.read(authRepositoryProvider), isA<AuthRepositoryImpl>());
       expect(container.read(projectRepositoryProvider), isA<ProjectRepositoryImpl>());
       expect(container.read(taskRepositoryProvider), isA<TaskRepositoryImpl>());

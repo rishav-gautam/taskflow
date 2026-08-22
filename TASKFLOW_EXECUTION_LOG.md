@@ -286,11 +286,30 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 14 — Secure Session Storage
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 14.01 — Secure storage wrapper (Creates abstract interface SecureStorage)
+  - [x] 14.02 — Save access token (Writes token and calculated expiry ISO timestamps securely)
+  - [x] 14.03 — Save refresh token (Writes refresh token value securely)
+  - [x] 14.04 — Save session metadata (Stores user ID, organization ID, and role mapping; never stores passwords)
+  - [x] 14.05 — Read session (Fetches full stored token and metadata variables)
+  - [x] 14.06 — Clear session (Wipes out all stored session credentials from hardware secure store)
+  - [x] 14.07 — Storage tests (`test/data/datasources/secure_storage_test.dart`)
+- **Key Changes:**
+  - Implemented `SecureStorageImpl` wrapping `FlutterSecureStorage` in [`lib/data/datasources/secure_storage.dart`](file:///Users/rishavgautam/Documents/newPro/lib/data/datasources/secure_storage.dart).
+  - Registered `secureStorageProvider` inside [`lib/core/di/providers.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/providers.dart).
+  - Added [`test/data/datasources/secure_storage_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/data/datasources/secure_storage_test.dart) verifying write/read and deletion calls.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (90/90 tests passed)
+
+---
+
+## Phase 15 — Token Expiry and Refresh
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 14.01 — SecureStorage contract
-  - [ ] 14.02 — FlutterSecureStorage integration
-  - [ ] 14.03 — Write credentials (Access Token, Refresh Token, User ID, Org ID, Role)
-  - [ ] 14.04 — Read credentials
-  - [ ] 14.05 — Clear credentials
-  - [ ] 14.06 — Secure storage tests
+  - [ ] 15.01 — Injectable clock
+  - [ ] 15.02 — Token expiration check
+  - [ ] 15.03 — Intercept repository calls
+  - [ ] 15.04 — Automatic token refresh flow
+  - [ ] 15.05 — Automatic refresh tests
