@@ -13,6 +13,8 @@ import '../../domain/repositories/repositories.dart';
 import '../../domain/usecases/usecases.dart';
 import '../../features/auth/state/auth_notifier.dart';
 import '../../features/auth/state/auth_state.dart';
+import '../../features/projects/state/project_list_state.dart';
+import '../../features/projects/state/project_notifier.dart';
 
 final mockDataSourceProvider = Provider<MockDataSource>((ref) {
   return MockDataSourceImpl();
@@ -152,3 +154,18 @@ final authNotifierProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref
     secureStorage: ref.watch(secureStorageProvider),
   );
 });
+
+// Project Notifier Provider — scoped per organization via family.
+// Usage: ref.watch(projectNotifierProvider('org_1'))
+final projectNotifierProvider =
+    StateNotifierProvider.family<ProjectNotifier, ProjectListState, String>(
+  (ref, orgId) {
+    return ProjectNotifier(
+      getProjectsUseCase: ref.watch(getProjectsUseCaseProvider),
+      createProjectUseCase: ref.watch(createProjectUseCaseProvider),
+      updateProjectUseCase: ref.watch(updateProjectUseCaseProvider),
+      deleteProjectUseCase: ref.watch(deleteProjectUseCaseProvider),
+      orgId: orgId,
+    );
+  },
+);
