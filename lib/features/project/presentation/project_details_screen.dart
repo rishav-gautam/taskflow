@@ -419,7 +419,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                 ),
               ),
               TextButton.icon(
-                onPressed: () => context.go(
+                onPressed: () => context.push(
                   '/projects/${widget.id}/tasks',
                   extra: _project,
                 ),
@@ -443,7 +443,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
             task: task,
             isDark: isDark,
             onTap: () =>
-                context.go('/projects/${widget.id}/tasks/${task.id}'),
+                context.push('/projects/${widget.id}/tasks/${task.id}'),
           ),
         ),
       ],

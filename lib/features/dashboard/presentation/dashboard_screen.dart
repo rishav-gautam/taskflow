@@ -389,7 +389,7 @@ class DashboardScreen extends ConsumerWidget {
           ),
         ),
         trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: () => context.go('/projects/${project.id}/tasks', extra: project),
+        onTap: () => context.push('/projects/${project.id}'),
       ),
     );
   }

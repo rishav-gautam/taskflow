@@ -269,7 +269,7 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
       floatingActionButton: FloatingActionButton(
         key: const Key('add_task_fab'),
         onPressed: () {
-          context.go('/projects/${widget.projectId}/tasks/new');
+          context.push('/projects/${widget.projectId}/tasks/new');
         },
         child: const Icon(Icons.add),
       ),
@@ -402,7 +402,7 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
                   task: task,
                   assigneeName: assigneeName,
                   onTap: () {
-                    context.go('/projects/${widget.projectId}/tasks/${task.id}');
+                    context.push('/projects/${widget.projectId}/tasks/${task.id}');
                   },
                 );
               },
@@ -418,7 +418,7 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
                   task: task,
                   assigneeName: assigneeName,
                   onTap: () {
-                    context.go('/projects/${widget.projectId}/tasks/${task.id}');
+                    context.push('/projects/${widget.projectId}/tasks/${task.id}');
                   },
                 );
               },
@@ -426,3 +426,4 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
     );
   }
 }
+
