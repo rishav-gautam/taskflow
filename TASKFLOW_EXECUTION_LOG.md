@@ -996,6 +996,27 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 376/376 tests passed successfully! ✅)
   - Git commit: `feat(phase-51): implement task widget tests covering loading, empty, error, success, badges, and assignee display`
 
+---
+
+## Phase 52 — Offline / Error Tests
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 52.01 — Offline state (Offline banner display on network loss)
+  - [x] 52.02 — Cached projects (Repository fallback to `LocalCacheDataSource`)
+  - [x] 52.03 — Cached tasks (Repository fallback to `LocalCacheDataSource`)
+  - [x] 52.04 — Stale indicator (Showing cached data banner)
+  - [x] 52.05 — 404 (`NotFoundException` resource code and message format)
+  - [x] 52.06 — Timeout (`AppTimeoutException` timeout error handling)
+  - [x] 52.07 — Validation (`ValidationException` preserving `fieldErrors` map)
+  - [x] 52.08 — Retry (`ErrorView` retry action callback execution)
+- **Key Changes:**
+  - Created [`offline_error_test_suite.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/offline/offline_error_test_suite.dart) with 8 comprehensive unit and widget tests covering all offline and failure modes.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (Clean, 0 errors)
+  - `flutter test`: Exit code 0 (All 384/384 tests passed successfully! ✅)
+  - Git commit: `feat(phase-52): implement offline and error tests covering cache fallback, banners, 404, timeouts, validation, and retry`
+
+
 
 
 
