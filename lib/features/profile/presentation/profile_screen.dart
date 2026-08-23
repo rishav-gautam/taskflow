@@ -22,12 +22,22 @@ class ProfileScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: isDark ? AppTheme.darkBackground : AppTheme.lightBackground,
       appBar: AppBar(
-        title: const Text('Profile & Settings', style: TextStyle(fontWeight: FontWeight.w700)),
+        title: const Text(
+          'Profile & Settings',
+          style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: -0.3),
+        ),
         elevation: 0,
+        centerTitle: false,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           tooltip: 'Back to Projects',
-          onPressed: () => context.go('/'),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/');
+            }
+          },
         ),
       ),
       body: ResponsiveContainer(
@@ -38,7 +48,7 @@ class ProfileScreen extends ConsumerWidget {
             Expanded(
               child: switch (state) {
                 ProfileStateInitial() || ProfileStateLoading() =>
-                  const Center(child: CircularProgressIndicator()),
+                  const Center(child: CircularProgressIndicator(color: AppTheme.primary)),
                 ProfileStateError(:final message) => _buildErrorView(context, ref, message, isDark),
                 ProfileStateSuccess(:final profile) => _buildContentView(context, ref, profile, isDark),
               },
@@ -56,7 +66,14 @@ class ProfileScreen extends ConsumerWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline_rounded, color: AppTheme.statusTodo, size: 56),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppTheme.statusTodo.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.error_outline_rounded, color: AppTheme.statusTodo, size: 48),
+            ),
             const SizedBox(height: 16),
             Text(
               'Failed to load profile',
@@ -71,6 +88,12 @@ class ProfileScreen extends ConsumerWidget {
             const SizedBox(height: 24),
             ElevatedButton.icon(
               key: const Key('profile_retry_button'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppTheme.primary,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
               icon: const Icon(Icons.refresh_rounded),
               label: const Text('Retry'),
               onPressed: () => ref.read(profileNotifierProvider.notifier).loadProfile(),
@@ -85,171 +108,301 @@ class ProfileScreen extends ConsumerWidget {
     final currentThemeMode = ref.watch(themeModeProvider);
 
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
-        // 1. User Header Card
-        _buildUserHeaderCard(context, profile, isDark),
+        // 1. Premium Hero Profile Card
+        _buildHeroProfileCard(context, profile, isDark),
         const SizedBox(height: 20),
 
-        // 2. Organization Section
-        _buildSectionHeader(context, 'Workspace', isDark),
-        const SizedBox(height: 8),
+        // 2. Organization / Workspace Card
+        _buildSectionHeader(context, 'WORKSPACE & ORGANISATION', isDark),
+        const SizedBox(height: 10),
         _buildWorkspaceCard(context, profile, isDark),
         const SizedBox(height: 24),
 
-        // 3. Appearance Section
-        _buildSectionHeader(context, 'Appearance', isDark),
-        const SizedBox(height: 8),
+        // 3. Appearance Card
+        _buildSectionHeader(context, 'APP PREFERENCES', isDark),
+        const SizedBox(height: 10),
         _buildAppearanceCard(context, ref, currentThemeMode, isDark),
         const SizedBox(height: 24),
 
-        // 4. Developer Tools Section
-        _buildSectionHeader(context, 'Developer Tools', isDark),
-        const SizedBox(height: 8),
+        // 4. Developer Tools Card
+        _buildSectionHeader(context, 'DIAGNOSTICS & SYSTEM', isDark),
+        const SizedBox(height: 10),
         _buildDeveloperToolsCard(context, isDark),
         const SizedBox(height: 32),
 
-        // 5. Logout Button
+        // 5. Logout Action
         _buildLogoutButton(context, ref, isDark),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
       ],
     );
   }
 
   Widget _buildSectionHeader(BuildContext context, String title, bool isDark) {
-    return Text(
-      title,
-      style: TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.5,
-        color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
+    return Padding(
+      padding: const EdgeInsets.only(left: 4),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 11.5,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.8,
+          color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted,
+        ),
       ),
     );
   }
 
-  Widget _buildUserHeaderCard(BuildContext context, UserProfile profile, bool isDark) {
+  Widget _buildHeroProfileCard(BuildContext context, UserProfile profile, bool isDark) {
     final isAdmin = profile.role == UserRole.orgAdmin;
 
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: isDark ? AppTheme.darkBorder : AppTheme.lightBorder),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: isDark
+              ? [
+                  const Color(0xFF1E2433),
+                  const Color(0xFF151922),
+                ]
+              : [
+                  Colors.white,
+                  const Color(0xFFF6F8FC),
+                ],
+        ),
+        border: Border.all(
+          color: isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFE2E8F0),
+          width: 1.5,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: isDark ? Colors.black.withValues(alpha: 0.35) : Colors.black.withValues(alpha: 0.04),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
-      color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            // Avatar
-            CircleAvatar(
-              radius: 40,
-              backgroundColor: AppTheme.primary.withValues(alpha: 0.15),
-              child: Text(
-                profile.initials,
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.primary,
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // Name
-            Text(
-              profile.name,
-              key: const Key('profile_name_text'),
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary,
-                  ),
-            ),
-            const SizedBox(height: 4),
-
-            // Email
-            Text(
-              profile.email,
-              key: const Key('profile_email_text'),
-              style: TextStyle(
-                fontSize: 14,
-                color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // Role Badge
-            Container(
-              key: const Key('profile_role_badge'),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Stack(
+        children: [
+          // Subtle top-right accent glow
+          Positioned(
+            right: -20,
+            top: -20,
+            child: Container(
+              width: 140,
+              height: 140,
               decoration: BoxDecoration(
-                color: (isAdmin ? AppTheme.primary : AppTheme.lightTextMuted).withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: (isAdmin ? AppTheme.primary : AppTheme.lightTextMuted).withValues(alpha: 0.3),
-                ),
+                shape: BoxShape.circle,
+                color: (isAdmin ? AppTheme.primary : AppTheme.accent).withValues(alpha: 0.12),
               ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    isAdmin ? Icons.shield_outlined : Icons.person_outline_rounded,
-                    size: 14,
-                    color: isAdmin ? AppTheme.primary : (isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                // Avatar with outer gradient ring
+                Stack(
+                  alignment: Alignment.bottomRight,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(3.5),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          colors: isAdmin
+                              ? [AppTheme.primary, const Color(0xFF8B5CF6)]
+                              : [AppTheme.accent, const Color(0xFF38BDF8)],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: (isAdmin ? AppTheme.primary : AppTheme.accent).withValues(alpha: 0.3),
+                            blurRadius: 16,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: CircleAvatar(
+                        radius: 42,
+                        backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+                        child: Text(
+                          profile.initials,
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w800,
+                            color: isAdmin ? AppTheme.primary : AppTheme.accent,
+                          ),
+                        ),
+                      ),
+                    ),
+                    // Status Badge Indicator
+                    Container(
+                      padding: const EdgeInsets.all(2.5),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF1E2433) : Colors.white,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Container(
+                        width: 14,
+                        height: 14,
+                        decoration: const BoxDecoration(
+                          color: AppTheme.statusDone,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+
+                // Name
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        profile.name,
+                        key: const Key('profile_name_text'),
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 22,
+                              letterSpacing: -0.4,
+                              color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary,
+                            ),
+                      ),
+                    ),
+                    if (isAdmin) ...[
+                      const SizedBox(width: 6),
+                      const Icon(Icons.verified_rounded, color: AppTheme.primary, size: 20),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 4),
+
+                // Email
+                Text(
+                  profile.email,
+                  key: const Key('profile_email_text'),
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w500,
+                    color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
                   ),
-                  const SizedBox(width: 6),
-                  Text(
-                    profile.roleDisplayName,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: isAdmin ? AppTheme.primary : (isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary),
+                ),
+                const SizedBox(height: 16),
+
+                // Role Pill Badge
+                Container(
+                  key: const Key('profile_role_badge'),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: (isAdmin ? AppTheme.primary : AppTheme.accent).withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(30),
+                    border: Border.all(
+                      color: (isAdmin ? AppTheme.primary : AppTheme.accent).withValues(alpha: 0.35),
+                      width: 1.2,
                     ),
                   ),
-                ],
-              ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        isAdmin ? Icons.shield_rounded : Icons.person_rounded,
+                        size: 15,
+                        color: isAdmin ? AppTheme.primary : AppTheme.accent,
+                      ),
+                      const SizedBox(width: 7),
+                      Text(
+                        profile.roleDisplayName.toUpperCase(),
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.6,
+                          color: isAdmin ? AppTheme.primary : AppTheme.accent,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildWorkspaceCard(BuildContext context, UserProfile profile, bool isDark) {
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: isDark ? AppTheme.darkBorder : AppTheme.lightBorder),
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: isDark ? AppTheme.darkBorder : AppTheme.lightBorder,
+          width: 1.2,
+        ),
       ),
-      color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: AppTheme.accent.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: const Icon(Icons.corporate_fare_rounded, color: AppTheme.accent, size: 22),
-        ),
-        title: Text(
-          profile.orgName,
-          key: const Key('profile_org_name_text'),
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 15,
-            color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary,
-          ),
-        ),
-        subtitle: Text(
-          'Organization ID: ${profile.orgId}',
-          key: const Key('profile_org_id_text'),
-          style: TextStyle(
-            fontSize: 12,
-            color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted,
-          ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFF6366F1).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: const Icon(Icons.corporate_fare_rounded, color: Color(0xFF6366F1), size: 24),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    profile.orgName,
+                    key: const Key('profile_org_name_text'),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15.5,
+                      letterSpacing: -0.2,
+                      color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Workspace ID: ${profile.orgId}',
+                    key: const Key('profile_org_id_text'),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: isDark ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFF1F5F9),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                'Active',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.statusDone,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -261,97 +414,139 @@ class ProfileScreen extends ConsumerWidget {
     ThemeMode currentThemeMode,
     bool isDark,
   ) {
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: isDark ? AppTheme.darkBorder : AppTheme.lightBorder),
-      ),
-      color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Theme Mode',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
-                color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary,
-              ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: SegmentedButton<ThemeMode>(
-                key: const Key('theme_mode_segmented_button'),
-                segments: const [
-                  ButtonSegment(
-                    value: ThemeMode.system,
-                    icon: Icon(Icons.brightness_auto_rounded, size: 16),
-                    label: Text('System', style: TextStyle(fontSize: 12)),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.light,
-                    icon: Icon(Icons.light_mode_rounded, size: 16),
-                    label: Text('Light', style: TextStyle(fontSize: 12)),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.dark,
-                    icon: Icon(Icons.dark_mode_rounded, size: 16),
-                    label: Text('Dark', style: TextStyle(fontSize: 12)),
-                  ),
-                ],
-                selected: {currentThemeMode},
-                onSelectionChanged: (Set<ThemeMode> newSelection) {
-                  ref.read(themeModeProvider.notifier).setThemeMode(newSelection.first);
-                },
-              ),
-            ),
-          ],
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: isDark ? AppTheme.darkBorder : AppTheme.lightBorder,
+          width: 1.2,
         ),
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.amber.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(Icons.palette_outlined, color: Colors.amber, size: 20),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Theme Mode',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14.5,
+                        color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary,
+                      ),
+                    ),
+                    Text(
+                      'Choose your visual preference',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<ThemeMode>(
+              key: const Key('theme_mode_segmented_button'),
+              style: ButtonStyle(
+                shape: WidgetStateProperty.all(
+                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                ),
+              ),
+              segments: const [
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  icon: Icon(Icons.brightness_auto_rounded, size: 16),
+                  label: Text('System', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  icon: Icon(Icons.light_mode_rounded, size: 16),
+                  label: Text('Light', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.dark,
+                  icon: Icon(Icons.dark_mode_rounded, size: 16),
+                  label: Text('Dark', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                ),
+              ],
+              selected: {currentThemeMode},
+              onSelectionChanged: (Set<ThemeMode> newSelection) {
+                ref.read(themeModeProvider.notifier).setThemeMode(newSelection.first);
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildDeveloperToolsCard(BuildContext context, bool isDark) {
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: isDark ? AppTheme.darkBorder : AppTheme.lightBorder),
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: isDark ? AppTheme.darkBorder : AppTheme.lightBorder,
+          width: 1.2,
+        ),
       ),
-      color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
       child: ListTile(
         key: const Key('profile_debug_settings_tile'),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         leading: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: AppTheme.primary.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: const Icon(Icons.bug_report_outlined, color: AppTheme.primary, size: 22),
         ),
         title: Text(
           'Debug Settings',
           style: TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            fontSize: 14.5,
             color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary,
           ),
         ),
         subtitle: Text(
-          'Simulate mock scenarios & faults',
+          'Simulate mock scenarios, faults & latency',
           style: TextStyle(
             fontSize: 12,
             color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted,
           ),
         ),
-        trailing: Icon(
-          Icons.chevron_right_rounded,
-          color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted,
+        trailing: Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: isDark ? Colors.white.withValues(alpha: 0.04) : Colors.black.withValues(alpha: 0.03),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(
+            Icons.chevron_right_rounded,
+            size: 20,
+            color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
+          ),
         ),
         onTap: () => context.push('/debug'),
       ),
@@ -365,16 +560,17 @@ class ProfileScreen extends ConsumerWidget {
         key: const Key('profile_logout_button'),
         style: OutlinedButton.styleFrom(
           foregroundColor: AppTheme.statusTodo,
-          side: const BorderSide(color: AppTheme.statusTodo),
-          padding: const EdgeInsets.symmetric(vertical: 14),
+          side: BorderSide(color: AppTheme.statusTodo.withValues(alpha: 0.6), width: 1.4),
+          backgroundColor: AppTheme.statusTodo.withValues(alpha: 0.05),
+          padding: const EdgeInsets.symmetric(vertical: 15),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(16),
           ),
         ),
         icon: const Icon(Icons.logout_rounded, size: 20),
         label: const Text(
           'Log Out',
-          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, letterSpacing: 0.2),
         ),
         onPressed: () => _confirmLogout(context, ref),
       ),
@@ -386,22 +582,35 @@ class ProfileScreen extends ConsumerWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         key: const Key('logout_confirmation_dialog'),
-        title: const Text('Log Out'),
-        content: const Text('Are you sure you want to log out of your account?'),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Row(
+          children: [
+            Icon(Icons.logout_rounded, color: AppTheme.statusTodo, size: 24),
+            SizedBox(width: 10),
+            Text('Log Out', style: TextStyle(fontWeight: FontWeight.w700)),
+          ],
+        ),
+        content: const Text(
+          'Are you sure you want to log out? You will need to sign in again to access your workspace.',
+          style: TextStyle(fontSize: 14),
+        ),
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         actions: [
           TextButton(
             key: const Key('logout_cancel_button'),
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: const Text('Cancel', style: TextStyle(fontWeight: FontWeight.w600)),
           ),
           ElevatedButton(
             key: const Key('logout_confirm_button'),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.statusTodo,
               foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
             ),
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Log Out'),
+            child: const Text('Log Out', style: TextStyle(fontWeight: FontWeight.w700)),
           ),
         ],
       ),
