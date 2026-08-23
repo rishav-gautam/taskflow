@@ -5,6 +5,8 @@ import '../../../app/theme/app_theme.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/widgets/offline_banner.dart';
 import '../../../domain/entities/entities.dart';
+import '../../notifications/state/notification_notifier.dart';
+import '../../notifications/state/notification_state.dart';
 import '../../projects/state/project_list_state.dart';
 import 'widgets/project_card.dart';
 
@@ -129,11 +131,26 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           tooltip: 'Debug Settings',
           onPressed: () => context.push('/debug'),
         ),
-        IconButton(
-          icon: const Icon(Icons.notifications_none_rounded),
-          color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
-          tooltip: 'Notifications',
-          onPressed: () {},
+        Consumer(
+          builder: (context, ref, _) {
+            final notificationState = ref.watch(notificationNotifierProvider);
+            final unreadCount = switch (notificationState) {
+              NotificationStateSuccess(:final unreadCount) => unreadCount,
+              _ => 0,
+            };
+
+            return IconButton(
+              key: const Key('notifications_button'),
+              icon: Badge.count(
+                count: unreadCount,
+                isLabelVisible: unreadCount > 0,
+                child: const Icon(Icons.notifications_none_rounded),
+              ),
+              color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
+              tooltip: 'Notifications',
+              onPressed: () => context.push('/notifications'),
+            );
+          },
         ),
         IconButton(
           icon: const Icon(Icons.person_outline_rounded),

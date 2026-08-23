@@ -5,6 +5,8 @@ import 'package:intl/intl.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/widgets/offline_banner.dart';
 import '../../../domain/entities/entities.dart';
+import '../../notifications/state/notification_notifier.dart';
+import '../../notifications/state/notification_state.dart';
 import '../domain/dashboard_summary.dart';
 import '../state/dashboard_notifier.dart';
 import '../state/dashboard_state.dart';
@@ -23,6 +25,26 @@ class DashboardScreen extends ConsumerWidget {
         title: const Text('Dashboard', style: TextStyle(fontWeight: FontWeight.w700)),
         elevation: 0,
         actions: [
+          Consumer(
+            builder: (context, ref, _) {
+              final notificationState = ref.watch(notificationNotifierProvider);
+              final unreadCount = switch (notificationState) {
+                NotificationStateSuccess(:final unreadCount) => unreadCount,
+                _ => 0,
+              };
+
+              return IconButton(
+                key: const Key('dashboard_notifications_button'),
+                icon: Badge.count(
+                  count: unreadCount,
+                  isLabelVisible: unreadCount > 0,
+                  child: const Icon(Icons.notifications_none_rounded),
+                ),
+                tooltip: 'Notifications',
+                onPressed: () => context.push('/notifications'),
+              );
+            },
+          ),
           IconButton(
             key: const Key('dashboard_refresh_button'),
             icon: const Icon(Icons.refresh_rounded),

@@ -24,6 +24,8 @@ abstract interface class MockDataSource {
   Future<TaskModel> createTask(TaskModel task);
   Future<TaskModel> updateTask(TaskModel task);
   Future<void> deleteTask(String taskId);
+  Future<NotificationModel> markNotificationAsRead(String id);
+  Future<void> markAllNotificationsAsRead(String userId);
   Future<void> reset();
 }
 
@@ -268,5 +270,27 @@ class MockDataSourceImpl implements MockDataSource {
       throw const NotFoundException(message: 'Task not found.');
     }
     _tasks.removeAt(index);
+  }
+
+  @override
+  Future<NotificationModel> markNotificationAsRead(String id) async {
+    await _checkScenarioAndDelay();
+    final index = _notifications.indexWhere((n) => n.id == id);
+    if (index == -1) {
+      throw const NotFoundException(message: 'Notification not found.');
+    }
+    final updated = _notifications[index].copyWith(read: true);
+    _notifications[index] = updated;
+    return updated;
+  }
+
+  @override
+  Future<void> markAllNotificationsAsRead(String userId) async {
+    await _checkScenarioAndDelay();
+    for (int i = 0; i < _notifications.length; i++) {
+      if (_notifications[i].userId == userId) {
+        _notifications[i] = _notifications[i].copyWith(read: true);
+      }
+    }
   }
 }

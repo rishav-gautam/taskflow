@@ -764,6 +764,33 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 295/295 tests passed successfully! ✅)
   - Git commit: `feat(phase-40): implement workspace dashboard with metrics overview, overdue alerts, recent projects, and tests`
 
+---
+
+## Phase 41 — Notifications
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 41.01 — Notification repository (`NotificationRepository` and `NotificationRepositoryImpl`)
+  - [x] 41.02 — Notification provider (`NotificationNotifier` and `notificationNotifierProvider`)
+  - [x] 41.03 — Current-user filtering (scoped by current session `userId`)
+  - [x] 41.04 — Notification list (`NotificationListScreen` with status cards, timestamps, and empty view)
+  - [x] 41.05 — Unread badge (`Badge.count` displayed on notification icon in AppBars)
+  - [x] 41.06 — Notification → task navigation (tapping notification marks as read and pushes to `/projects/:id/tasks/:taskId`)
+  - [x] 41.07 — Missing-task handling (displays floating SnackBar when target task has been removed/deleted)
+  - [x] 41.08 — Notification tests (repository, notifier, and widget test suite)
+- **Key Changes:**
+  - Updated [`mock_data_source.dart`](file:///Users/rishavgautam/Documents/newPro/lib/data/datasources/mock_data_source.dart) with `markNotificationAsRead` and `markAllNotificationsAsRead`.
+  - Created [`notification_repository.dart`](file:///Users/rishavgautam/Documents/newPro/lib/domain/repositories/notification_repository.dart) and [`notification_repository_impl.dart`](file:///Users/rishavgautam/Documents/newPro/lib/data/repositories/notification_repository_impl.dart).
+  - Created [`notification_state.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/notifications/state/notification_state.dart) and [`notification_notifier.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/notifications/state/notification_notifier.dart).
+  - Built [`notification_list_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/notifications/presentation/notification_list_screen.dart).
+  - Added `/notifications` route in [`app_router.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/router/app_router.dart).
+  - Added unread badge in [`project_list_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/projects/presentation/project_list_page.dart) and [`dashboard_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/dashboard/presentation/dashboard_screen.dart).
+  - Added unit and widget tests in [`notification_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/notifications/notification_test.dart) and updated [`notification_repository_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/data/repositories/notification_repository_test.dart).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (Clean, 0 errors)
+  - `flutter test`: Exit code 0 (All 302/302 tests passed successfully! ✅)
+  - Git commit: `feat(phase-41): implement notification system with user filtering, unread badge, task navigation, and tests`
+
+
 
 
 
