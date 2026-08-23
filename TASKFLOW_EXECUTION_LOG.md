@@ -487,15 +487,41 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 29 — Task State
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 29.01 — `TaskListState` (Sealed class: `initial`, `loading`, `success`, `empty`, `error`, `refreshing` with `TaskFilter` state integration)
+  - [x] 29.02 — `TaskNotifier` (`StateNotifier` scoping CRUD methods and state updates per projectId via `.family`)
+  - [x] 29.03 — Load tasks (Transitions `initial` → `loading` → `success` | `empty` | `error`)
+  - [x] 29.04 — Refresh tasks (Silent refresh: `success` → `refreshing` → `success` | `empty` | `error`)
+  - [x] 29.05 — Create task (Inserts task and prepends to state list)
+  - [x] 29.06 — Update task (In-place task replacement in the current state list)
+  - [x] 29.07 — Delete task (Removes task and sets state to `empty` if last task is deleted)
+  - [x] 29.08 — Update status (Copies task with new `TaskStatus` and triggers update)
+  - [x] 29.09 — Update priority (Copies task with new `TaskPriority` and triggers update)
+  - [x] 29.10 — Assign task (Invokes `AssignTaskUseCase` and updates state task in-place)
+  - [x] 29.11 — Unassign task (Invokes `UnassignTaskUseCase` and updates state task in-place)
+  - [x] 29.12 — Unit tests (Full coverage for loading, silent refreshes, creation, updates, deletes, assignment, unassignment, and status/priority changes)
+- **Key Changes:**
+  - Created [`lib/features/tasks/state/task_list_state.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/tasks/state/task_list_state.dart) — sealed class with 6 constructors.
+  - Created [`lib/features/tasks/state/task_notifier.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/tasks/state/task_notifier.dart) — `StateNotifier` managing task updates, scoped per `projectId` via `.family`.
+  - Created [`test/features/tasks/state/task_notifier_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/tasks/state/task_notifier_test.dart) — 13 unit tests.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No compilation errors)
+  - `flutter test`: Exit code 0 (All 235/235 tests passed successfully! ✅)
+  - Git commit: `feat(phase-29): implement TaskNotifier and TaskListState with full unit test coverage`
+
+---
+
+## Phase 30 — Task List
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 29.01 — `TaskListState`
-  - [ ] 29.02 — `TaskNotifier`
-  - [ ] 29.03 — Load tasks
-  - [ ] 29.04 — Refresh tasks
-  - [ ] 29.05 — Create task
-  - [ ] 29.06 — Update task
-  - [ ] 29.07 — Delete task
-  - [ ] 29.08 — Unit tests
+  - [ ] 30.01 — `TaskCard`
+  - [ ] 30.02 — `TaskListPage`
+  - [ ] 30.03 — Loading state
+  - [ ] 30.04 — Empty state
+  - [ ] 30.05 — Error state
+  - [ ] 30.06 — Pull-to-refresh
+  - [ ] 30.07 — Widget tests
+
 
 
