@@ -74,6 +74,14 @@ class FakeSecureStorage implements SecureStorage {
   Future<void> clearSession() async {
     _data.clear();
   }
+
+  @override
+  Future<void> saveThemeMode(String mode) async {
+    _data['theme_mode'] = mode;
+  }
+
+  @override
+  Future<String?> getThemeMode() async => _data['theme_mode'];
 }
 
 void main() {

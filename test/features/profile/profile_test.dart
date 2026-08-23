@@ -54,6 +54,8 @@ void main() {
     );
     when(() => mockUserRepository.getUserById('user_1')).thenAnswer((_) async => testUser);
     when(() => mockDataSource.getOrganizations()).thenAnswer((_) async => [testOrgModel]);
+    when(() => mockSecureStorage.getThemeMode()).thenAnswer((_) async => null);
+    when(() => mockSecureStorage.saveThemeMode(any())).thenAnswer((_) async {});
   });
 
   group('42.01 — UserProfile Domain Entity Tests', () {
@@ -86,7 +88,7 @@ void main() {
 
   group('42.04 — ThemeModeNotifier Tests', () {
     test('starts with system and updates properly', () {
-      final notifier = ThemeModeNotifier();
+      final notifier = ThemeModeNotifier(mockSecureStorage);
       expect(notifier.state, equals(ThemeMode.system));
 
       notifier.setThemeMode(ThemeMode.dark);

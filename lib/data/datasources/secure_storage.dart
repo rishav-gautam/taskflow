@@ -14,6 +14,8 @@ abstract interface class SecureStorage {
   });
   Future<Map<String, String>?> getSessionMetadata();
   Future<void> clearSession();
+  Future<void> saveThemeMode(String mode);
+  Future<String?> getThemeMode();
 }
 
 class SecureStorageImpl implements SecureStorage {
@@ -26,6 +28,7 @@ class SecureStorageImpl implements SecureStorage {
   static const _keyUserId = 'user_id';
   static const _keyOrgId = 'org_id';
   static const _keyRole = 'role';
+  static const _keyThemeMode = 'theme_mode';
 
   SecureStorageImpl([this._storage = const FlutterSecureStorage()]);
 
@@ -108,5 +111,15 @@ class SecureStorageImpl implements SecureStorage {
     await _storage.delete(key: _keyUserId);
     await _storage.delete(key: _keyOrgId);
     await _storage.delete(key: _keyRole);
+  }
+
+  @override
+  Future<void> saveThemeMode(String mode) async {
+    await _storage.write(key: _keyThemeMode, value: mode);
+  }
+
+  @override
+  Future<String?> getThemeMode() async {
+    return _storage.read(key: _keyThemeMode);
   }
 }
