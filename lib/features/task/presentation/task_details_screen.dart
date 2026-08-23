@@ -87,6 +87,51 @@ class _TaskDetailsScreenState extends ConsumerState<TaskDetailsScreen> {
     }
   }
 
+  Future<void> _confirmDelete(BuildContext context, Task task) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete Task'),
+        content: const Text('Are you sure you want to delete this task? This action cannot be undone.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            key: const Key('confirm_delete_button'),
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(foregroundColor: Colors.redAccent),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) return;
+    if (!context.mounted) return;
+
+    setState(() => _isUpdating = true);
+    try {
+      await ref.read(taskNotifierProvider(widget.projectId).notifier).deleteTask(task.id);
+      if (!context.mounted) return;
+      if (context.canPop()) {
+        context.pop();
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isUpdating = false);
+      }
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to delete task: ${ErrorMapper.mapToUserMessage(e)}'),
+          ),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -169,6 +214,11 @@ class _TaskDetailsScreenState extends ConsumerState<TaskDetailsScreen> {
             onPressed: () {
               context.go('/projects/${widget.projectId}/tasks/${widget.taskId}/edit');
             },
+          ),
+          IconButton(
+            key: const Key('delete_task_button'),
+            icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+            onPressed: () => _confirmDelete(context, task),
           ),
         ],
       ),

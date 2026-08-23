@@ -629,6 +629,25 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 259/259 tests passed successfully! ✅)
   - Git commit: `feat(phase-34): implement UpdateTaskRequest request class, TaskEditPage form screen, and integration widget tests`
 
+---
+
+## Phase 35 — Delete Task
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 35.01 — Delete action (added delete icon button to AppBar in TaskDetailsScreen)
+  - [x] 35.02 — Confirmation (shows confirmation dialog warning the user)
+  - [x] 35.03 — Delete state (sets local updating state showing progress overlays)
+  - [x] 35.04 — Success (dispatches deleteTask, pops navigation, and updates task lists)
+  - [x] 35.05 — Error (displays SnackBar notification message on failure)
+  - [x] 35.06 — Tests (2 widget tests asserting cancel dialog click and confirm delete flow triggers)
+- **Key Changes:**
+  - Implemented Delete action and confirmation dialog handlers in [`lib/features/task/presentation/task_details_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/task/presentation/task_details_screen.dart).
+  - Appended deletion widget tests in [`test/features/tasks/presentation/task_details_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/tasks/presentation/task_details_screen_test.dart).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (All 263/263 tests passed successfully! ✅)
+  - Git commit: `feat(phase-35): implement delete task action, confirmation modal alert flow, and integration tests`
+
 
 
 

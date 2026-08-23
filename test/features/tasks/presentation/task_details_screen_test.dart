@@ -22,6 +22,7 @@ class MockUnassignTaskUseCase extends Mock implements UnassignTaskUseCase {}
 class MockGetOrganizationMembersUseCase extends Mock
     implements GetOrganizationMembersUseCase {}
 class MockTaskRepository extends Mock implements TaskRepository {}
+class MockDeleteTaskUseCase extends Mock implements DeleteTaskUseCase {}
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -81,6 +82,7 @@ void main() {
   late MockUnassignTaskUseCase mockUnassignTask;
   late MockGetOrganizationMembersUseCase mockGetMembers;
   late MockTaskRepository mockTaskRepository;
+  late MockDeleteTaskUseCase mockDeleteTask;
 
   setUpAll(() {
     registerFallbackValue(_task());
@@ -96,6 +98,7 @@ void main() {
     mockUnassignTask = MockUnassignTaskUseCase();
     mockGetMembers = MockGetOrganizationMembersUseCase();
     mockTaskRepository = MockTaskRepository();
+    mockDeleteTask = MockDeleteTaskUseCase();
 
     // Default setups
     when(() => mockGetProject(_projectId)).thenAnswer((_) async => _project());
@@ -118,6 +121,7 @@ void main() {
           unassignTaskUseCaseProvider.overrideWithValue(mockUnassignTask),
           getOrganizationMembersUseCaseProvider.overrideWithValue(mockGetMembers),
           taskRepositoryProvider.overrideWithValue(mockTaskRepository),
+          deleteTaskUseCaseProvider.overrideWithValue(mockDeleteTask),
         ],
       );
     }
@@ -229,6 +233,49 @@ void main() {
       // Should display Task Not Found screen
       expect(find.text('Task Not Found'), findsOneWidget);
       expect(find.text('Back to Tasks'), findsOneWidget);
+    });
+
+    testWidgets('35.06 — Delete Task Flow cancels correctly', (tester) async {
+      final container = makeContainer();
+      await tester.pumpWidget(buildPage(container));
+      await tester.pumpAndSettle();
+
+      // Tap Delete icon in AppBar
+      expect(find.byKey(const Key('delete_task_button')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('delete_task_button')));
+      await tester.pumpAndSettle();
+
+      // Verify dialog renders
+      expect(find.text('Delete Task'), findsWidgets); // Dialog title
+      expect(find.text('Cancel'), findsOneWidget);
+
+      // Tap Cancel
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      // Verify dialog dismissed and deleteTask not called
+      expect(find.text('Delete Task'), findsNothing);
+      verifyNever(() => mockDeleteTask(any()));
+    });
+
+    testWidgets('35.06 — Delete Task Flow confirms and deletes successfully', (tester) async {
+      when(() => mockDeleteTask(_taskId)).thenAnswer((_) async {});
+
+      final container = makeContainer();
+      await tester.pumpWidget(buildPage(container));
+      await tester.pumpAndSettle();
+
+      // Tap Delete icon in AppBar
+      await tester.tap(find.byKey(const Key('delete_task_button')));
+      await tester.pumpAndSettle();
+
+      // Tap Delete inside confirmation dialog
+      expect(find.byKey(const Key('confirm_delete_button')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('confirm_delete_button')));
+      await tester.pump(); // Use pump to avoid CircularProgressIndicator animation timeouts
+
+      // Verify mockDeleteTask was called with expected task id
+      verify(() => mockDeleteTask(_taskId)).called(1);
     });
   });
 }
