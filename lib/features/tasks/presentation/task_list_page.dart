@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/errors/error_mapper.dart';
@@ -8,6 +9,7 @@ import '../../../domain/entities/entities.dart';
 import '../state/task_list_state.dart';
 import '../state/task_notifier.dart';
 import 'widgets/task_card.dart';
+import 'widgets/task_filter_sheet.dart';
 
 /// 30.02 — TaskListPage shows the filtered task list for a specific project.
 class TaskListPage extends ConsumerStatefulWidget {
@@ -79,6 +81,20 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
     await ref.read(taskNotifierProvider(widget.projectId).notifier).refreshTasks();
   }
 
+  void _openFilters(BuildContext context, List<User> members, TaskFilter currentFilter) async {
+    final newFilter = await showModalBottomSheet<TaskFilter>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => TaskFilterSheet(
+        initialFilter: currentFilter,
+        members: members,
+      ),
+    );
+    if (newFilter != null && mounted) {
+      ref.read(taskNotifierProvider(widget.projectId).notifier).setFilter(newFilter);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -122,21 +138,50 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
 
     // Resolve members map for easy assignee lookup
     final Map<String, String> membersMap = {};
+    final List<User> membersList = [];
     membersAsync.whenData((members) {
+      membersList.addAll(members);
       for (final m in members) {
         membersMap[m.id] = m.name;
       }
     });
 
+    final currentFilter = switch (taskState) {
+      TaskListStateSuccess(:final filter) => filter,
+      TaskListStateRefreshing(:final filter) => filter,
+      _ => const TaskFilter.empty(),
+    };
+
     return Scaffold(
       appBar: AppBar(
         title: Text('${project.name} Tasks'),
         actions: [
-          // Filter toggle action button placeholder (to be wired in Phase 31)
+          // Filter toggle action button with badge indicator when active
           IconButton(
-            icon: const Icon(Icons.filter_list_rounded),
+            icon: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                const Icon(Icons.filter_list_rounded),
+                if (currentFilter.isNotEmpty)
+                  Positioned(
+                    right: -2,
+                    top: -2,
+                    child: Container(
+                      padding: const EdgeInsets.all(3),
+                      decoration: const BoxDecoration(
+                        color: AppTheme.primary,
+                        shape: BoxShape.circle,
+                      ),
+                      constraints: const BoxConstraints(
+                        minWidth: 8,
+                        minHeight: 8,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
             onPressed: () {
-              // Toggle filter view (handled in next phase)
+              _openFilters(context, membersList, currentFilter);
             },
           ),
         ],
@@ -178,9 +223,94 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
               ),
             TaskListStateSuccess(:final tasks, :final filter) ||
             TaskListStateRefreshing(:final tasks, :final filter) =>
-              _buildTaskListContent(context, tasks, filter, membersMap),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildActiveFiltersBar(context, filter, membersMap),
+                  Expanded(
+                    child: _buildTaskListContent(context, tasks, filter, membersMap),
+                  ),
+                ],
+              ),
           };
         },
+      ),
+    );
+  }
+
+  Widget _buildActiveFiltersBar(BuildContext context, TaskFilter filter, Map<String, String> membersMap) {
+    if (filter.isEmpty) return const SizedBox.shrink();
+
+    final List<Widget> filterChips = [];
+
+    if (filter.status != null) {
+      filterChips.add(
+        InputChip(
+          label: Text('Status: ${filter.status!.name.toUpperCase()}'),
+          onDeleted: () {
+            ref.read(taskNotifierProvider(widget.projectId).notifier).setFilter(
+              filter.copyWith(clearStatus: true),
+            );
+          },
+        ),
+      );
+    }
+
+    if (filter.priority != null) {
+      filterChips.add(
+        InputChip(
+          label: Text('Priority: ${filter.priority!.name.toUpperCase()}'),
+          onDeleted: () {
+            ref.read(taskNotifierProvider(widget.projectId).notifier).setFilter(
+              filter.copyWith(clearPriority: true),
+            );
+          },
+        ),
+      );
+    }
+
+    if (filter.assigneeId != null) {
+      final name = membersMap[filter.assigneeId] ?? 'Unknown';
+      filterChips.add(
+        InputChip(
+          label: Text('Assignee: $name'),
+          onDeleted: () {
+            ref.read(taskNotifierProvider(widget.projectId).notifier).setFilter(
+              filter.copyWith(clearAssigneeId: true),
+            );
+          },
+        ),
+      );
+    }
+
+    if (filter.dueDateFrom != null || filter.dueDateTo != null) {
+      String label = 'Due: ';
+      if (filter.dueDateFrom != null) {
+        label += 'from ${DateFormat('MM-dd').format(filter.dueDateFrom!)} ';
+      }
+      if (filter.dueDateTo != null) {
+        label += 'to ${DateFormat('MM-dd').format(filter.dueDateTo!)}';
+      }
+      filterChips.add(
+        InputChip(
+          label: Text(label),
+          onDeleted: () {
+            ref.read(taskNotifierProvider(widget.projectId).notifier).setFilter(
+              filter.copyWith(clearDueDateFrom: true, clearDueDateTo: true),
+            );
+          },
+        ),
+      );
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: AppTheme.spacingMd, vertical: 4),
+      child: Row(
+        children: filterChips.map((chip) => Padding(
+          padding: const EdgeInsets.only(right: 8.0),
+          child: chip,
+        )).toList(),
       ),
     );
   }

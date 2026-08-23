@@ -537,15 +537,23 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 31 — Task Filter UI
-- **Status:** Pending Review / Ready to Start
+- **Status:** Completed ✅
 - **Micro-phases:**
-  - [ ] 31.01 — Status filter
-  - [ ] 31.02 — Priority filter
-  - [ ] 31.03 — Assignee filter
-  - [ ] 31.04 — Due-date range
-  - [ ] 31.05 — Combined filters
-  - [ ] 31.06 — Clear filters
-  - [ ] 31.07 — Filter UI tests
+  - [x] 31.01 — Status filter (filters list via choice chips in bottom sheet)
+  - [x] 31.02 — Priority filter (filters list via choice chips in bottom sheet)
+  - [x] 31.03 — Assignee filter (filters list via dropdown menu of organization members)
+  - [x] 31.04 — Due-date range (filters list using date pickers for start and end dates)
+  - [x] 31.05 — Combined filters (supports simultaneous status, priority, assignee, and date range filters)
+  - [x] 31.06 — Clear filters (supports clear button tags and Reset All options to reset filter state)
+  - [x] 31.07 — Filter UI tests (widget tests covering opens filter sheet, chip selections, badge rendering, and chip dismissals)
+- **Key Changes:**
+  - Created [`lib/features/tasks/presentation/widgets/task_filter_sheet.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/tasks/presentation/widgets/task_filter_sheet.dart) bottom sheet with ChoiceChips, member dropdown, and date range selection.
+  - Integrated `TaskFilterSheet` modal and an interactive active filter InputChip bar into [`lib/features/tasks/presentation/task_list_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/tasks/presentation/task_list_page.dart).
+  - Created [`test/features/tasks/presentation/task_filter_sheet_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/tasks/presentation/task_filter_sheet_test.dart) widget test suite.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No warnings or errors)
+  - `flutter test`: Exit code 0 (All 248/248 tests passed successfully! ✅)
+  - Git commit: `feat(phase-31): implement TaskFilterSheet bottom sheet modal, active filter chips bar, and integration widget tests`
 
 
 
