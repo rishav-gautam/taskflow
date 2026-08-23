@@ -10,6 +10,7 @@ export 'delete_project.dart';
 export 'get_tasks.dart';
 export 'get_task.dart';
 export 'create_task.dart';
+export 'create_task_request.dart';
 export 'update_task.dart';
 export 'delete_task.dart';
 export 'assign_task.dart';

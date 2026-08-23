@@ -579,6 +579,32 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 253/253 tests passed successfully! ✅)
   - Git commit: `feat(phase-32): implement TaskDetailsScreen rendering, Live editable dropdowns, Assignee options, Comments list, and widget tests`
 
+---
+
+## Phase 33 — Create Task
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 33.01 — CreateTaskRequest (domain request class representing task parameters with validations)
+  - [x] 33.02 — Form (form screen with text inputs, dropdown selectors, date pickers, and assignee fields)
+  - [x] 33.03 — Title validation (validation check showing warning when title is left empty)
+  - [x] 33.04 — Description (text field capturing description details)
+  - [x] 33.05 — Status (dropdown selector pre-populating status values)
+  - [x] 33.06 — Priority (dropdown selector pre-populating priority values)
+  - [x] 33.07 — Due date (datepicker button capturing selected date)
+  - [x] 33.08 — Assignee (dropdown selector populating organization members list and Unassigned option)
+  - [x] 33.09 — Submit (dispatches new task to TaskNotifier and displays progress overlay spinner)
+  - [x] 33.10 — Refresh (triggers list reload and pops page back upon success)
+  - [x] 33.11 — Widget tests (3 widget tests covering default field renders, validation triggers, and correct submissions)
+- **Key Changes:**
+  - Created [`lib/domain/usecases/create_task_request.dart`](file:///Users/rishavgautam/Documents/newPro/lib/domain/usecases/create_task_request.dart) request model.
+  - Implemented [`lib/features/tasks/presentation/task_create_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/tasks/presentation/task_create_page.dart) task creation form.
+  - Registered task creation route and connected fab trigger button inside `app_router.dart` and `task_list_page.dart`.
+  - Created [`test/features/tasks/presentation/task_create_page_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/tasks/presentation/task_create_page_test.dart) test suite.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (All 256/256 tests passed successfully! ✅)
+  - Git commit: `feat(phase-33): implement CreateTaskRequest request class, TaskCreatePage form screen, and integration widget tests`
+
 
 
 

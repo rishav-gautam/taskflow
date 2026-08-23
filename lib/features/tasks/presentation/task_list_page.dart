@@ -235,6 +235,13 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
           };
         },
       ),
+      floatingActionButton: FloatingActionButton(
+        key: const Key('add_task_fab'),
+        onPressed: () {
+          context.go('/projects/${widget.projectId}/tasks/new');
+        },
+        child: const Icon(Icons.add),
+      ),
     );
   }
 
