@@ -34,6 +34,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
   bool _isAdmin = false;
   bool _isDeleting = false;
   TaskFilter _filter = const TaskFilter.empty();
+  List<User> _members = [];
 
   @override
   void initState() {
@@ -41,26 +42,14 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _bootstrap());
   }
 
-  Future<void> _openFilterSheet(BuildContext context) async {
-    final project = _project;
-    if (project == null) return;
-
-    List<User> members = [];
-    try {
-      members = await ref.read(getOrganizationMembersUseCaseProvider)(project.orgId);
-    } catch (_) {
-      // Non-fatal if members fail to load
-    }
-
-    if (!context.mounted) return;
-
+  void _openFilterSheet(BuildContext context) async {
     final newFilter = await showModalBottomSheet<TaskFilter>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) => TaskFilterSheet(
         initialFilter: _filter,
-        members: members,
+        members: _members,
       ),
     );
 
@@ -81,6 +70,13 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
           _project = project;
           _projectLoading = false;
         });
+
+        // Preload members in background for instantaneous filter sheet opening
+        ref.read(getOrganizationMembersUseCaseProvider)(project.orgId).then((members) {
+          if (mounted) {
+            _members = members;
+          }
+        }).catchError((_) {});
       }
     } on Exception catch (e) {
       if (mounted) {
