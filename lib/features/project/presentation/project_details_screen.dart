@@ -9,6 +9,7 @@ import '../../project/state/project_tasks_state.dart';
 import 'widgets/project_header.dart';
 import 'widgets/task_summary_strip.dart';
 import 'widgets/project_task_tile.dart';
+import '../../../core/errors/error_mapper.dart';
 
 /// 24.01 — Project detail route.
 ///
@@ -29,6 +30,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
   bool _projectLoading = true;
   String? _projectError;
   bool _isAdmin = false;
+  bool _isDeleting = false;
 
   @override
   void initState() {
@@ -78,11 +80,22 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
     return Scaffold(
       backgroundColor:
           isDark ? AppTheme.darkBackground : AppTheme.lightBackground,
-      body: _projectLoading
-          ? _buildFullPageLoader()
-          : _projectError != null
-              ? _buildProjectErrorView(context, isDark)
-              : _buildContent(context, tasksState, isDark),
+      body: Stack(
+        children: [
+          _projectLoading
+              ? _buildFullPageLoader()
+              : _projectError != null
+                  ? _buildProjectErrorView(context, isDark)
+                  : _buildContent(context, tasksState, isDark),
+          if (_isDeleting)
+            Container(
+              color: Colors.black.withValues(alpha: 0.35),
+              child: const Center(
+                child: CircularProgressIndicator(color: AppTheme.primary),
+              ),
+            ),
+        ],
+      ),
     );
   }
 
@@ -424,6 +437,50 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
 
   // ── Admin delete confirmation ──────────────────────────────────────────────
 
+  Future<void> _deleteProject() async {
+    final project = _project;
+    if (project == null) return;
+
+    setState(() => _isDeleting = true);
+
+    try {
+      await ref.read(deleteProjectUseCaseProvider).call(project.id);
+
+      ref.read(projectNotifierProvider(project.orgId).notifier).refreshProjects();
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text('Project "${project.name}" deleted'),
+            backgroundColor: AppTheme.success,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go('/');
+      }
+    } on Exception catch (e) {
+      if (!mounted) return;
+      setState(() => _isDeleting = false);
+
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(ErrorMapper.mapToUserMessage(e)),
+            backgroundColor: AppTheme.error,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+    }
+  }
+
   void _confirmDelete(
       BuildContext context, String projectId, bool isDark) {
     showDialog<void>(
@@ -446,7 +503,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
             ),
             onPressed: () {
               Navigator.of(ctx).pop();
-              // TODO(phase-27): invoke deleteProject and pop.
+              _deleteProject();
             },
             child: const Text('Delete'),
           ),

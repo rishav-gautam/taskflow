@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:taskflow/core/auth/authorization_service.dart';
 import 'package:taskflow/core/di/providers.dart';
@@ -12,19 +13,59 @@ import 'package:taskflow/features/project/presentation/widgets/project_task_tile
 import 'package:taskflow/features/project/presentation/widgets/task_summary_strip.dart';
 import 'package:taskflow/features/project/state/project_tasks_notifier.dart';
 import 'package:taskflow/features/project/state/project_tasks_state.dart';
+import 'package:taskflow/features/projects/state/project_notifier.dart';
 
 // ---------------------------------------------------------------------------
-// Mocks
+// Mocks & Stubs
 // ---------------------------------------------------------------------------
 
 class MockGetProjectUseCase extends Mock implements GetProjectUseCase {}
 
 class MockGetTasksUseCase extends Mock implements GetTasksUseCase {}
 
-/// Stub AuthorizationService that always throws — simulates non-admin user.
+class MockDeleteProjectUseCase extends Mock implements DeleteProjectUseCase {}
+
+class MockGetProjectsUseCase extends Mock implements GetProjectsUseCase {}
+
+class MockCreateProjectUseCase extends Mock implements CreateProjectUseCase {}
+
+class MockUpdateProjectUseCase extends Mock implements UpdateProjectUseCase {}
+
+/// Stub AuthorizationService simulating a non-admin user.
 class _NoopAuthService extends Fake implements AuthorizationService {
   @override
   Future<void> checkAdmin() async => throw Exception('not admin');
+}
+
+/// Stub AuthorizationService simulating an admin user.
+class _AdminAuthService extends Fake implements AuthorizationService {
+  @override
+  Future<void> checkAdmin() async {}
+
+  @override
+  Future<void> checkProjectDelete(String orgId) async {}
+}
+
+/// Stub ProjectNotifier to capture project list refresh events.
+class _NoopProjectNotifier extends ProjectNotifier {
+  _NoopProjectNotifier()
+      : super(
+          getProjectsUseCase: MockGetProjectsUseCase(),
+          createProjectUseCase: MockCreateProjectUseCase(),
+          updateProjectUseCase: MockUpdateProjectUseCase(),
+          deleteProjectUseCase: MockDeleteProjectUseCase(),
+          orgId: 'org_1',
+        );
+
+  int refreshCount = 0;
+
+  @override
+  Future<void> loadProjects() async {}
+
+  @override
+  Future<void> refreshProjects() async {
+    refreshCount++;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -82,23 +123,48 @@ class _FixedTasksNotifier extends ProjectTasksNotifier {
   Future<void> loadTasks() async {}
 }
 
-/// Wraps [ProjectDetailsScreen] in a controlled [ProviderScope].
-Widget _buildPage({
+/// Return type for build page helper functions.
+typedef _PageInfo = ({Widget widget, _NoopProjectNotifier listNotifier});
+
+/// Wraps [ProjectDetailsScreen] in a controlled [ProviderScope] under GoRouter.
+_PageInfo _buildPage({
   required Project project,
   ProjectTasksState tasksState = const ProjectTasksState.loading(),
+  bool isAdmin = false,
+  MockDeleteProjectUseCase? mockDelete,
 }) {
   final mockGetProject = MockGetProjectUseCase();
   final mockGetTasks = MockGetTasksUseCase();
+  final listNotifier = _NoopProjectNotifier();
 
   when(() => mockGetProject(any())).thenAnswer((_) async => project);
   when(() => mockGetTasks(any())).thenAnswer((_) async => []);
 
-  return ProviderScope(
+  final router = GoRouter(
+    initialLocation: '/projects/$_projectId',
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (context, state) => const Scaffold(body: Text('Project List')),
+      ),
+      GoRoute(
+        path: '/projects/:id',
+        builder: (context, state) =>
+            ProjectDetailsScreen(id: state.pathParameters['id']!),
+      ),
+    ],
+  );
+
+  final widget = ProviderScope(
     overrides: [
       getProjectUseCaseProvider.overrideWithValue(mockGetProject),
       getTasksUseCaseProvider.overrideWithValue(mockGetTasks),
-      authorizationServiceProvider
-          .overrideWith((ref) => _NoopAuthService()),
+      if (mockDelete != null)
+        deleteProjectUseCaseProvider.overrideWithValue(mockDelete),
+      authorizationServiceProvider.overrideWith(
+        (ref) => isAdmin ? _AdminAuthService() : _NoopAuthService(),
+      ),
+      projectNotifierProvider('org_1').overrideWith((ref) => listNotifier),
       projectTasksNotifierProvider(_projectId).overrideWith(
         (ref) => _FixedTasksNotifier(
           getTasksUseCase: mockGetTasks,
@@ -107,10 +173,10 @@ Widget _buildPage({
         ),
       ),
     ],
-    child: MaterialApp(
-      home: ProjectDetailsScreen(id: _projectId),
-    ),
+    child: MaterialApp.router(routerConfig: router),
   );
+
+  return (widget: widget, listNotifier: listNotifier);
 }
 
 // ---------------------------------------------------------------------------
@@ -298,7 +364,7 @@ void main() {
         _buildPage(
           project: _project(),
           tasksState: const ProjectTasksState.loading(),
-        ),
+        ).widget,
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
@@ -311,10 +377,9 @@ void main() {
         _buildPage(
           project: _project(),
           tasksState: const ProjectTasksState.empty(),
-        ),
+        ).widget,
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
 
       expect(find.text('No tasks yet'), findsOneWidget);
     });
@@ -324,10 +389,9 @@ void main() {
         _buildPage(
           project: _project(),
           tasksState: const ProjectTasksState.error('Connection failed'),
-        ),
+        ).widget,
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
 
       expect(find.text('Failed to load tasks'), findsOneWidget);
       expect(find.text('Connection failed'), findsOneWidget);
@@ -343,10 +407,9 @@ void main() {
         _buildPage(
           project: _project(),
           tasksState: ProjectTasksState.success(tasks),
-        ),
+        ).widget,
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
 
       expect(find.byType(ProjectTaskTile), findsNWidgets(2));
       expect(find.text('Design tokens'), findsOneWidget);
@@ -358,10 +421,9 @@ void main() {
         _buildPage(
           project: _project(name: 'Tokenizer'),
           tasksState: const ProjectTasksState.success([]),
-        ),
+        ).widget,
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
 
       expect(find.byType(ProjectHeader), findsOneWidget);
     });
@@ -374,12 +436,153 @@ void main() {
             _task(status: TaskStatus.todo),
             _task(id: 't_2', status: TaskStatus.done),
           ]),
-        ),
+        ).widget,
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
 
       expect(find.byType(TaskSummaryStrip), findsOneWidget);
+    });
+  });
+
+  // ── PHASE 27 — PROJECT DELETE ─────────────────────────────────────────────
+
+  group('PHASE 27 — Project Delete', () {
+    testWidgets('non-admin user cannot see delete button', (tester) async {
+      await tester.pumpWidget(
+        _buildPage(
+          project: _project(),
+          tasksState: const ProjectTasksState.success([]),
+          isAdmin: false,
+        ).widget,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.delete_outline_rounded), findsNothing);
+    });
+
+    testWidgets('admin user can see delete button and clicking it shows confirmation dialog',
+        (tester) async {
+      await tester.pumpWidget(
+        _buildPage(
+          project: _project(),
+          tasksState: const ProjectTasksState.success([]),
+          isAdmin: true,
+        ).widget,
+      );
+      await tester.pumpAndSettle();
+
+      final deleteIconFinder = find.byIcon(Icons.delete_outline_rounded);
+      expect(deleteIconFinder, findsOneWidget);
+
+      await tester.tap(deleteIconFinder);
+      await tester.pumpAndSettle();
+
+      // Deletion confirmation dialog details
+      expect(find.text('Delete project?'), findsOneWidget);
+      expect(
+        find.text('This will permanently delete the project and all its tasks.'),
+        findsOneWidget,
+      );
+      expect(find.text('Cancel'), findsOneWidget);
+      expect(find.text('Delete'), findsOneWidget);
+    });
+
+    testWidgets('clicking Cancel in deletion confirmation closes dialog', (tester) async {
+      await tester.pumpWidget(
+        _buildPage(
+          project: _project(),
+          tasksState: const ProjectTasksState.success([]),
+          isAdmin: true,
+        ).widget,
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.delete_outline_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Delete project?'), findsOneWidget);
+
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Delete project?'), findsNothing);
+    });
+
+    testWidgets('successful deletion executes usecase, refreshes list, pops details, and shows snackbar',
+        (tester) async {
+      final mockDelete = MockDeleteProjectUseCase();
+      when(() => mockDelete.call(_projectId)).thenAnswer((_) async {});
+
+      final page = _buildPage(
+        project: _project(name: 'Launch Plan'),
+        tasksState: const ProjectTasksState.success([]),
+        isAdmin: true,
+        mockDelete: mockDelete,
+      );
+
+      await tester.pumpWidget(page.widget);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.delete_outline_rounded));
+      await tester.pumpAndSettle();
+
+      // Tap Delete in dialog
+      await tester.tap(find.text('Delete'));
+      // Wait for async task to complete
+      await tester.pump();
+      await tester.pumpAndSettle();
+
+      // Verify DeleteProjectUseCase invoked
+      verify(() => mockDelete.call(_projectId)).called(1);
+
+      // Verify list refresh notifier invoked
+      expect(page.listNotifier.refreshCount, 1);
+
+      // Verify details page popped (now showing the fallback router project list)
+      expect(find.text('Project List'), findsOneWidget);
+      expect(find.byType(ProjectDetailsScreen), findsNothing);
+
+      // Verify success snackbar shown
+      expect(find.text('Project "Launch Plan" deleted'), findsOneWidget);
+    });
+
+    testWidgets('failed deletion displays error snackbar and keeps details screen open',
+        (tester) async {
+      final mockDelete = MockDeleteProjectUseCase();
+      when(() => mockDelete.call(_projectId)).thenThrow(
+        Exception('Deletion error from database.'),
+      );
+
+      final page = _buildPage(
+        project: _project(name: 'Launch Plan'),
+        tasksState: const ProjectTasksState.success([]),
+        isAdmin: true,
+        mockDelete: mockDelete,
+      );
+
+      await tester.pumpWidget(page.widget);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.delete_outline_rounded));
+      await tester.pumpAndSettle();
+
+      // Tap Delete in dialog
+      await tester.tap(find.text('Delete'));
+      // Wait for error propagation
+      await tester.pump();
+      await tester.pumpAndSettle();
+
+      // Verify DeleteProjectUseCase invoked
+      verify(() => mockDelete.call(_projectId)).called(1);
+
+      // Verify list notifier was not refreshed (due to failure)
+      expect(page.listNotifier.refreshCount, 0);
+
+      // Details page should still be visible
+      expect(find.byType(ProjectDetailsScreen), findsOneWidget);
+
+      // Error message mapped by ErrorMapper should be visible in snackbar
+      expect(find.text('Deletion error from database.'), findsOneWidget);
     });
   });
 }
