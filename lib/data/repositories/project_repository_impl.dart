@@ -15,16 +15,24 @@ class ProjectRepositoryImpl implements ProjectRepository {
 
   @override
   Future<List<Project>> getProjects(String orgId) async {
-    await _authRepository.ensureValidToken();
-    final projectModels = await _dataSource.getProjects();
-    final filtered = projectModels
-        .where((p) => p.orgId == orgId)
-        .toList();
+    try {
+      await _authRepository.ensureValidToken();
+      final projectModels = await _dataSource.getProjects();
+      final filtered = projectModels
+          .where((p) => p.orgId == orgId)
+          .toList();
 
-    // Cache the successful load
-    _cache.cacheProjects(orgId, filtered.map((p) => p.toJson()).toList());
+      // Cache the successful load
+      _cache.cacheProjects(orgId, filtered.map((p) => p.toJson()).toList());
 
-    return filtered.map((p) => p.toDomain()).toList();
+      return filtered.map((p) => p.toDomain()).toList();
+    } on OfflineException {
+      final cached = getCachedProjects(orgId);
+      if (cached != null) {
+        return cached.data;
+      }
+      rethrow;
+    }
   }
 
   @override

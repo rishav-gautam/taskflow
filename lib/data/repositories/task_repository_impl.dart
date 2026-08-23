@@ -15,16 +15,24 @@ class TaskRepositoryImpl implements TaskRepository {
 
   @override
   Future<List<Task>> getTasksByProject(String projectId) async {
-    await _authRepository.ensureValidToken();
-    final taskModels = await _dataSource.getTasks();
-    final filtered = taskModels
-        .where((t) => t.projectId == projectId)
-        .toList();
+    try {
+      await _authRepository.ensureValidToken();
+      final taskModels = await _dataSource.getTasks();
+      final filtered = taskModels
+          .where((t) => t.projectId == projectId)
+          .toList();
 
-    // Cache the successful load
-    _cache.cacheTasks(projectId, filtered.map((t) => t.toJson()).toList());
+      // Cache the successful load
+      _cache.cacheTasks(projectId, filtered.map((t) => t.toJson()).toList());
 
-    return filtered.map((t) => t.toDomain()).toList();
+      return filtered.map((t) => t.toDomain()).toList();
+    } on OfflineException {
+      final cached = getCachedTasks(projectId);
+      if (cached != null) {
+        return cached.data;
+      }
+      rethrow;
+    }
   }
 
   @override

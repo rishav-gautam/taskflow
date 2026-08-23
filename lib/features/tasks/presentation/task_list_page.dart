@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/errors/error_mapper.dart';
+import '../../../core/widgets/offline_banner.dart';
 import '../../../domain/entities/entities.dart';
 import '../state/task_list_state.dart';
 import '../state/task_notifier.dart';
@@ -186,54 +187,60 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
           ),
         ],
       ),
-      body: membersAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(
-          child: Text('Failed to load organization members: ${ErrorMapper.mapToUserMessage(err)}'),
-        ),
-        data: (_) {
-          return switch (taskState) {
-            TaskListStateInitial() || TaskListStateLoading() => const Center(
-                child: CircularProgressIndicator(),
+      body: Column(
+        children: [
+          const OfflineBanner(),
+          Expanded(
+            child: membersAsync.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (err, stack) => Center(
+                child: Text('Failed to load organization members: ${ErrorMapper.mapToUserMessage(err)}'),
               ),
-            TaskListStateError(:final message) => Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('Failed to load tasks', style: Theme.of(context).textTheme.titleMedium),
-                    const SizedBox(height: 8),
-                    Text(message, style: TextStyle(color: Colors.red[400])),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: _loadTasksAndMembers,
-                      child: const Text('Retry'),
+              data: (_) {
+                return switch (taskState) {
+                  TaskListStateInitial() || TaskListStateLoading() => const Center(
+                      child: CircularProgressIndicator(),
                     ),
-                  ],
-                ),
-              ),
-            TaskListStateEmpty() => const Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.assignment_turned_in_outlined, size: 64, color: Colors.grey),
-                    SizedBox(height: 16),
-                    Text('No tasks yet'),
-                  ],
-                ),
-              ),
-            TaskListStateSuccess(:final tasks, :final filter) ||
-            TaskListStateRefreshing(:final tasks, :final filter) =>
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildActiveFiltersBar(context, filter, membersMap),
-                  Expanded(
-                    child: _buildTaskListContent(context, tasks, filter, membersMap),
-                  ),
-                ],
-              ),
-          };
-        },
+                  TaskListStateError(:final message) => Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text('Failed to load tasks', style: Theme.of(context).textTheme.titleMedium),
+                          const SizedBox(height: 8),
+                          Text(message, style: TextStyle(color: Colors.red[400])),
+                          const SizedBox(height: 16),
+                          ElevatedButton(
+                            onPressed: _loadTasksAndMembers,
+                            child: const Text('Retry'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  TaskListStateEmpty() => const Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.assignment_turned_in_outlined, size: 64, color: Colors.grey),
+                          SizedBox(height: 16),
+                          Text('No tasks yet'),
+                        ],
+                      ),
+                    ),
+                  TaskListStateRefreshing(:final tasks, :final filter) ||
+                  TaskListStateSuccess(:final tasks, :final filter) =>
+                    Column(
+                      children: [
+                        _buildActiveFiltersBar(context, filter, membersMap),
+                        Expanded(
+                          child: _buildTaskListContent(context, tasks, filter, membersMap),
+                        ),
+                      ],
+                    ),
+                };
+              },
+            ),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         key: const Key('add_task_fab'),

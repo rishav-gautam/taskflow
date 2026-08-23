@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/di/providers.dart';
+import '../../../core/widgets/offline_banner.dart';
 import '../../../domain/entities/entities.dart';
 import '../../projects/state/project_list_state.dart';
 import 'widgets/project_card.dart';
@@ -67,11 +68,18 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         icon: const Icon(Icons.add_rounded),
         label: const Text('New Project'),
       ),
-      body: RefreshIndicator(
-        color: AppTheme.primary,
-        backgroundColor: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
-        onRefresh: _handleRefresh,
-        child: _buildBody(context, state, isDark),
+      body: Column(
+        children: [
+          const OfflineBanner(),
+          Expanded(
+            child: RefreshIndicator(
+              color: AppTheme.primary,
+              backgroundColor: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
+              onRefresh: _handleRefresh,
+              child: _buildBody(context, state, isDark),
+            ),
+          ),
+        ],
       ),
     );
   }

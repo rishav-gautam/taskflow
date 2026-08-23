@@ -692,6 +692,31 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 269/269 tests passed successfully! ✅)
   - Git commit: `feat(phase-37): implement Hive-backed local cache with project/task caching and unit tests`
 
+---
+
+## Phase 38 — Offline Mode
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 38.01 — Connectivity state (`connectivityProvider` and `ConnectivityNotifier`)
+  - [x] 38.02 — Debug toggle (syncs `MockScenarioController.instance.currentScenario` with connectivity state)
+  - [x] 38.03 — Offline repository behavior (`ProjectRepositoryImpl` & `TaskRepositoryImpl` fall back to `LocalCacheDataSource` on `OfflineException`)
+  - [x] 38.04 — Cached project display (returns cached projects on offline read)
+  - [x] 38.05 — Cached task display (returns cached tasks on offline read)
+  - [x] 38.06 — Stale-data banner (`OfflineBanner` widget displayed on `ProjectListPage` and `TaskListPage`)
+  - [x] 38.07 — Retry after reconnect (network calls proceed when connectivity returns to online)
+  - [x] 38.08 — Offline tests (unit and widget tests in `offline_mode_test.dart`)
+- **Key Changes:**
+  - Created [`lib/core/di/connectivity_provider.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/connectivity_provider.dart).
+  - Updated [`project_repository_impl.dart`](file:///Users/rishavgautam/Documents/newPro/lib/data/repositories/project_repository_impl.dart) and [`task_repository_impl.dart`](file:///Users/rishavgautam/Documents/newPro/lib/data/repositories/task_repository_impl.dart) with offline fallback.
+  - Created [`lib/core/widgets/offline_banner.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/offline_banner.dart).
+  - Integrated `OfflineBanner` into [`project_list_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/projects/presentation/project_list_page.dart) and [`task_list_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/tasks/presentation/task_list_page.dart).
+  - Added 9 unit and widget tests in [`test/features/offline/offline_mode_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/offline/offline_mode_test.dart).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (Clean, 0 errors)
+  - `flutter test`: Exit code 0 (All 278/278 tests passed successfully! ✅)
+  - Git commit: `feat(phase-38): implement offline mode with connectivity provider, repository cache fallback, stale data banner, and tests`
+
+
 
 
 
