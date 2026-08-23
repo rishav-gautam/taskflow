@@ -7,6 +7,7 @@ import '../../../core/di/providers.dart';
 import '../../../core/errors/error_mapper.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/offline_banner.dart';
+import '../../../core/widgets/skeleton_loader.dart';
 import '../../../domain/entities/entities.dart';
 import '../state/task_list_state.dart';
 import '../state/task_notifier.dart';
@@ -208,7 +209,7 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
               child: switch (taskState) {
                 TaskListStateInitial() || TaskListStateLoading() => ListView(
                     padding: const EdgeInsets.only(top: 8),
-                    children: const [
+                    children: [
                       SkeletonCard(height: 110),
                       SkeletonCard(height: 110),
                       SkeletonCard(height: 110),
@@ -229,35 +230,36 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
                       ],
                     ),
                   ),
-                    TaskListStateEmpty() => const Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.assignment_outlined, size: 64, color: Colors.grey),
-                            SizedBox(height: 16),
-                            Text('No tasks yet'),
-                            SizedBox(height: 8),
-                            Text('Create your first task using the button below'),
-                          ],
-                        ),
+                TaskListStateEmpty() => const Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.assignment_outlined, size: 64, color: Colors.grey),
+                        SizedBox(height: 16),
+                        Text('No tasks yet'),
+                        SizedBox(height: 8),
+                        Text('Create your first task using the button below'),
+                      ],
+                    ),
+                  ),
+                TaskListStateSuccess(:final tasks, :final filter) => Column(
+                    children: [
+                      _buildActiveFiltersBar(context, filter, membersMap),
+                      Expanded(
+                        child: _buildTaskListContent(context, tasks, filter, membersMap),
                       ),
-                    TaskListStateSuccess(:final tasks, :final filter) => Column(
-                        children: [
-                          _buildActiveFiltersBar(context, filter, membersMap),
-                          Expanded(
-                            child: _buildTaskListContent(context, tasks, filter, membersMap),
-                          ),
-                        ],
+                    ],
+                  ),
+                TaskListStateRefreshing(:final tasks, :final filter) => Column(
+                    children: [
+                      const LinearProgressIndicator(),
+                      _buildActiveFiltersBar(context, filter, membersMap),
+                      Expanded(
+                        child: _buildTaskListContent(context, tasks, filter, membersMap),
                       ),
-                    TaskListStateRefreshing(:final tasks, :final filter) => Column(
-                        children: [
-                          const LinearProgressIndicator(),
-                          _buildActiveFiltersBar(context, filter, membersMap),
-                          Expanded(
-                            child: _buildTaskListContent(context, tasks, filter, membersMap),
-                          ),
-                        ],
-                  },
+                    ],
+                  ),
+              },
             ),
           ],
         ),
