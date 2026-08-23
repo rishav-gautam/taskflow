@@ -128,19 +128,6 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       ),
       actions: [
         IconButton(
-          key: const Key('theme_toggle_button'),
-          icon: Icon(
-            isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-            color: isDark ? Colors.amber : const Color(0xFF1E293B),
-          ),
-          tooltip: isDark ? 'Switch to Light Mode (Yellow & White)' : 'Switch to Dark Mode (Blue & Black)',
-          onPressed: () {
-            ref.read(themeModeProvider.notifier).setThemeMode(
-                  isDark ? ThemeMode.light : ThemeMode.dark,
-                );
-          },
-        ),
-        IconButton(
           key: const Key('dashboard_nav_button'),
           icon: const Icon(Icons.dashboard_outlined),
           color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
