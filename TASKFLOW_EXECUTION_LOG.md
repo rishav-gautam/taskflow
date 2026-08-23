@@ -440,3 +440,35 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - To run locally: `flutter test` — +16 new Phase 26 tests (6 controller + 10 widget) expected → **204**.
   - ⚠️ **Pre-existing test bug found during review:** [`create_project_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/projects/presentation/create_project_screen_test.dart) (Phase 25) mounts `CreateProjectScreen` in a bare `MaterialApp` with no `GoRouter`, so its success + submit-state tests hit the same `context.canPop()` assertion and will fail when run. Left untouched (Phase 25 scope) — recommend the same `GoRouter` harness fix.
   - Git commit: `feat(phase-26): project edit form with update request, pre-filled form, validation, update action + list refresh, and tests`
+
+---
+
+## Phase 27 — Project Delete
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 27.01 — Delete integration (invokes `DeleteProjectUseCase` from the project details screen, refreshes project list, pops back to list)
+  - [x] 27.02 — Confirmation dialog (renders a confirmation dialog with title, message warning about cascade deletion, Cancel option, and Delete option)
+  - [x] 27.03 — Admin authorization (verifies `AuthorizationService` admin rules; gates delete action so non-admins cannot delete and do not see the icon)
+  - [x] 27.04 — Loading state (disables interactions and displays a semi-transparent screen overlay with a CircularProgressIndicator while deleting)
+  - [x] 27.05 — Success state (shows success snackbar with custom project-name message, refreshes list notifier, and pops back to `/` route)
+  - [x] 27.06 — Error state (catches exceptions, stops loading, shows error snackbar with mapped user-friendly error message, keeps details screen open)
+  - [x] 27.07 — Tests (widget tests covering non-admin icon exclusion, admin confirmation dialog popup, cancel dismiss, success flow verification, and deletion failure error handling)
+- **Key Changes:**
+  - Integrated `DeleteProjectUseCase` call inside [`lib/features/project/presentation/project_details_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/project/presentation/project_details_screen.dart).
+  - Added delete loading state, safety pop-guarding navigators, and custom floating Snackbars to `ProjectDetailsScreen`.
+  - Added full test suite (5 widget tests) in [`test/features/project/presentation/project_details_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/project/presentation/project_details_screen_test.dart) covering all delete states, confirmations, and routing behavior under `GoRouter`.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No compilation errors)
+  - `flutter test`: Exit code 0 (All 210/210 tests passed successfully! ✅)
+  - Git commit: `feat(phase-27): project delete integration, admin confirmation, loading barrier, and full widget tests`
+
+---
+
+## Phase 28 — Task Filter Domain
+- **Status:** Pending Review / Ready to Start
+- **Micro-phases:**
+  - [ ] 28.01 — `TaskFilter` value object (status, priority, assigneeId, date range)
+  - [ ] 28.02 — Task filtering query logic
+  - [ ] 28.03 — Domain/Data integration
+  - [ ] 28.04 — Unit tests
+
