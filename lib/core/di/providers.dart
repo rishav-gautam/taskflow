@@ -198,3 +198,13 @@ final projectNotifierProvider =
     );
   },
 );
+
+// Task Details Provider family
+final taskDetailsProvider = FutureProvider.family<Task, String>((ref, taskId) async {
+  return ref.watch(getTaskUseCaseProvider)(taskId);
+});
+
+// Task Comments Provider family
+final taskCommentsProvider = FutureProvider.family<List<Comment>, String>((ref, taskId) async {
+  return ref.watch(taskRepositoryProvider).getCommentsForTask(taskId);
+});

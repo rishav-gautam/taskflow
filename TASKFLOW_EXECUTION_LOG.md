@@ -555,6 +555,30 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 248/248 tests passed successfully! ✅)
   - Git commit: `feat(phase-31): implement TaskFilterSheet bottom sheet modal, active filter chips bar, and integration widget tests`
 
+---
+
+## Phase 32 — Task Details
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 32.01 — Task detail route (routes to `/projects/:id/tasks/:taskId`)
+  - [x] 32.02 — Task detail UI (Material 3 details details view)
+  - [x] 32.03 — Description (renders title card and description content block)
+  - [x] 32.04 — Status (DropdownButtonFormField selector dispatching live status update)
+  - [x] 32.05 — Priority (DropdownButtonFormField selector dispatching live priority update)
+  - [x] 32.06 — Due date (clickable selector button with DatePicker updating live due date)
+  - [x] 32.07 — Assignee (Dropdown selector populating organization members and Unassigned option)
+  - [x] 32.08 — Comments (reads list of comments mapping author names from org members cache)
+  - [x] 32.09 — Not-found handling (shows clear "Task Not Found" state and navigation back option on error)
+  - [x] 32.10 — Widget tests (5 widget tests covering data rendering, status/priority/assignee dropdown edits, and not found error states)
+- **Key Changes:**
+  - Added `taskDetailsProvider` and `taskCommentsProvider` to [`lib/core/di/providers.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/providers.dart).
+  - Implemented Material 3 details screen details view at [`lib/features/task/presentation/task_details_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/task/presentation/task_details_screen.dart).
+  - Created [`test/features/tasks/presentation/task_details_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/tasks/presentation/task_details_screen_test.dart) test suite.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (All 253/253 tests passed successfully! ✅)
+  - Git commit: `feat(phase-32): implement TaskDetailsScreen rendering, Live editable dropdowns, Assignee options, Comments list, and widget tests`
+
 
 
 
