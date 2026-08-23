@@ -605,6 +605,30 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 256/256 tests passed successfully! ✅)
   - Git commit: `feat(phase-33): implement CreateTaskRequest request class, TaskCreatePage form screen, and integration widget tests`
 
+---
+
+## Phase 34 — Edit Task
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 34.01 — UpdateTaskRequest (domain request class representing task parameters with validation checks)
+  - [x] 34.02 — Pre-filled form (populated text controllers and parameters with existing task values)
+  - [x] 34.03 — Title/description (text fields pre-filled with editing capability and validator warnings)
+  - [x] 34.04 — Status (dropdown selector pre-populating status values with initialValue)
+  - [x] 34.05 — Priority (dropdown selector pre-populating priority values with initialValue)
+  - [x] 34.06 — Due date (datepicker button capturing updated due date)
+  - [x] 34.07 — Assignee (dropdown selector populating organization members list, Unassigned option, and initialValue)
+  - [x] 34.08 — Refresh (dispatches task to TaskNotifier, invalidates taskDetailsProvider cache, and pops page back)
+  - [x] 34.09 — Widget tests (3 widget tests covering pre-filled data loading, empty title validation error checking, and update callbacks)
+- **Key Changes:**
+  - Created [`lib/domain/usecases/update_task_request.dart`](file:///Users/rishavgautam/Documents/newPro/lib/domain/usecases/update_task_request.dart) request model.
+  - Implemented [`lib/features/tasks/presentation/task_edit_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/tasks/presentation/task_edit_page.dart) task edit form screen.
+  - Registered edit route in `app_router.dart` and added Edit action button to the AppBar in `task_details_screen.dart`.
+  - Created [`test/features/tasks/presentation/task_edit_page_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/tasks/presentation/task_edit_page_test.dart) test suite.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (All 259/259 tests passed successfully! ✅)
+  - Git commit: `feat(phase-34): implement UpdateTaskRequest request class, TaskEditPage form screen, and integration widget tests`
+
 
 
 

@@ -162,6 +162,15 @@ class _TaskDetailsScreenState extends ConsumerState<TaskDetailsScreen> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.pop(),
         ),
+        actions: [
+          IconButton(
+            key: const Key('edit_task_button'),
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () {
+              context.go('/projects/${widget.projectId}/tasks/${widget.taskId}/edit');
+            },
+          ),
+        ],
       ),
       body: Stack(
         children: [

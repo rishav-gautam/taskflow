@@ -13,6 +13,7 @@ import '../../features/projects/presentation/project_list_page.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/task/presentation/task_details_screen.dart';
 import '../../features/tasks/presentation/task_create_page.dart';
+import '../../features/tasks/presentation/task_edit_page.dart';
 import '../../features/tasks/presentation/task_list_page.dart';
 
 class RouterNotifier extends ChangeNotifier {
@@ -112,6 +113,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final id = state.pathParameters['id'] ?? '';
           return TaskCreatePage(projectId: id);
+        },
+      ),
+      GoRoute(
+        path: '/projects/:id/tasks/:taskId/edit',
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          final taskId = state.pathParameters['taskId'] ?? '';
+          return TaskEditPage(projectId: id, taskId: taskId);
         },
       ),
       GoRoute(

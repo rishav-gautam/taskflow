@@ -12,6 +12,7 @@ export 'get_task.dart';
 export 'create_task.dart';
 export 'create_task_request.dart';
 export 'update_task.dart';
+export 'update_task_request.dart';
 export 'delete_task.dart';
 export 'assign_task.dart';
 export 'unassign_task.dart';
