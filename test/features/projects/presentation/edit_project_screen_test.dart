@@ -156,7 +156,7 @@ void main() {
       expect(find.text('Old Name'), findsOneWidget);
       expect(find.text('The original description text.'), findsOneWidget);
       expect(
-        find.widgetWithText(FilledButton, 'Save Changes'),
+        find.text('Save Changes'),
         findsOneWidget,
       );
     });
@@ -212,7 +212,7 @@ void main() {
       await _openEditor(tester);
 
       await tester.enterText(find.byType(TextFormField).first, '');
-      await tester.tap(find.widgetWithText(FilledButton, 'Save Changes'));
+      await tester.tap(find.text('Save Changes'));
       await tester.pump();
 
       expect(find.text('Project name is required'), findsOneWidget);
@@ -227,7 +227,7 @@ void main() {
       await _openEditor(tester);
 
       await tester.enterText(find.byType(TextFormField).first, 'ab');
-      await tester.tap(find.widgetWithText(FilledButton, 'Save Changes'));
+      await tester.tap(find.text('Save Changes'));
       await tester.pump();
 
       expect(find.text('Name must be at least 3 characters'), findsOneWidget);
@@ -243,7 +243,7 @@ void main() {
       await _openEditor(tester);
 
       await tester.enterText(find.byType(TextFormField).last, '');
-      await tester.tap(find.widgetWithText(FilledButton, 'Save Changes'));
+      await tester.tap(find.text('Save Changes'));
       await tester.pump();
 
       expect(find.text('Description is required'), findsOneWidget);
@@ -258,7 +258,7 @@ void main() {
       await _openEditor(tester);
 
       await tester.enterText(find.byType(TextFormField).last, 'too short');
-      await tester.tap(find.widgetWithText(FilledButton, 'Save Changes'));
+      await tester.tap(find.text('Save Changes'));
       await tester.pump();
 
       expect(
@@ -286,7 +286,7 @@ void main() {
         find.byType(TextFormField).first,
         'A New Project Name',
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Save Changes'));
+      await tester.tap(find.text('Save Changes'));
       await tester.pump(); // enter submitting
 
       expect(find.text('Saving…'), findsOneWidget);
@@ -314,7 +314,7 @@ void main() {
       await _openEditor(tester);
 
       await tester.enterText(find.byType(TextFormField).first, 'Renamed');
-      await tester.tap(find.widgetWithText(FilledButton, 'Save Changes'));
+      await tester.tap(find.text('Save Changes'));
       await tester.pump(); // submitting
       await tester.pump(); // success handler runs (refresh + pop + snackbar)
       await tester.pump(const Duration(milliseconds: 350)); // animate in
@@ -343,7 +343,7 @@ void main() {
       );
       await _openEditor(tester);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Save Changes'));
+      await tester.tap(find.text('Save Changes'));
       await tester.pumpAndSettle();
 
       expect(find.text('Project not found.'), findsOneWidget);

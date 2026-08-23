@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:taskflow/core/errors/app_exception.dart';
 import 'package:taskflow/core/utils/clock.dart';
@@ -81,6 +82,27 @@ _Built _buildScreen({required MockCreateProjectUseCase create}) {
     orgId: _orgId,
   );
 
+  final router = GoRouter(
+    initialLocation: '/home',
+    routes: [
+      GoRoute(
+        path: '/home',
+        builder: (context, state) => Scaffold(
+          body: Center(
+            child: ElevatedButton(
+              onPressed: () => context.push('/new'),
+              child: const Text('Open creator'),
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/new',
+        builder: (context, state) => const CreateProjectScreen(),
+      ),
+    ],
+  );
+
   final widget = ProviderScope(
     overrides: [
       secureStorageProvider.overrideWithValue(mockStorage),
@@ -92,10 +114,16 @@ _Built _buildScreen({required MockCreateProjectUseCase create}) {
       ),
       projectNotifierProvider(_orgId).overrideWith((ref) => notifier),
     ],
-    child: const MaterialApp(home: CreateProjectScreen()),
+    child: MaterialApp.router(routerConfig: router),
   );
 
   return (widget: widget, notifier: notifier);
+}
+
+Future<void> _openCreator(WidgetTester tester) async {
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Open creator'));
+  await tester.pumpAndSettle();
 }
 
 // ---------------------------------------------------------------------------
@@ -113,14 +141,14 @@ void main() {
     testWidgets('renders name/description fields and a submit button',
         (tester) async {
       await tester.pumpWidget(_buildScreen(create: MockCreateProjectUseCase()).widget);
-      await tester.pumpAndSettle();
+      await _openCreator(tester);
 
       expect(find.text('New Project'), findsOneWidget);
       expect(find.text('Project name'), findsOneWidget);
       expect(find.text('Description'), findsOneWidget);
       expect(find.byType(TextFormField), findsNWidgets(2));
       expect(
-        find.widgetWithText(FilledButton, 'Create Project'),
+        find.text('Create Project'),
         findsOneWidget,
       );
     });
@@ -133,9 +161,9 @@ void main() {
         (tester) async {
       final create = MockCreateProjectUseCase();
       await tester.pumpWidget(_buildScreen(create: create).widget);
-      await tester.pumpAndSettle();
+      await _openCreator(tester);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Project'));
+      await tester.tap(find.text('Create Project'));
       await tester.pump();
 
       expect(find.text('Project name is required'), findsOneWidget);
@@ -145,10 +173,10 @@ void main() {
     testWidgets('shows min-length error for a too-short name', (tester) async {
       final create = MockCreateProjectUseCase();
       await tester.pumpWidget(_buildScreen(create: create).widget);
-      await tester.pumpAndSettle();
+      await _openCreator(tester);
 
       await tester.enterText(find.byType(TextFormField).first, 'ab');
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Project'));
+      await tester.tap(find.text('Create Project'));
       await tester.pump();
 
       expect(find.text('Name must be at least 3 characters'), findsOneWidget);
@@ -163,10 +191,10 @@ void main() {
         (tester) async {
       final create = MockCreateProjectUseCase();
       await tester.pumpWidget(_buildScreen(create: create).widget);
-      await tester.pumpAndSettle();
+      await _openCreator(tester);
 
       await tester.enterText(find.byType(TextFormField).first, 'Valid Name');
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Project'));
+      await tester.tap(find.text('Create Project'));
       await tester.pump();
 
       expect(find.text('Description is required'), findsOneWidget);
@@ -184,14 +212,14 @@ void main() {
       when(() => create(any())).thenAnswer((_) => completer.future);
 
       await tester.pumpWidget(_buildScreen(create: create).widget);
-      await tester.pumpAndSettle();
+      await _openCreator(tester);
 
       await tester.enterText(find.byType(TextFormField).first, 'Valid Name');
       await tester.enterText(
         find.byType(TextFormField).last,
         'A sufficiently long description.',
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Project'));
+      await tester.tap(find.text('Create Project'));
       await tester.pump(); // enter submitting
 
       expect(find.text('Creating…'), findsOneWidget);
@@ -215,14 +243,14 @@ void main() {
 
       final built = _buildScreen(create: create);
       await tester.pumpWidget(built.widget);
-      await tester.pumpAndSettle();
+      await _openCreator(tester);
 
       await tester.enterText(find.byType(TextFormField).first, 'Launch Plan');
       await tester.enterText(
         find.byType(TextFormField).last,
         'Plan the product launch.',
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Project'));
+      await tester.tap(find.text('Create Project'));
       await tester.pump(); // submitting
       await tester.pump(); // success handler runs
       await tester.pump(const Duration(milliseconds: 50)); // snackbar animates in
@@ -244,14 +272,14 @@ void main() {
       );
 
       await tester.pumpWidget(_buildScreen(create: create).widget);
-      await tester.pumpAndSettle();
+      await _openCreator(tester);
 
       await tester.enterText(find.byType(TextFormField).first, 'Valid Name');
       await tester.enterText(
         find.byType(TextFormField).last,
         'A sufficiently long description.',
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Create Project'));
+      await tester.tap(find.text('Create Project'));
       await tester.pumpAndSettle();
 
       expect(find.text('Project name already in use.'), findsOneWidget);
