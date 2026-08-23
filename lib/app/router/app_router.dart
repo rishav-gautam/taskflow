@@ -59,6 +59,22 @@ String? handleRedirect(AuthState authState, String matchedLocation) {
   );
 }
 
+CustomTransitionPage<void> buildTransitionPage({
+  required Widget child,
+  required GoRouterState state,
+}) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      return FadeTransition(
+        opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
+        child: child,
+      );
+    },
+  );
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refreshListenable = ref.watch(routerNotifierProvider);
 
@@ -68,11 +84,17 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: '/splash',
-        builder: (context, state) => const SplashScreen(),
+        pageBuilder: (context, state) => buildTransitionPage(
+          child: const SplashScreen(),
+          state: state,
+        ),
       ),
       GoRoute(
         path: '/login',
-        builder: (context, state) => const LoginScreen(),
+        pageBuilder: (context, state) => buildTransitionPage(
+          child: const LoginScreen(),
+          state: state,
+        ),
       ),
       GoRoute(
         path: '/register',

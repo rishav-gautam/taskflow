@@ -6,5 +6,6 @@ export 'error_view.dart';
 export 'loading_view.dart';
 export 'offline_banner.dart';
 export 'priority_badge.dart';
+export 'skeleton_loader.dart';
 export 'status_badge.dart';
 export 'user_avatar.dart';
