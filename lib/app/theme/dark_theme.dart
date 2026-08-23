@@ -3,12 +3,12 @@ import 'app_theme.dart';
 
 ThemeData createDarkTheme() {
   const baseColorScheme = ColorScheme.dark(
-    primary: AppTheme.primaryLight,
-    onPrimary: AppTheme.darkBackground,
-    primaryContainer: AppTheme.primaryDark,
-    onPrimaryContainer: Colors.white,
-    secondary: AppTheme.secondary,
-    onSecondary: Colors.white,
+    primary: AppTheme.darkPrimary,
+    onPrimary: Colors.white,
+    primaryContainer: AppTheme.darkContainer,
+    onPrimaryContainer: AppTheme.darkPrimaryLight,
+    secondary: AppTheme.darkAccent,
+    onSecondary: AppTheme.darkBackground,
     surface: AppTheme.darkSurface,
     onSurface: AppTheme.darkTextPrimary,
     error: AppTheme.error,
@@ -27,20 +27,26 @@ ThemeData createDarkTheme() {
       backgroundColor: AppTheme.darkSurface,
       foregroundColor: AppTheme.darkTextPrimary,
       surfaceTintColor: Colors.transparent,
+      iconTheme: IconThemeData(color: AppTheme.darkTextPrimary),
+    ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: AppTheme.darkPrimary,
+      foregroundColor: Colors.white,
+      elevation: 4,
     ),
     cardTheme: CardThemeData(
       color: AppTheme.darkSurface,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
-        side: const BorderSide(color: AppTheme.darkBorder, width: 1),
+        side: const BorderSide(color: AppTheme.darkBorder, width: 1.2),
       ),
       margin: EdgeInsets.zero,
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         elevation: 0,
-        backgroundColor: AppTheme.primary,
+        backgroundColor: AppTheme.darkPrimary,
         foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         shape: RoundedRectangleBorder(
@@ -48,14 +54,14 @@ ThemeData createDarkTheme() {
         ),
         textStyle: const TextStyle(
           fontSize: 15,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
         ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppTheme.primaryLight,
-        side: const BorderSide(color: AppTheme.darkBorder),
+        foregroundColor: AppTheme.darkPrimaryLight,
+        side: const BorderSide(color: Color(0xFF1E3A8A), width: 1.2),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
@@ -80,7 +86,7 @@ ThemeData createDarkTheme() {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
-        borderSide: const BorderSide(color: AppTheme.primaryLight, width: 1.5),
+        borderSide: const BorderSide(color: AppTheme.darkPrimary, width: 1.8),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
@@ -93,6 +99,12 @@ ThemeData createDarkTheme() {
       color: AppTheme.darkBorder,
       thickness: 1,
       space: 1,
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: AppTheme.darkSurfaceVariant,
+      side: const BorderSide(color: AppTheme.darkBorder),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSmall)),
+      labelStyle: const TextStyle(color: AppTheme.darkTextPrimary, fontSize: 12, fontWeight: FontWeight.w600),
     ),
   );
 }

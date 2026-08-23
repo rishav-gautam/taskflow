@@ -156,6 +156,8 @@ class ProfileScreen extends ConsumerWidget {
 
   Widget _buildHeroProfileCard(BuildContext context, UserProfile profile, bool isDark) {
     final isAdmin = profile.role == UserRole.orgAdmin;
+    final primaryColor = isDark ? AppTheme.darkPrimary : AppTheme.lightPrimaryDark;
+    final accentColor = isDark ? AppTheme.darkPrimaryLight : AppTheme.lightPrimary;
 
     return Container(
       decoration: BoxDecoration(
@@ -165,21 +167,23 @@ class ProfileScreen extends ConsumerWidget {
           end: Alignment.bottomRight,
           colors: isDark
               ? [
-                  const Color(0xFF1E2433),
-                  const Color(0xFF151922),
+                  const Color(0xFF0B1120),
+                  const Color(0xFF030712),
                 ]
               : [
                   Colors.white,
-                  const Color(0xFFF6F8FC),
+                  const Color(0xFFFEFCE8), // Subtle warm golden tint
                 ],
         ),
         border: Border.all(
-          color: isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFE2E8F0),
+          color: isDark ? const Color(0xFF1E3A8A).withValues(alpha: 0.5) : const Color(0xFFE8E8DF),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: isDark ? Colors.black.withValues(alpha: 0.35) : Colors.black.withValues(alpha: 0.04),
+            color: isDark
+                ? const Color(0xFF1E3A8A).withValues(alpha: 0.2)
+                : const Color(0xFFEAB308).withValues(alpha: 0.08),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -196,7 +200,7 @@ class ProfileScreen extends ConsumerWidget {
               height: 140,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: (isAdmin ? AppTheme.primary : AppTheme.accent).withValues(alpha: 0.12),
+                color: (isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary).withValues(alpha: 0.14),
               ),
             ),
           ),
@@ -214,13 +218,13 @@ class ProfileScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: LinearGradient(
-                          colors: isAdmin
-                              ? [AppTheme.primary, const Color(0xFF8B5CF6)]
-                              : [AppTheme.accent, const Color(0xFF38BDF8)],
+                          colors: isDark
+                              ? [AppTheme.darkPrimary, const Color(0xFF38BDF8)]
+                              : [AppTheme.lightPrimaryDark, AppTheme.lightPrimary],
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: (isAdmin ? AppTheme.primary : AppTheme.accent).withValues(alpha: 0.3),
+                            color: (isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary).withValues(alpha: 0.35),
                             blurRadius: 16,
                             offset: const Offset(0, 4),
                           ),
@@ -228,13 +232,13 @@ class ProfileScreen extends ConsumerWidget {
                       ),
                       child: CircleAvatar(
                         radius: 42,
-                        backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+                        backgroundColor: isDark ? const Color(0xFF030712) : Colors.white,
                         child: Text(
                           profile.initials,
                           style: TextStyle(
                             fontSize: 30,
                             fontWeight: FontWeight.w800,
-                            color: isAdmin ? AppTheme.primary : AppTheme.accent,
+                            color: primaryColor,
                           ),
                         ),
                       ),
@@ -243,7 +247,7 @@ class ProfileScreen extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.all(2.5),
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF1E2433) : Colors.white,
+                        color: isDark ? const Color(0xFF0B1120) : Colors.white,
                         shape: BoxShape.circle,
                       ),
                       child: Container(
@@ -278,7 +282,7 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                     if (isAdmin) ...[
                       const SizedBox(width: 6),
-                      const Icon(Icons.verified_rounded, color: AppTheme.primary, size: 20),
+                      Icon(Icons.verified_rounded, color: primaryColor, size: 20),
                     ],
                   ],
                 ),
@@ -301,10 +305,10 @@ class ProfileScreen extends ConsumerWidget {
                   key: const Key('profile_role_badge'),
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                   decoration: BoxDecoration(
-                    color: (isAdmin ? AppTheme.primary : AppTheme.accent).withValues(alpha: 0.12),
+                    color: (isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(
-                      color: (isAdmin ? AppTheme.primary : AppTheme.accent).withValues(alpha: 0.35),
+                      color: primaryColor.withValues(alpha: 0.4),
                       width: 1.2,
                     ),
                   ),
@@ -314,7 +318,7 @@ class ProfileScreen extends ConsumerWidget {
                       Icon(
                         isAdmin ? Icons.shield_rounded : Icons.person_rounded,
                         size: 15,
-                        color: isAdmin ? AppTheme.primary : AppTheme.accent,
+                        color: primaryColor,
                       ),
                       const SizedBox(width: 7),
                       Text(
@@ -323,7 +327,7 @@ class ProfileScreen extends ConsumerWidget {
                           fontSize: 11.5,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.6,
-                          color: isAdmin ? AppTheme.primary : AppTheme.accent,
+                          color: primaryColor,
                         ),
                       ),
                     ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/theme_mode_provider.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/offline_banner.dart';
@@ -66,17 +67,17 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       appBar: _buildAppBar(context, isDark),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/projects/new'),
-        backgroundColor: AppTheme.primary,
-        foregroundColor: Colors.white,
+        backgroundColor: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary,
+        foregroundColor: isDark ? Colors.white : const Color(0xFF451A03),
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New Project'),
+        label: const Text('New Project', style: TextStyle(fontWeight: FontWeight.w700)),
       ),
       body: Column(
         children: [
           const OfflineBanner(),
           Expanded(
             child: RefreshIndicator(
-              color: AppTheme.primary,
+              color: isDark ? AppTheme.darkPrimaryLight : AppTheme.lightPrimaryDark,
               backgroundColor: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
               onRefresh: _handleRefresh,
               child: ResponsiveContainer(
@@ -126,6 +127,19 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         ],
       ),
       actions: [
+        IconButton(
+          key: const Key('theme_toggle_button'),
+          icon: Icon(
+            isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+            color: isDark ? Colors.amber : const Color(0xFF1E293B),
+          ),
+          tooltip: isDark ? 'Switch to Light Mode (Yellow & White)' : 'Switch to Dark Mode (Blue & Black)',
+          onPressed: () {
+            ref.read(themeModeProvider.notifier).setThemeMode(
+                  isDark ? ThemeMode.light : ThemeMode.dark,
+                );
+          },
+        ),
         IconButton(
           key: const Key('dashboard_nav_button'),
           icon: const Icon(Icons.dashboard_outlined),

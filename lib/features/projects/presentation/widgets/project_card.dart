@@ -152,23 +152,33 @@ class _TaskCountBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final primaryColor = isDark ? AppTheme.darkPrimaryLight : AppTheme.lightPrimaryDark;
+    final bgColor = isDark
+        ? AppTheme.darkPrimary.withValues(alpha: 0.16)
+        : AppTheme.lightPrimary.withValues(alpha: 0.16);
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
-        color: AppTheme.primary.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+        color: bgColor,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: primaryColor.withValues(alpha: 0.35),
+          width: 1,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.task_alt_rounded, size: 12, color: AppTheme.primary),
+          Icon(Icons.task_alt_rounded, size: 12, color: primaryColor),
           const SizedBox(width: 4),
           Text(
             '$taskCount',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: AppTheme.primary,
+              color: primaryColor,
             ),
           ),
         ],

@@ -113,6 +113,8 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
           ? null
           : FloatingActionButton.extended(
               key: const Key('project_details_create_task_fab'),
+              backgroundColor: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary,
+              foregroundColor: isDark ? Colors.white : const Color(0xFF451A03),
               onPressed: () async {
                 await context.push('/projects/${widget.id}/tasks/new');
                 if (mounted) {
@@ -122,7 +124,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                 }
               },
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Add Task'),
+              label: const Text('Add Task', style: TextStyle(fontWeight: FontWeight.w700)),
             ),
       body: Stack(
         children: [
