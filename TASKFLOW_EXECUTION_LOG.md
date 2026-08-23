@@ -811,6 +811,39 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 310/310 tests passed successfully! ✅)
   - Git commit: `feat(phase-42): implement profile and settings screen with theme mode selector, logout confirmation, and tests`
 
+---
+
+## Phase 43 — Common UI Components
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 43.01 — `AppButton` (Primary, Secondary, Outline, Danger, Ghost variants with loading spinners and full/flexible width)
+  - [x] 43.02 — `AppTextField` (Integrated label, hint, obscure password toggle, and input decoration tokens)
+  - [x] 43.03 — `LoadingView` (Centered loading state spinner with optional message)
+  - [x] 43.04 — `ErrorView` (Centered error state with error icon, title, message, and retry button)
+  - [x] 43.05 — `EmptyView` (Centered empty state with icon, title, description, and action CTA)
+  - [x] 43.06 — `ConfirmDeleteDialog` (`ConfirmDeleteDialog.show(...)` modal confirmation helper)
+  - [x] 43.07 — `StatusBadge` (Pill badges for `TaskStatus` and `ProjectStatus` with consistent tokens)
+  - [x] 43.08 — `PriorityBadge` (Pill badges for `TaskPriority` with semantic icons and theme colors)
+  - [x] 43.09 — `UserAvatar` (Initials calculation and circular network avatar with fallbacks)
+  - [x] 43.10 — `OfflineBanner` (Audited and verified)
+- **Key Changes:**
+  - Created [`app_button.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/app_button.dart).
+  - Created [`app_text_field.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/app_text_field.dart).
+  - Created [`loading_view.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/loading_view.dart).
+  - Created [`error_view.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/error_view.dart).
+  - Created [`empty_view.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/empty_view.dart).
+  - Created [`confirm_delete_dialog.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/confirm_delete_dialog.dart).
+  - Created [`status_badge.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/status_badge.dart).
+  - Created [`priority_badge.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/priority_badge.dart).
+  - Created [`user_avatar.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/user_avatar.dart).
+  - Created [`widgets.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/widgets/widgets.dart).
+  - Added 13 unit and widget tests in [`common_widgets_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/core/widgets/common_widgets_test.dart).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (Clean, 0 errors)
+  - `flutter test`: Exit code 0 (All 323/323 tests passed successfully! ✅)
+  - Git commit: `feat(phase-43): implement common UI components library and tests`
+
+
 
 
 

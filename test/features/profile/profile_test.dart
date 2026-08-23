@@ -11,7 +11,6 @@ import 'package:taskflow/domain/entities/entities.dart' as domain;
 import 'package:taskflow/domain/repositories/auth_repository.dart';
 import 'package:taskflow/domain/repositories/user_repository.dart';
 import 'package:taskflow/domain/usecases/usecases.dart';
-import 'package:taskflow/features/auth/state/auth_notifier.dart';
 import 'package:taskflow/features/profile/domain/user_profile.dart';
 import 'package:taskflow/features/profile/presentation/profile_screen.dart';
 import 'package:taskflow/features/profile/state/profile_notifier.dart';
