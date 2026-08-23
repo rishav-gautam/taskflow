@@ -205,31 +205,30 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
           children: [
             const OfflineBanner(),
             Expanded(
-              child: membersAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (err, stack) => Center(
-                  child: Text('Failed to load organization members: ${ErrorMapper.mapToUserMessage(err)}'),
-                ),
-                data: (_) {
-                  return switch (taskState) {
-                    TaskListStateInitial() || TaskListStateLoading() => const Center(
-                        child: CircularProgressIndicator(),
-                      ),
-                    TaskListStateError(:final message) => Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text('Failed to load tasks', style: Theme.of(context).textTheme.titleMedium),
-                            const SizedBox(height: 8),
-                            Text(message, style: TextStyle(color: Colors.red[400])),
-                            const SizedBox(height: 16),
-                            ElevatedButton(
-                              onPressed: _loadTasksAndMembers,
-                              child: const Text('Retry'),
-                            ),
-                          ],
+              child: switch (taskState) {
+                TaskListStateInitial() || TaskListStateLoading() => ListView(
+                    padding: const EdgeInsets.only(top: 8),
+                    children: const [
+                      SkeletonCard(height: 110),
+                      SkeletonCard(height: 110),
+                      SkeletonCard(height: 110),
+                    ],
+                  ),
+                TaskListStateError(:final message) => Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('Failed to load tasks', style: Theme.of(context).textTheme.titleMedium),
+                        const SizedBox(height: 8),
+                        Text(message, style: TextStyle(color: Colors.red[400])),
+                        const SizedBox(height: 16),
+                        ElevatedButton(
+                          onPressed: _loadTasksAndMembers,
+                          child: const Text('Retry'),
                         ),
-                      ),
+                      ],
+                    ),
+                  ),
                     TaskListStateEmpty() => const Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -258,10 +257,7 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
                             child: _buildTaskListContent(context, tasks, filter, membersMap),
                           ),
                         ],
-                      ),
-                  };
-                },
-              ),
+                  },
             ),
           ],
         ),
