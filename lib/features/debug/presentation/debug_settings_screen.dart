@@ -147,7 +147,10 @@ class DebugSettingsScreen extends ConsumerWidget {
             color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
             child: ListTile(
               key: const Key('expire_token_tile'),
-              leading: const Icon(Icons.lock_clock_rounded, color: AppTheme.primary),
+              leading: Icon(
+                Icons.lock_clock_rounded,
+                color: isDark ? AppTheme.darkPrimaryLight : AppTheme.lightPrimaryDark,
+              ),
               title: const Text('Expire Access Token'),
               subtitle: const Text('Forces token expiration to trigger automatic token refresh'),
               trailing: const Icon(Icons.chevron_right_rounded),

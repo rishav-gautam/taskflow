@@ -40,16 +40,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isLoading = authState is AuthLoading;
 
-    // Show errors using post frame callbacks or keep inline
     final String? errorMessage = authState is AuthError ? authState.message : null;
+
+    final primaryColor = isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary;
+    final primaryDarkColor = isDark ? AppTheme.darkPrimaryLight : AppTheme.lightPrimaryDark;
+    final accentColor = isDark ? AppTheme.darkAccent : AppTheme.lightAccent;
 
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: isDark
-                ? [const Color(0xFF0F172A), const Color(0xFF1E1B4B)]
-                : [const Color(0xFFEEF2FF), const Color(0xFFE0E7FF)],
+                ? [const Color(0xFF030712), const Color(0xFF0B1120)]
+                : [const Color(0xFFFEFCE8), const Color(0xFFFFFBEB)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -60,10 +63,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 400),
               child: Card(
-                elevation: 8,
-                shadowColor: Colors.black.withOpacity(0.05),
+                elevation: isDark ? 0 : 8,
+                shadowColor: isDark ? Colors.transparent : Colors.amber.withValues(alpha: 0.1),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
+                  side: BorderSide(
+                    color: isDark ? const Color(0xFF1E3A8A).withValues(alpha: 0.5) : AppTheme.lightBorder,
+                    width: 1.2,
+                  ),
                 ),
                 color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
                 child: Padding(
@@ -77,20 +84,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         // Header Logo
                         Center(
                           child: Container(
-                            width: 60,
-                            height: 60,
+                            width: 64,
+                            height: 64,
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [AppTheme.primary, AppTheme.accent],
+                              gradient: LinearGradient(
+                                colors: isDark
+                                    ? [AppTheme.darkPrimary, const Color(0xFF38BDF8)]
+                                    : [AppTheme.lightPrimaryDark, AppTheme.lightPrimary],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                               ),
-                              borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+                              borderRadius: BorderRadius.circular(18),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: (isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary).withValues(alpha: 0.35),
+                                  blurRadius: 16,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.offline_bolt_rounded,
-                              size: 32,
-                              color: Colors.white,
+                              size: 34,
+                              color: isDark ? Colors.white : const Color(0xFF451A03),
                             ),
                           ),
                         ),
@@ -99,7 +115,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           child: Text(
                             'Welcome Back',
                             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: -0.3,
                                   color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary,
                                 ),
                           ),
@@ -110,6 +127,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             'Sign in to manage your team projects',
                             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                   color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
+                                  fontWeight: FontWeight.w500,
                                 ),
                           ),
                         ),
@@ -120,9 +138,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           Container(
                             padding: const EdgeInsets.all(AppTheme.spacingSm),
                             decoration: BoxDecoration(
-                              color: AppTheme.error.withOpacity(0.1),
+                              color: AppTheme.error.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-                              border: Border.all(color: AppTheme.error.withOpacity(0.3)),
+                              border: Border.all(color: AppTheme.error.withValues(alpha: 0.3)),
                             ),
                             child: Row(
                               children: [
@@ -134,7 +152,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     style: const TextStyle(
                                       color: AppTheme.error,
                                       fontSize: 12,
-                                      fontWeight: FontWeight.w500,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                 ),
@@ -152,7 +170,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           textInputAction: TextInputAction.next,
                           decoration: InputDecoration(
                             labelText: 'Email Address',
-                            prefixIcon: const Icon(Icons.email_outlined),
+                            prefixIcon: Icon(Icons.email_outlined, color: primaryDarkColor),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
                             ),
@@ -179,7 +197,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           onFieldSubmitted: (_) => _submit(),
                           decoration: InputDecoration(
                             labelText: 'Password',
-                            prefixIcon: const Icon(Icons.lock_outlined),
+                            prefixIcon: Icon(Icons.lock_outlined, color: primaryDarkColor),
                             suffixIcon: IconButton(
                               icon: Icon(
                                 _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
@@ -211,12 +229,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         Container(
                           height: 50,
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [AppTheme.primary, AppTheme.accent],
+                            gradient: LinearGradient(
+                              colors: isDark
+                                  ? [AppTheme.darkPrimary, AppTheme.darkPrimaryDark]
+                                  : [AppTheme.lightPrimary, AppTheme.lightPrimaryDark],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),
                             borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+                            boxShadow: [
+                              BoxShadow(
+                                color: (isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary).withValues(alpha: 0.3),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
                           ),
                           child: ElevatedButton(
                             onPressed: isLoading ? null : _submit,
@@ -228,20 +255,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                             ),
                             child: isLoading
-                                ? const SizedBox(
+                                ? SizedBox(
                                     width: 20,
                                     height: 20,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                        isDark ? Colors.white : const Color(0xFF451A03),
+                                      ),
                                     ),
                                   )
-                                : const Text(
+                                : Text(
                                     'Sign In',
                                     style: TextStyle(
                                       fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
+                                      fontWeight: FontWeight.w700,
+                                      color: isDark ? Colors.white : const Color(0xFF451A03),
                                     ),
                                   ),
                           ),
@@ -262,12 +291,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                             GestureDetector(
                               onTap: isLoading ? null : () => context.go('/register'),
-                              child: const Text(
+                              child: Text(
                                 'Sign Up',
                                 style: TextStyle(
                                   fontSize: 13,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppTheme.primary,
+                                  fontWeight: FontWeight.w700,
+                                  color: primaryDarkColor,
                                 ),
                               ),
                             ),

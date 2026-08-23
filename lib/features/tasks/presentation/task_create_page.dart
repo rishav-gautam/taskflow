@@ -366,8 +366,8 @@ class _TaskCreatePageState extends ConsumerState<TaskCreatePage> {
                     onPressed: _isSubmitting ? null : _submit,
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 50),
-                      backgroundColor: AppTheme.primary,
-                      foregroundColor: Colors.white,
+                      backgroundColor: isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary,
+                      foregroundColor: isDark ? Colors.white : const Color(0xFF451A03),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
                       ),

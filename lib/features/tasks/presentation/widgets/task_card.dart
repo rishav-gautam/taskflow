@@ -183,7 +183,9 @@ class TaskCard extends StatelessWidget {
                                 CircleAvatar(
                                   radius: 12,
                                   backgroundColor: assigneeName != null
-                                      ? AppTheme.primary.withValues(alpha: 0.12)
+                                      ? (isDark
+                                          ? AppTheme.darkPrimary.withValues(alpha: 0.2)
+                                          : AppTheme.lightPrimary.withValues(alpha: 0.2))
                                       : (isDark ? AppTheme.darkBorder : AppTheme.lightBorder),
                                   child: Text(
                                     initial,
@@ -191,7 +193,9 @@ class TaskCard extends StatelessWidget {
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
                                       color: assigneeName != null
-                                          ? AppTheme.primary
+                                          ? (isDark
+                                              ? AppTheme.darkPrimaryLight
+                                              : AppTheme.lightPrimaryDark)
                                           : (isDark
                                               ? AppTheme.darkTextSecondary
                                               : AppTheme.lightTextSecondary),
