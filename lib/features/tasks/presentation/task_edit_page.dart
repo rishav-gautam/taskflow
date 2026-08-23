@@ -90,13 +90,17 @@ class _TaskEditPageState extends ConsumerState<TaskEditPage> {
       if (mounted) {
         if (context.canPop()) {
           context.pop();
+        } else {
+          context.go('/projects/${widget.projectId}/tasks/${widget.taskId}');
         }
       }
-    } on Exception catch (e) {
-      setState(() {
-        _errorMessage = ErrorMapper.mapToUserMessage(e);
-        _isSubmitting = false;
-      });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _errorMessage = ErrorMapper.mapToUserMessage(e);
+          _isSubmitting = false;
+        });
+      }
     }
   }
 

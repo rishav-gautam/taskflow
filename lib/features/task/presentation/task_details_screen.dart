@@ -225,7 +225,7 @@ class _TaskDetailsScreenState extends ConsumerState<TaskDetailsScreen> {
             key: const Key('edit_task_button'),
             icon: const Icon(Icons.edit_outlined),
             onPressed: () {
-              context.go('/projects/${widget.projectId}/tasks/${widget.taskId}/edit');
+              context.push('/projects/${widget.projectId}/tasks/${widget.taskId}/edit');
             },
           ),
           IconButton(

@@ -89,13 +89,17 @@ class _TaskCreatePageState extends ConsumerState<TaskCreatePage> {
       if (mounted) {
         if (context.canPop()) {
           context.pop();
+        } else {
+          context.go('/projects/${widget.projectId}/tasks');
         }
       }
-    } on Exception catch (e) {
-      setState(() {
-        _errorMessage = ErrorMapper.mapToUserMessage(e);
-        _isSubmitting = false;
-      });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _errorMessage = ErrorMapper.mapToUserMessage(e);
+          _isSubmitting = false;
+        });
+      }
     }
   }
 

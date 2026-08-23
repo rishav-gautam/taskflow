@@ -112,7 +112,11 @@ class _EditProjectScreenState extends ConsumerState<EditProjectScreen> {
         .refreshProjects();
 
     // Pop back to details, signalling a change so it reloads its header.
-    if (context.canPop()) context.pop(true);
+    if (context.canPop()) {
+      context.pop(true);
+    } else {
+      context.go('/projects/${next.project.id}');
+    }
 
     messenger
       ..hideCurrentSnackBar()
