@@ -81,6 +81,21 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
     return Scaffold(
       backgroundColor:
           isDark ? AppTheme.darkBackground : AppTheme.lightBackground,
+      floatingActionButton: _projectLoading || _projectError != null
+          ? null
+          : FloatingActionButton.extended(
+              key: const Key('project_details_create_task_fab'),
+              onPressed: () async {
+                await context.push('/projects/${widget.id}/tasks/new');
+                if (mounted) {
+                  ref
+                      .read(projectTasksNotifierProvider(widget.id).notifier)
+                      .loadTasks();
+                }
+              },
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Add Task'),
+            ),
       body: Stack(
         children: [
           _projectLoading
@@ -340,6 +355,19 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                   : AppTheme.lightTextSecondary,
               height: 1.5,
             ),
+          ),
+          const SizedBox(height: AppTheme.spacingMd),
+          OutlinedButton.icon(
+            onPressed: () async {
+              await context.push('/projects/${widget.id}/tasks/new');
+              if (mounted) {
+                ref
+                    .read(projectTasksNotifierProvider(widget.id).notifier)
+                    .loadTasks();
+              }
+            },
+            icon: const Icon(Icons.add_rounded, size: 18),
+            label: const Text('Create First Task'),
           ),
         ],
       ),
