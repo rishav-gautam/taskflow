@@ -3,7 +3,7 @@ import 'app_theme.dart';
 
 ThemeData createLightTheme() {
   const baseColorScheme = ColorScheme.light(
-    primary: AppTheme.lightPrimaryDark,
+    primary: AppTheme.primary,
     onPrimary: Colors.white,
     primaryContainer: AppTheme.lightContainer,
     onPrimaryContainer: Color(0xFF713F12), // Deep Amber text

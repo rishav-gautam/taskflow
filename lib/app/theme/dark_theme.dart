@@ -3,7 +3,7 @@ import 'app_theme.dart';
 
 ThemeData createDarkTheme() {
   const baseColorScheme = ColorScheme.dark(
-    primary: AppTheme.darkPrimary,
+    primary: AppTheme.primaryLight,
     onPrimary: Colors.white,
     primaryContainer: AppTheme.darkContainer,
     onPrimaryContainer: AppTheme.darkPrimaryLight,

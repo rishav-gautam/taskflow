@@ -322,11 +322,11 @@ class ProfileScreen extends ConsumerWidget {
                       ),
                       const SizedBox(width: 7),
                       Text(
-                        profile.roleDisplayName.toUpperCase(),
+                        profile.roleDisplayName,
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: 0.6,
+                          letterSpacing: 0.4,
                           color: primaryColor,
                         ),
                       ),
@@ -380,7 +380,7 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Workspace ID: ${profile.orgId}',
+                    'Organization ID: ${profile.orgId}',
                     key: const Key('profile_org_id_text'),
                     style: TextStyle(
                       fontSize: 12,
@@ -595,7 +595,7 @@ class ProfileScreen extends ConsumerWidget {
           ],
         ),
         content: const Text(
-          'Are you sure you want to log out? You will need to sign in again to access your workspace.',
+          'Are you sure you want to log out of your account?',
           style: TextStyle(fontSize: 14),
         ),
         actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
