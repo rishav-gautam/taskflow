@@ -43,3 +43,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Assignment & Documentation Artifacts
+Architecture.md
+Flutter Assignment __ TaskFlow.pdf
+IMPLEMENTATION_PLAN.md
+/mock-data.json
+PHASE_00_AUDIT.md
+REVIEWER_INSTRUCTIONS.md
+SUBMISSION_AUDIT_REPORT.md
+TASKFLOW_EXECUTION_LOG.md
+TASKFLOW_IMPROVED_IMPLEMENTATION_PLAN.md
+TASKFLOW_UPDATED_IMPLEMENTATION_PLAN.md
+TESTING_CHECKLIST.md
+
