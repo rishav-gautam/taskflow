@@ -390,14 +390,35 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
             AppTheme.spacingMd,
             AppTheme.spacingXs,
           ),
-          child: Text(
-            '${tasks.length} ${tasks.length == 1 ? 'task' : 'tasks'}',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-              letterSpacing: 0.4,
-              color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted,
-            ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '${tasks.length} ${tasks.length == 1 ? 'task' : 'tasks'}',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 0.4,
+                  color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () => context.go(
+                  '/projects/${widget.id}/tasks',
+                  extra: _project,
+                ),
+                icon: const Icon(Icons.filter_list_rounded, size: 16),
+                label: const Text(
+                  'View & Filter',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                ),
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              ),
+            ],
           ),
         ),
         ...tasks.map(

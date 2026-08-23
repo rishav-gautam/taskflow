@@ -9,6 +9,7 @@ import '../../data/repositories/notification_repository_impl.dart';
 import '../../data/repositories/project_repository_impl.dart';
 import '../../data/repositories/task_repository_impl.dart';
 import '../../data/repositories/user_repository_impl.dart';
+import '../../domain/entities/entities.dart';
 import '../../domain/repositories/repositories.dart';
 import '../../domain/usecases/usecases.dart';
 import '../../features/auth/state/auth_notifier.dart';
@@ -147,6 +148,11 @@ final unassignTaskUseCaseProvider = Provider<UnassignTaskUseCase>((ref) {
 final getOrganizationMembersUseCaseProvider = Provider<GetOrganizationMembersUseCase>((ref) {
   return GetOrganizationMembersUseCase(ref.watch(userRepositoryProvider));
 });
+
+final organizationMembersProvider = FutureProvider.family<List<User>, String>((ref, orgId) async {
+  return ref.watch(getOrganizationMembersUseCaseProvider)(orgId);
+});
+
 
 // Auth Notifier Provider
 final authNotifierProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
