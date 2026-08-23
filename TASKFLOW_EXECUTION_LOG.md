@@ -667,6 +667,32 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 264/264 tests passed successfully! ✅)
   - Git commit: `feat(phase-36): add cross-org assignment rejection unit test`
 
+---
+
+## Phase 37 — Local Cache
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 37.01 — Cache abstraction (`CacheEntry<T>` class + expanded `LocalCacheDataSource` interface)
+  - [x] 37.02 — Hive initialization (`Hive.initFlutter()` in `main.dart`, box opening in `initialize()`)
+  - [x] 37.03 — Project cache (`cacheProjects` / `getCachedProjects` with JSON round-trip)
+  - [x] 37.04 — Task cache (`cacheTasks` / `getCachedTasks` with JSON round-trip)
+  - [x] 37.05 — Cache timestamp (ISO 8601 timestamp stored with each cache entry)
+  - [x] 37.06 — Save successful loads (repositories auto-cache on `getProjects` / `getTasksByProject`)
+  - [x] 37.07 — Read cache (`getCachedProjects` / `getCachedTasks` exposed on repository impls)
+  - [x] 37.08 — Cache tests (7 unit tests covering round-trip, null returns, clear, timestamps, overwrite)
+- **Key Changes:**
+  - Expanded [`lib/data/datasources/local_cache_data_source.dart`](file:///Users/rishavgautam/Documents/newPro/lib/data/datasources/local_cache_data_source.dart) with Hive-backed implementation.
+  - Updated [`lib/main.dart`](file:///Users/rishavgautam/Documents/newPro/lib/main.dart) with `Hive.initFlutter()`.
+  - Integrated cache into [`project_repository_impl.dart`](file:///Users/rishavgautam/Documents/newPro/lib/data/repositories/project_repository_impl.dart) and [`task_repository_impl.dart`](file:///Users/rishavgautam/Documents/newPro/lib/data/repositories/task_repository_impl.dart).
+  - Updated [`providers.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/providers.dart) to wire cache into repositories.
+  - Created [`test/data/datasources/local_cache_data_source_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/data/datasources/local_cache_data_source_test.dart).
+  - Fixed existing repository tests to pass mock cache.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No errors)
+  - `flutter test`: Exit code 0 (All 269/269 tests passed successfully! ✅)
+  - Git commit: `feat(phase-37): implement Hive-backed local cache with project/task caching and unit tests`
+
+
 
 
 

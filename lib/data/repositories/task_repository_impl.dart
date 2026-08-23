@@ -2,23 +2,29 @@ import '../../core/errors/app_exception.dart';
 import '../../domain/entities/entities.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/task_repository.dart';
+import '../datasources/local_cache_data_source.dart';
 import '../datasources/mock_data_source.dart';
 import '../models/models.dart';
 
 class TaskRepositoryImpl implements TaskRepository {
   final MockDataSource _dataSource;
   final AuthRepository _authRepository;
+  final LocalCacheDataSource _cache;
 
-  TaskRepositoryImpl(this._dataSource, this._authRepository);
+  TaskRepositoryImpl(this._dataSource, this._authRepository, this._cache);
 
   @override
   Future<List<Task>> getTasksByProject(String projectId) async {
     await _authRepository.ensureValidToken();
     final taskModels = await _dataSource.getTasks();
-    return taskModels
+    final filtered = taskModels
         .where((t) => t.projectId == projectId)
-        .map((t) => t.toDomain())
         .toList();
+
+    // Cache the successful load
+    _cache.cacheTasks(projectId, filtered.map((t) => t.toJson()).toList());
+
+    return filtered.map((t) => t.toDomain()).toList();
   }
 
   @override
@@ -98,5 +104,15 @@ class TaskRepositoryImpl implements TaskRepository {
         .where((c) => c.taskId == taskId)
         .map((c) => c.toDomain())
         .toList();
+  }
+
+  /// Read cached tasks for offline fallback.
+  CacheEntry<List<Task>>? getCachedTasks(String projectId) {
+    final entry = _cache.getCachedTasks(projectId);
+    if (entry == null) return null;
+    final tasks = entry.data
+        .map((json) => TaskModel.fromJson(json).toDomain())
+        .toList();
+    return CacheEntry(data: tasks, cachedAt: entry.cachedAt);
   }
 }

@@ -2,17 +2,20 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/core/errors/app_exception.dart';
 import 'package:taskflow/data/datasources/mock_data_source.dart';
+import 'package:taskflow/data/datasources/local_cache_data_source.dart';
 import 'package:taskflow/data/repositories/project_repository_impl.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:taskflow/domain/repositories/auth_repository.dart';
 import 'package:taskflow/domain/entities/entities.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
+class MockLocalCacheDataSource extends Mock implements LocalCacheDataSource {}
 
 void main() {
   late MockDataSourceImpl dataSource;
   late MockAuthRepository mockAuthRepository;
   late ProjectRepositoryImpl projectRepository;
+  late MockLocalCacheDataSource mockCache;
   late String rawJson;
 
   setUpAll(() {
@@ -27,7 +30,9 @@ void main() {
     await dataSource.initialize();
     mockAuthRepository = MockAuthRepository();
     when(() => mockAuthRepository.ensureValidToken()).thenAnswer((_) async => {});
-    projectRepository = ProjectRepositoryImpl(dataSource, mockAuthRepository);
+    mockCache = MockLocalCacheDataSource();
+    when(() => mockCache.cacheProjects(any(), any())).thenAnswer((_) async {});
+    projectRepository = ProjectRepositoryImpl(dataSource, mockAuthRepository, mockCache);
   });
 
   group('ProjectRepositoryImpl tests', () {

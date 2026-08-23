@@ -51,13 +51,15 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 final projectRepositoryProvider = Provider<ProjectRepository>((ref) {
   final dataSource = ref.watch(mockDataSourceProvider);
   final authRepository = ref.watch(authRepositoryProvider);
-  return ProjectRepositoryImpl(dataSource, authRepository);
+  final cache = ref.watch(cacheDataSourceProvider);
+  return ProjectRepositoryImpl(dataSource, authRepository, cache);
 });
 
 final taskRepositoryProvider = Provider<TaskRepository>((ref) {
   final dataSource = ref.watch(mockDataSourceProvider);
   final authRepository = ref.watch(authRepositoryProvider);
-  return TaskRepositoryImpl(dataSource, authRepository);
+  final cache = ref.watch(cacheDataSourceProvider);
+  return TaskRepositoryImpl(dataSource, authRepository, cache);
 });
 
 final userRepositoryProvider = Provider<UserRepository>((ref) {
