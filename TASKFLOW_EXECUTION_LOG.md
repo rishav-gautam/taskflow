@@ -465,10 +465,37 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 28 — Task Filter Domain
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 28.01 — `TaskFilter` value object (status, priority, assigneeId, date range fields; clear filter support; value equality support)
+  - [x] 28.02 — Status filter logic (filters task list by `TaskStatus` match)
+  - [x] 28.03 — Priority filter logic (filters task list by `TaskPriority` match)
+  - [x] 28.04 — Assignee filter logic (filters task list by `assigneeId` match)
+  - [x] 28.05 — Date-range logic (filters task list by inclusive range boundaries; normalizes `DateTime` values to date-only to prevent hour/minute timezone mismatches)
+  - [x] 28.06 — Combined filtering (all criteria matched correctly when multiple filters are active concurrently)
+  - [x] 28.07 — Clear filters (supports `TaskFilter.empty()` constructor and resetting properties with copyWith parameters)
+  - [x] 28.08 — Unit tests (full coverage for status, priority, assignee, range, and combined filters, copyWith behavior, and Equatable equality)
+- **Key Changes:**
+  - Created [`lib/domain/entities/task_filter.dart`](file:///Users/rishavgautam/Documents/newPro/lib/domain/entities/task_filter.dart) — immutable model with `apply()` function containing the pure business filtering logic.
+  - Exported `TaskFilter` from domain barrel file [`lib/domain/entities/entities.dart`](file:///Users/rishavgautam/Documents/newPro/lib/domain/entities/entities.dart).
+  - Created [`test/domain/entities/task_filter_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/domain/entities/task_filter_test.dart) — 12 unit tests.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No compilation errors)
+  - `flutter test`: Exit code 0 (All 222/222 tests passed successfully! ✅)
+  - Git commit: `feat(phase-28): implement TaskFilter domain model with pure filtering logic and full unit test coverage`
+
+---
+
+## Phase 29 — Task State
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 28.01 — `TaskFilter` value object (status, priority, assigneeId, date range)
-  - [ ] 28.02 — Task filtering query logic
-  - [ ] 28.03 — Domain/Data integration
-  - [ ] 28.04 — Unit tests
+  - [ ] 29.01 — `TaskListState`
+  - [ ] 29.02 — `TaskNotifier`
+  - [ ] 29.03 — Load tasks
+  - [ ] 29.04 — Refresh tasks
+  - [ ] 29.05 — Create task
+  - [ ] 29.06 — Update task
+  - [ ] 29.07 — Delete task
+  - [ ] 29.08 — Unit tests
+
 
