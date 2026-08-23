@@ -375,7 +375,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             sliver: SliverGrid(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: Responsive.gridCrossAxisCount(context, mobile: 1, tablet: 2, desktop: 3),
-                mainAxisExtent: 180,
+                mainAxisExtent: 200,
                 crossAxisSpacing: AppTheme.spacingMd,
                 mainAxisSpacing: AppTheme.spacingMd,
               ),
