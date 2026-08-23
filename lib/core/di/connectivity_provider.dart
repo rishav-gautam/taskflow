@@ -7,10 +7,10 @@ class ConnectivityNotifier extends StateNotifier<bool> {
 
   void setOnline(bool online) {
     state = online;
-    if (online) {
-      MockScenarioController.instance.currentScenario = MockScenario.normal;
-    } else {
+    if (!online) {
       MockScenarioController.instance.currentScenario = MockScenario.offline;
+    } else if (MockScenarioController.instance.currentScenario == MockScenario.offline) {
+      MockScenarioController.instance.currentScenario = MockScenario.normal;
     }
   }
 

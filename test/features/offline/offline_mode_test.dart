@@ -7,7 +7,6 @@ import 'package:taskflow/core/errors/app_exception.dart';
 import 'package:taskflow/core/widgets/offline_banner.dart';
 import 'package:taskflow/data/datasources/local_cache_data_source.dart';
 import 'package:taskflow/data/datasources/mock_data_source.dart';
-import 'package:taskflow/data/models/models.dart';
 import 'package:taskflow/data/repositories/project_repository_impl.dart';
 import 'package:taskflow/data/repositories/task_repository_impl.dart';
 import 'package:taskflow/debug/mock_scenario.dart';

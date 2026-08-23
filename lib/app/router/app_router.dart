@@ -6,6 +6,7 @@ import '../../domain/entities/entities.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/state/auth_state.dart';
+import '../../features/debug/presentation/debug_settings_screen.dart';
 import '../../features/project/presentation/project_details_screen.dart';
 import '../../features/projects/presentation/create_project_screen.dart';
 import '../../features/projects/presentation/edit_project_screen.dart';
@@ -130,6 +131,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           final taskId = state.pathParameters['taskId'] ?? '';
           return TaskDetailsScreen(projectId: id, taskId: taskId);
         },
+      ),
+      GoRoute(
+        path: '/debug',
+        builder: (context, state) => const DebugSettingsScreen(),
       ),
     ],
     redirect: (context, state) {

@@ -716,6 +716,31 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 278/278 tests passed successfully! ✅)
   - Git commit: `feat(phase-38): implement offline mode with connectivity provider, repository cache fallback, stale data banner, and tests`
 
+---
+
+## Phase 39 — Debug Settings Screen
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 39.01 — MockScenario enum (normal, offline, error404, errorTimeout, errorValidation)
+  - [x] 39.02 — Scenario controller (MockScenarioController updated with ChangeNotifier)
+  - [x] 39.03 — Debug settings screen (`DebugSettingsScreen` with connectivity toggle, scenario radio selection, token expiration, and mock data reset)
+  - [x] 39.04 — 404 simulation (throws NotFoundException)
+  - [x] 39.05 — Timeout simulation (throws AppTimeoutException)
+  - [x] 39.06 — Validation simulation (throws ValidationException)
+  - [x] 39.07 — Error recovery (switching back to normal recovers cleanly)
+  - [x] 39.08 — Scenario tests (`debug_settings_screen_test.dart` and `scenario_simulation_test.dart`)
+- **Key Changes:**
+  - Updated [`mock_scenario_controller.dart`](file:///Users/rishavgautam/Documents/newPro/lib/debug/mock_scenario_controller.dart) to extend `ChangeNotifier`.
+  - Created [`debug_state.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/debug/state/debug_state.dart) and [`debug_controller.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/debug/state/debug_controller.dart).
+  - Built [`debug_settings_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/debug/presentation/debug_settings_screen.dart).
+  - Registered `/debug` route in [`app_router.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/router/app_router.dart) and added debug button in [`project_list_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/projects/presentation/project_list_page.dart).
+  - Added unit and widget tests in [`debug_settings_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/debug/presentation/debug_settings_screen_test.dart) and [`scenario_simulation_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/debug/scenario_simulation_test.dart).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (Clean, 0 errors)
+  - `flutter test`: Exit code 0 (All 288/288 tests passed successfully! ✅)
+  - Git commit: `feat(phase-39): implement debug settings screen with scenario simulation, connectivity toggle, and tests`
+
+
 
 
 

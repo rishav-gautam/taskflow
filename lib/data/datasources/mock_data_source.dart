@@ -24,6 +24,7 @@ abstract interface class MockDataSource {
   Future<TaskModel> createTask(TaskModel task);
   Future<TaskModel> updateTask(TaskModel task);
   Future<void> deleteTask(String taskId);
+  Future<void> reset();
 }
 
 class MockDataSourceImpl implements MockDataSource {
@@ -54,6 +55,12 @@ class MockDataSourceImpl implements MockDataSource {
         _rawJsonData = rawJsonData,
         _enableDelay = enableDelay,
         _scenarioController = scenarioController ?? MockScenarioController.instance;
+
+  @override
+  Future<void> reset() async {
+    _initialized = false;
+    await initialize();
+  }
 
   @override
   Future<void> initialize() async {
