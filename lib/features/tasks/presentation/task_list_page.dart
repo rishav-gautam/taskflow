@@ -157,6 +157,17 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('${project.name} Tasks'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded),
+          tooltip: 'Back to Projects',
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/');
+            }
+          },
+        ),
         actions: [
           // Filter toggle action button with badge indicator when active
           IconButton(

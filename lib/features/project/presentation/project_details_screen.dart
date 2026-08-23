@@ -120,7 +120,13 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
               isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_ios_new_rounded),
-            onPressed: () => context.pop(),
+            onPressed: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go('/');
+              }
+            },
           ),
           title: const Text('Project'),
         ),
@@ -186,7 +192,13 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                   ? AppTheme.darkTextPrimary
                   : AppTheme.lightTextPrimary,
             ),
-            onPressed: () => context.pop(),
+            onPressed: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go('/');
+              }
+            },
           ),
           actions: _isAdmin
               ? [

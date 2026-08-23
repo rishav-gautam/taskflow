@@ -24,6 +24,11 @@ class ProfileScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Profile & Settings', style: TextStyle(fontWeight: FontWeight.w700)),
         elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          tooltip: 'Back to Projects',
+          onPressed: () => context.go('/'),
+        ),
       ),
       body: ResponsiveContainer(
         maxWidth: 800,

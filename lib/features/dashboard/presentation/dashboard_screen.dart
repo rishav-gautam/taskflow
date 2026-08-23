@@ -25,7 +25,13 @@ class DashboardScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Dashboard', style: TextStyle(fontWeight: FontWeight.w700)),
         elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          tooltip: 'Back to Projects',
+          onPressed: () => context.go('/'),
+        ),
         actions: [
+
           Consumer(
             builder: (context, ref, _) {
               final notificationState = ref.watch(notificationNotifierProvider);
@@ -42,7 +48,7 @@ class DashboardScreen extends ConsumerWidget {
                   child: const Icon(Icons.notifications_none_rounded),
                 ),
                 tooltip: 'Notifications',
-                onPressed: () => context.push('/notifications'),
+                onPressed: () => context.go('/notifications'),
               );
             },
           ),
@@ -151,7 +157,7 @@ class DashboardScreen extends ConsumerWidget {
 
           // Recent Projects Section
           _buildSectionTitle(context, 'Recent Projects (${summary.projectCount})', isDark, onSeeAll: () {
-            context.push('/');
+            context.go('/');
           }),
           const SizedBox(height: 8),
           if (summary.recentProjects.isEmpty)
@@ -383,7 +389,7 @@ class DashboardScreen extends ConsumerWidget {
           ),
         ),
         trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: () => context.push('/projects/${project.id}/tasks', extra: project),
+        onTap: () => context.go('/projects/${project.id}/tasks', extra: project),
       ),
     );
   }

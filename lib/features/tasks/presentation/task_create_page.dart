@@ -159,7 +159,13 @@ class _TaskCreatePageState extends ConsumerState<TaskCreatePage> {
         title: const Text('Create Task'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/projects/${widget.projectId}/tasks');
+            }
+          },
         ),
       ),
       body: Stack(

@@ -126,7 +126,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           icon: const Icon(Icons.dashboard_outlined),
           color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
           tooltip: 'Dashboard',
-          onPressed: () => context.push('/dashboard'),
+          onPressed: () => context.go('/dashboard'),
         ),
         IconButton(
           key: const Key('debug_settings_button'),
@@ -152,7 +152,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
               ),
               color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
               tooltip: 'Notifications',
-              onPressed: () => context.push('/notifications'),
+              onPressed: () => context.go('/notifications'),
             );
           },
         ),
@@ -161,7 +161,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           icon: const Icon(Icons.person_outline_rounded),
           color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
           tooltip: 'Profile',
-          onPressed: () => context.push('/profile'),
+          onPressed: () => context.go('/profile'),
         ),
         const SizedBox(width: AppTheme.spacingXs),
       ],
@@ -385,7 +385,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                   return ProjectCard(
                     key: ValueKey(project.id),
                     project: project,
-                    onTap: () => context.go('/projects/${project.id}'),
+                    onTap: () => context.push('/projects/${project.id}'),
                   );
                 },
                 childCount: projects.length,
@@ -400,7 +400,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
               return ProjectCard(
                 key: ValueKey(project.id),
                 project: project,
-                onTap: () => context.go('/projects/${project.id}'),
+                onTap: () => context.push('/projects/${project.id}'),
               );
             },
           ),

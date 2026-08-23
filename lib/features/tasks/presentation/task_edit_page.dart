@@ -174,7 +174,13 @@ class _TaskEditPageState extends ConsumerState<TaskEditPage> {
         title: const Text('Edit Task'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/projects/${widget.projectId}/tasks/${widget.taskId}');
+            }
+          },
         ),
       ),
       body: Stack(

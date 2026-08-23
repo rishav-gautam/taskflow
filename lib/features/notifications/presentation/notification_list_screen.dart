@@ -28,6 +28,11 @@ class NotificationListScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Notifications', style: TextStyle(fontWeight: FontWeight.w700)),
         elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          tooltip: 'Back to Projects',
+          onPressed: () => context.go('/'),
+        ),
         actions: [
           if (unreadCount > 0)
             TextButton.icon(
@@ -38,6 +43,7 @@ class NotificationListScreen extends ConsumerWidget {
             ),
         ],
       ),
+
       body: Column(
         children: [
           const OfflineBanner(),

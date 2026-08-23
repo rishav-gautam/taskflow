@@ -175,7 +175,13 @@ class _TaskDetailsScreenState extends ConsumerState<TaskDetailsScreen> {
                 ),
                 const SizedBox(height: 24),
                 ElevatedButton.icon(
-                  onPressed: () => context.pop(),
+                  onPressed: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go('/projects/${widget.projectId}/tasks');
+                    }
+                  },
                   icon: const Icon(Icons.arrow_back),
                   label: const Text('Back to Tasks'),
                 ),
@@ -206,7 +212,13 @@ class _TaskDetailsScreenState extends ConsumerState<TaskDetailsScreen> {
         title: const Text('Task Details'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/projects/${widget.projectId}/tasks');
+            }
+          },
         ),
         actions: [
           IconButton(
