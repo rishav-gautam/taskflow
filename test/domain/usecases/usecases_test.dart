@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:taskflow/core/auth/authorization_service.dart';
+import 'package:taskflow/core/errors/app_exception.dart';
 import 'package:taskflow/domain/entities/entities.dart';
 import 'package:taskflow/domain/repositories/repositories.dart';
 import 'package:taskflow/domain/usecases/usecases.dart';
@@ -328,6 +329,55 @@ void main() {
         projectOrgId: 'org_1',
       )).called(1);
       verify(() => mockTaskRepository.assignTask('t_1', 'user_1')).called(1);
+    });
+
+    test('36.06 — AssignTaskUseCase rejects cross-org assignment', () async {
+      final task = Task(
+        id: 't_1',
+        projectId: 'p_1',
+        title: 'Figma',
+        description: '',
+        status: TaskStatus.todo,
+        priority: TaskPriority.low,
+        assigneeId: null,
+        dueDate: DateTime.now(),
+        createdAt: DateTime.now(),
+      );
+      final project = Project(
+        id: 'p_1',
+        orgId: 'org_1',
+        name: 'Project 1',
+        description: '',
+        taskCount: 0,
+        status: ProjectStatus.active,
+        createdAt: DateTime.now(),
+      );
+
+      // User from a different org — not in org_1's members list
+      when(() => mockTaskRepository.getTaskById('t_1')).thenAnswer((_) async => task);
+      when(() => mockProjectRepository.getProjectById('p_1')).thenAnswer((_) async => project);
+      when(() => mockUserRepository.getOrganizationMembers('org_1')).thenAnswer((_) async => []);
+      when(() => mockAuthorizationService.checkCrossOrgAssignment(
+        assigneeOrgId: 'invalid_or_different_org_id',
+        projectOrgId: 'org_1',
+      )).thenThrow(const AuthorizationException(
+        message: 'Cannot assign users from a different organization.',
+      ));
+
+      final useCase = AssignTaskUseCase(
+        mockTaskRepository,
+        mockProjectRepository,
+        mockUserRepository,
+        mockAuthorizationService,
+      );
+
+      expect(
+        () => useCase('t_1', 'foreign_user_99'),
+        throwsA(isA<AuthorizationException>()),
+      );
+
+      // Verify assignTask was never reached
+      verifyNever(() => mockTaskRepository.assignTask(any(), any()));
     });
 
     test('UnassignTaskUseCase delegates to repository unassignTask', () async {

@@ -648,6 +648,26 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 263/263 tests passed successfully! ✅)
   - Git commit: `feat(phase-35): implement delete task action, confirmation modal alert flow, and integration tests`
 
+---
+
+## Phase 36 — Users and Assignment
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 36.01 — Organization member provider (already built in Phase 32)
+  - [x] 36.02 — User picker (assignee dropdowns in Task Details, Create, Edit — Phases 32-34)
+  - [x] 36.03 — Current assignee (displayed in task details, pre-filled in edit form)
+  - [x] 36.04 — Assign user (`TaskNotifier.assignTask()` + `AssignTaskUseCase` — Phase 29)
+  - [x] 36.05 — Unassign user (`TaskNotifier.unassignTask()` + `UnassignTaskUseCase` — Phase 29)
+  - [x] 36.06 — Cross-org rejection (enforcement in `AssignTaskUseCase` + new unit test)
+  - [x] 36.07 — Assignment tests (happy-path assign/unassign + cross-org rejection test)
+- **Key Changes:**
+  - Added cross-org rejection unit test in [`test/domain/usecases/usecases_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/domain/usecases/usecases_test.dart) verifying `AuthorizationException` is thrown and `assignTask` is never called.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No issues found)
+  - `flutter test`: Exit code 0 (All 264/264 tests passed successfully! ✅)
+  - Git commit: `feat(phase-36): add cross-org assignment rejection unit test`
+
+
 
 
 
