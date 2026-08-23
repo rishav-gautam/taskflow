@@ -8,6 +8,7 @@ import '../../../core/utils/responsive.dart';
 import '../../../domain/entities/entities.dart';
 import '../../project/state/project_tasks_notifier.dart';
 import '../../project/state/project_tasks_state.dart';
+import '../../tasks/presentation/widgets/task_filter_sheet.dart';
 import 'widgets/project_header.dart';
 import 'widgets/project_task_tile.dart';
 import 'widgets/task_summary_strip.dart';
@@ -32,11 +33,42 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
   String? _projectError;
   bool _isAdmin = false;
   bool _isDeleting = false;
+  TaskFilter _filter = const TaskFilter.empty();
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _bootstrap());
+  }
+
+  Future<void> _openFilterSheet(BuildContext context) async {
+    final project = _project;
+    if (project == null) return;
+
+    List<User> members = [];
+    try {
+      members = await ref.read(getOrganizationMembersUseCaseProvider)(project.orgId);
+    } catch (_) {
+      // Non-fatal if members fail to load
+    }
+
+    if (!context.mounted) return;
+
+    final newFilter = await showModalBottomSheet<TaskFilter>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => TaskFilterSheet(
+        initialFilter: _filter,
+        members: members,
+      ),
+    );
+
+    if (newFilter != null && mounted) {
+      setState(() {
+        _filter = newFilter;
+      });
+    }
   }
 
   Future<void> _bootstrap() async {
@@ -424,6 +456,8 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
 
   Widget _buildTasksList(
       BuildContext context, List<Task> tasks, bool isDark) {
+    final filteredTasks = _filter.apply(tasks);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -438,7 +472,9 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${tasks.length} ${tasks.length == 1 ? 'task' : 'tasks'}',
+                _filter.isNotEmpty
+                    ? '${filteredTasks.length} of ${tasks.length} ${tasks.length == 1 ? 'task' : 'tasks'}'
+                    : '${tasks.length} ${tasks.length == 1 ? 'task' : 'tasks'}',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
@@ -446,35 +482,146 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                   color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted,
                 ),
               ),
-              TextButton.icon(
-                onPressed: () => context.push(
-                  '/projects/${widget.id}/tasks',
-                  extra: _project,
-                ),
-                icon: const Icon(Icons.filter_list_rounded, size: 16),
-                label: const Text(
-                  'View & Filter',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                ),
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_filter.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: TextButton(
+                        onPressed: () => setState(() => _filter = const TaskFilter.empty()),
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        child: const Text(
+                          'Clear',
+                          style: TextStyle(fontSize: 12, color: AppTheme.error, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ),
+                  TextButton.icon(
+                    key: const Key('project_filter_tasks_button'),
+                    onPressed: () => _openFilterSheet(context),
+                    icon: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        const Icon(Icons.filter_list_rounded, size: 16),
+                        if (_filter.isNotEmpty)
+                          Positioned(
+                            right: -2,
+                            top: -2,
+                            child: Container(
+                              width: 7,
+                              height: 7,
+                              decoration: const BoxDecoration(
+                                color: AppTheme.primary,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    label: Text(
+                      _filter.isNotEmpty ? 'Filtered' : 'Filter',
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                    ),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
         ),
-        ...tasks.map(
-          (task) => ProjectTaskTile(
-            key: ValueKey(task.id),
-            task: task,
-            isDark: isDark,
-            onTap: () =>
-                context.push('/projects/${widget.id}/tasks/${task.id}'),
+        if (_filter.isNotEmpty) _buildActiveFilterChips(context, isDark),
+        if (filteredTasks.isEmpty && tasks.isNotEmpty)
+          _buildNoMatchingTasksView(isDark)
+        else
+          ...filteredTasks.map(
+            (task) => ProjectTaskTile(
+              key: ValueKey(task.id),
+              task: task,
+              isDark: isDark,
+              onTap: () =>
+                  context.push('/projects/${widget.id}/tasks/${task.id}'),
+            ),
           ),
-        ),
       ],
+    );
+  }
+
+  Widget _buildActiveFilterChips(BuildContext context, bool isDark) {
+    final chips = <Widget>[];
+
+    if (_filter.status != null) {
+      chips.add(
+        Chip(
+          label: Text('Status: ${_filter.status!.name.toUpperCase()}', style: const TextStyle(fontSize: 11)),
+          deleteIcon: const Icon(Icons.close, size: 14),
+          onDeleted: () => setState(() => _filter = _filter.copyWith(clearStatus: true)),
+          visualDensity: VisualDensity.compact,
+        ),
+      );
+    }
+    if (_filter.priority != null) {
+      chips.add(
+        Chip(
+          label: Text('Priority: ${_filter.priority!.name.toUpperCase()}', style: const TextStyle(fontSize: 11)),
+          deleteIcon: const Icon(Icons.close, size: 14),
+          onDeleted: () => setState(() => _filter = _filter.copyWith(clearPriority: true)),
+          visualDensity: VisualDensity.compact,
+        ),
+      );
+    }
+    if (_filter.dueDateFrom != null || _filter.dueDateTo != null) {
+      chips.add(
+        Chip(
+          label: const Text('Due Date Range', style: TextStyle(fontSize: 11)),
+          deleteIcon: const Icon(Icons.close, size: 14),
+          onDeleted: () => setState(() => _filter = _filter.copyWith(clearDueDateFrom: true, clearDueDateTo: true)),
+          visualDensity: VisualDensity.compact,
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppTheme.spacingMd, vertical: 4),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 4,
+        children: chips,
+      ),
+    );
+  }
+
+  Widget _buildNoMatchingTasksView(bool isDark) {
+    return Padding(
+      padding: const EdgeInsets.all(AppTheme.spacingXl),
+      child: Center(
+        child: Column(
+          children: [
+            Icon(Icons.filter_alt_off_rounded, size: 36, color: isDark ? AppTheme.darkTextMuted : AppTheme.lightTextMuted),
+            const SizedBox(height: AppTheme.spacingSm),
+            Text(
+              'No tasks match active filters',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: isDark ? AppTheme.darkTextPrimary : AppTheme.lightTextPrimary,
+              ),
+            ),
+            const SizedBox(height: AppTheme.spacingMd),
+            OutlinedButton(
+              onPressed: () => setState(() => _filter = const TaskFilter.empty()),
+              child: const Text('Reset Filter'),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
