@@ -740,6 +740,31 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 288/288 tests passed successfully! ✅)
   - Git commit: `feat(phase-39): implement debug settings screen with scenario simulation, connectivity toggle, and tests`
 
+---
+
+## Phase 40 — Dashboard
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 40.01 — Dashboard state (`DashboardSummary` domain entity and `DashboardState` sealed class)
+  - [x] 40.02 — Project count (calculated across organization projects)
+  - [x] 40.03 — Task count (calculated across all organization tasks)
+  - [x] 40.04 — My task count (filtered by current authenticated user ID)
+  - [x] 40.05 — Completed task count (filtered by `TaskStatus.done`)
+  - [x] 40.06 — Overdue task count (filtered by `dueDate < today` and status != `done`)
+  - [x] 40.07 — Dashboard UI (`DashboardScreen` with metric cards, overdue alert, recent projects, assigned tasks, offline banner)
+  - [x] 40.08 — Dashboard refresh (`RefreshIndicator` and refresh button support)
+- **Key Changes:**
+  - Created [`dashboard_summary.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/dashboard/domain/dashboard_summary.dart).
+  - Created [`dashboard_state.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/dashboard/state/dashboard_state.dart) and [`dashboard_notifier.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/dashboard/state/dashboard_notifier.dart).
+  - Implemented [`dashboard_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/dashboard/presentation/dashboard_screen.dart).
+  - Registered `/dashboard` route in [`app_router.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/router/app_router.dart) and added dashboard navigation button in [`project_list_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/projects/presentation/project_list_page.dart).
+  - Added 7 unit and widget tests in [`dashboard_notifier_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/dashboard/state/dashboard_notifier_test.dart) and [`dashboard_screen_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/dashboard/presentation/dashboard_screen_test.dart).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (Clean, 0 errors)
+  - `flutter test`: Exit code 0 (All 295/295 tests passed successfully! ✅)
+  - Git commit: `feat(phase-40): implement workspace dashboard with metrics overview, overdue alerts, recent projects, and tests`
+
+
 
 
 

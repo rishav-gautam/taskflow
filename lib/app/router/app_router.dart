@@ -6,6 +6,7 @@ import '../../domain/entities/entities.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/state/auth_state.dart';
+import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/debug/presentation/debug_settings_screen.dart';
 import '../../features/project/presentation/project_details_screen.dart';
 import '../../features/projects/presentation/create_project_screen.dart';
@@ -135,6 +136,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/debug',
         builder: (context, state) => const DebugSettingsScreen(),
+      ),
+      GoRoute(
+        path: '/dashboard',
+        builder: (context, state) => const DashboardScreen(),
       ),
     ],
     redirect: (context, state) {

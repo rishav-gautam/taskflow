@@ -116,6 +116,13 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       ),
       actions: [
         IconButton(
+          key: const Key('dashboard_nav_button'),
+          icon: const Icon(Icons.dashboard_outlined),
+          color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
+          tooltip: 'Dashboard',
+          onPressed: () => context.push('/dashboard'),
+        ),
+        IconButton(
           key: const Key('debug_settings_button'),
           icon: const Icon(Icons.bug_report_outlined),
           color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
