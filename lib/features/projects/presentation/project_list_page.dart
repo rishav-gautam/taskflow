@@ -111,11 +111,16 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           ),
           if (_orgId != null)
             Text(
-              'Organisation · ${_orgId!}',
+              _orgId == 'org_a1b2c3'
+                  ? 'Nimbus Digital'
+                  : _orgId == 'org_d4e5f6'
+                      ? 'Harborlight Studios'
+                      : 'Organisation · ${_orgId!}',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: isDark
                         ? AppTheme.darkTextMuted
                         : AppTheme.lightTextMuted,
+                    fontWeight: FontWeight.w500,
                   ),
             ),
         ],
