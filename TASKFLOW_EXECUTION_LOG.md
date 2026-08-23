@@ -513,15 +513,40 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
 ---
 
 ## Phase 30 — Task List
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 30.01 — `TaskCard` (Renders title, priority color stripe, status badge, assignee avatar, and due date)
+  - [x] 30.02 — `TaskListPage` (Project-scoped task list layout at `/projects/:id/tasks` route)
+  - [x] 30.03 — Loading state (Displays a clean CircularProgressIndicator while bootstrapping the project details and tasks)
+  - [x] 30.04 — Empty state (Displays an illustration/icon and text when there are no tasks in the project)
+  - [x] 30.05 — Error state (Displays an error banner and Retry button when project load or task load fails)
+  - [x] 30.06 — Pull-to-refresh (Wired RefreshIndicator calling silent task list reload on pull down)
+  - [x] 30.07 — Widget tests (9 widget tests covering TaskCard rendering, TaskListPage project loading, error retries, empty boards, populating list, and detail navigation)
+- **Key Changes:**
+  - Created [`lib/features/tasks/presentation/widgets/task_card.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/tasks/presentation/widgets/task_card.dart) — customizable card widget mapping enums to UI elements.
+  - Created [`lib/features/tasks/presentation/task_list_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/tasks/presentation/task_list_page.dart) — Page widget supporting dynamic member resolution and filtering hooks.
+  - Added `/projects/:id/tasks` route and imported `TaskListPage` in [`lib/app/router/app_router.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/router/app_router.dart).
+  - Added `organizationMembersProvider` FutureProvider.family in [`lib/core/di/providers.dart`](file:///Users/rishavgautam/Documents/newPro/lib/core/di/providers.dart) to lookup and cache organization members.
+  - Added a "View & Filter" button in tasks list header in [`lib/features/project/presentation/project_details_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/project/presentation/project_details_screen.dart) for quick navigation.
+  - Created [`test/features/tasks/presentation/task_list_page_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/tasks/presentation/task_list_page_test.dart) — 9 widget tests.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (No compilation errors)
+  - `flutter test`: Exit code 0 (All 244/244 tests passed successfully! ✅)
+  - Git commit: `feat(phase-30): implement TaskCard and TaskListPage with custom DI provider, routing, and full integration tests`
+
+---
+
+## Phase 31 — Task Filter UI
 - **Status:** Pending Review / Ready to Start
 - **Micro-phases:**
-  - [ ] 30.01 — `TaskCard`
-  - [ ] 30.02 — `TaskListPage`
-  - [ ] 30.03 — Loading state
-  - [ ] 30.04 — Empty state
-  - [ ] 30.05 — Error state
-  - [ ] 30.06 — Pull-to-refresh
-  - [ ] 30.07 — Widget tests
+  - [ ] 31.01 — Status filter
+  - [ ] 31.02 — Priority filter
+  - [ ] 31.03 — Assignee filter
+  - [ ] 31.04 — Due-date range
+  - [ ] 31.05 — Combined filters
+  - [ ] 31.06 — Clear filters
+  - [ ] 31.07 — Filter UI tests
+
 
 
 
