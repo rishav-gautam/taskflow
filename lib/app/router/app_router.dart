@@ -9,6 +9,7 @@ import '../../features/auth/state/auth_state.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/debug/presentation/debug_settings_screen.dart';
 import '../../features/notifications/presentation/notification_list_screen.dart';
+import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/project/presentation/project_details_screen.dart';
 import '../../features/projects/presentation/create_project_screen.dart';
 import '../../features/projects/presentation/edit_project_screen.dart';
@@ -145,6 +146,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/notifications',
         builder: (context, state) => const NotificationListScreen(),
+      ),
+      GoRoute(
+        path: '/profile',
+        builder: (context, state) => const ProfileScreen(),
       ),
     ],
     redirect: (context, state) {

@@ -153,10 +153,11 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           },
         ),
         IconButton(
+          key: const Key('profile_nav_button'),
           icon: const Icon(Icons.person_outline_rounded),
           color: isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary,
           tooltip: 'Profile',
-          onPressed: () {},
+          onPressed: () => context.push('/profile'),
         ),
         const SizedBox(width: AppTheme.spacingXs),
       ],

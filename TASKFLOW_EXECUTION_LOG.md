@@ -790,6 +790,28 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 302/302 tests passed successfully! ✅)
   - Git commit: `feat(phase-41): implement notification system with user filtering, unread badge, task navigation, and tests`
 
+---
+
+## Phase 42 — Profile / Settings
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 42.01 — Profile page (Displays user name, email, active organization name/id, role badge, initials avatar)
+  - [x] 42.02 — Logout (Confirmation dialog and `authNotifierProvider.notifier.logout()` session destruction)
+  - [x] 42.03 — Debug settings entry (Direct quick navigation tile to `/debug`)
+  - [x] 42.04 — Theme setting (`ThemeModeNotifier`, `themeModeProvider`, SegmentedButton for System, Light, and Dark modes)
+- **Key Changes:**
+  - Created [`theme_mode_provider.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/theme/theme_mode_provider.dart) and connected `themeMode` in [`app.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/app.dart).
+  - Created [`user_profile.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/profile/domain/user_profile.dart).
+  - Created [`profile_state.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/profile/state/profile_state.dart) and [`profile_notifier.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/profile/state/profile_notifier.dart).
+  - Built [`profile_screen.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/profile/presentation/profile_screen.dart).
+  - Added `/profile` route in [`app_router.dart`](file:///Users/rishavgautam/Documents/newPro/lib/app/router/app_router.dart) and linked profile icon button in [`project_list_page.dart`](file:///Users/rishavgautam/Documents/newPro/lib/features/projects/presentation/project_list_page.dart).
+  - Added 8 unit and widget tests in [`profile_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/profile/profile_test.dart).
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (Clean, 0 errors)
+  - `flutter test`: Exit code 0 (All 310/310 tests passed successfully! ✅)
+  - Git commit: `feat(phase-42): implement profile and settings screen with theme mode selector, logout confirmation, and tests`
+
+
 
 
 
