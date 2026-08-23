@@ -902,6 +902,26 @@ This document tracks the step-by-step implementation of the TaskFlow Flutter app
   - `flutter test`: Exit code 0 (All 338/338 tests passed successfully! ✅)
   - Git commit: `feat(phase-46): implement UI polish with skeleton loaders, page transitions, and tests`
 
+---
+
+## Phase 47 — Auth Unit Tests
+- **Status:** Completed ✅
+- **Micro-phases:**
+  - [x] 47.01 — Login validation (Email regex and required password length)
+  - [x] 47.02 — Login repository (`login()` with valid/invalid credentials)
+  - [x] 47.03 — Session storage (Access/refresh tokens and user session metadata storage)
+  - [x] 47.04 — Token expiry (Check session handles active vs expired tokens)
+  - [x] 47.05 — Token refresh (Auto-renewal and refresh token expiration errors)
+  - [x] 47.06 — Logout (Session clearing and destruction)
+  - [x] 47.07 — Auth state (Complete `AuthNotifier` state machine transitions)
+- **Key Changes:**
+  - Created [`auth_unit_test.dart`](file:///Users/rishavgautam/Documents/newPro/test/features/auth/unit/auth_unit_test.dart) with 12 comprehensive unit tests covering all authentication subsystems.
+- **Verification Results:**
+  - `flutter analyze`: Exit code 0 (Clean, 0 errors)
+  - `flutter test`: Exit code 0 (All 350/350 tests passed successfully! ✅)
+  - Git commit: `feat(phase-47): implement auth unit tests covering validation, repositories, session, expiry, and state`
+
+
 
 
 
