@@ -6,6 +6,7 @@ import '../../../app/theme/app_theme.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/errors/error_mapper.dart';
 import '../../../core/utils/enum_ui_extensions.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../domain/entities/entities.dart';
 import '../../tasks/state/task_notifier.dart';
 
@@ -224,11 +225,13 @@ class _TaskDetailsScreenState extends ConsumerState<TaskDetailsScreen> {
       ),
       body: Stack(
         children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.all(AppTheme.spacingMd),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+          ResponsiveContainer(
+            maxWidth: 900,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(AppTheme.spacingMd),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                 // 32.03 — Task Title Card
                 Card(
                   elevation: 0,
@@ -501,6 +504,7 @@ class _TaskDetailsScreenState extends ConsumerState<TaskDetailsScreen> {
               ],
             ),
           ),
+        ),
           if (_isUpdating)
             Container(
               color: Colors.black.withValues(alpha: 0.15),

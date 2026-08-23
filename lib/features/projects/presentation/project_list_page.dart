@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/di/providers.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/offline_banner.dart';
 import '../../../domain/entities/entities.dart';
 import '../../notifications/state/notification_notifier.dart';
@@ -78,7 +79,10 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
               color: AppTheme.primary,
               backgroundColor: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
               onRefresh: _handleRefresh,
-              child: _buildBody(context, state, isDark),
+              child: ResponsiveContainer(
+                maxWidth: 1200,
+                child: _buildBody(context, state, isDark),
+              ),
             ),
           ),
         ],
@@ -365,17 +369,41 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         ),
 
         // Project cards.
-        SliverList.builder(
-          itemCount: projects.length,
-          itemBuilder: (context, index) {
-            final project = projects[index];
-            return ProjectCard(
-              key: ValueKey(project.id),
-              project: project,
-              onTap: () => context.go('/projects/${project.id}'),
-            );
-          },
-        ),
+        if (Responsive.isWide(context))
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: AppTheme.spacingMd),
+            sliver: SliverGrid(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: Responsive.gridCrossAxisCount(context, mobile: 1, tablet: 2, desktop: 3),
+                mainAxisExtent: 180,
+                crossAxisSpacing: AppTheme.spacingMd,
+                mainAxisSpacing: AppTheme.spacingMd,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final project = projects[index];
+                  return ProjectCard(
+                    key: ValueKey(project.id),
+                    project: project,
+                    onTap: () => context.go('/projects/${project.id}'),
+                  );
+                },
+                childCount: projects.length,
+              ),
+            ),
+          )
+        else
+          SliverList.builder(
+            itemCount: projects.length,
+            itemBuilder: (context, index) {
+              final project = projects[index];
+              return ProjectCard(
+                key: ValueKey(project.id),
+                project: project,
+                onTap: () => context.go('/projects/${project.id}'),
+              );
+            },
+          ),
 
         const SliverToBoxAdapter(
           child: SizedBox(height: AppTheme.spacingXl),

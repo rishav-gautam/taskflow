@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/theme_mode_provider.dart';
 import '../../../core/di/providers.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/offline_banner.dart';
 import '../../../domain/entities/enums.dart';
 import '../domain/user_profile.dart';
@@ -24,18 +25,21 @@ class ProfileScreen extends ConsumerWidget {
         title: const Text('Profile & Settings', style: TextStyle(fontWeight: FontWeight.w700)),
         elevation: 0,
       ),
-      body: Column(
-        children: [
-          const OfflineBanner(),
-          Expanded(
-            child: switch (state) {
-              ProfileStateInitial() || ProfileStateLoading() =>
-                const Center(child: CircularProgressIndicator()),
-              ProfileStateError(:final message) => _buildErrorView(context, ref, message, isDark),
-              ProfileStateSuccess(:final profile) => _buildContentView(context, ref, profile, isDark),
-            },
-          ),
-        ],
+      body: ResponsiveContainer(
+        maxWidth: 800,
+        child: Column(
+          children: [
+            const OfflineBanner(),
+            Expanded(
+              child: switch (state) {
+                ProfileStateInitial() || ProfileStateLoading() =>
+                  const Center(child: CircularProgressIndicator()),
+                ProfileStateError(:final message) => _buildErrorView(context, ref, message, isDark),
+                ProfileStateSuccess(:final profile) => _buildContentView(context, ref, profile, isDark),
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

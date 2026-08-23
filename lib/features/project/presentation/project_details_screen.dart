@@ -3,13 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/di/providers.dart';
+import '../../../core/errors/error_mapper.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../domain/entities/entities.dart';
 import '../../project/state/project_tasks_notifier.dart';
 import '../../project/state/project_tasks_state.dart';
 import 'widgets/project_header.dart';
-import 'widgets/task_summary_strip.dart';
 import 'widgets/project_task_tile.dart';
-import '../../../core/errors/error_mapper.dart';
+import 'widgets/task_summary_strip.dart';
 
 /// 24.01 — Project detail route.
 ///
@@ -86,7 +87,10 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
               ? _buildFullPageLoader()
               : _projectError != null
                   ? _buildProjectErrorView(context, isDark)
-                  : _buildContent(context, tasksState, isDark),
+                  : ResponsiveContainer(
+                      maxWidth: 1000,
+                      child: _buildContent(context, tasksState, isDark),
+                    ),
           if (_isDeleting)
             Container(
               color: Colors.black.withValues(alpha: 0.35),

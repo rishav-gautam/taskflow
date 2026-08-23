@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/errors/error_mapper.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/offline_banner.dart';
 import '../../../domain/entities/entities.dart';
 import '../state/task_list_state.dart';
@@ -187,60 +188,72 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          const OfflineBanner(),
-          Expanded(
-            child: membersAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (err, stack) => Center(
-                child: Text('Failed to load organization members: ${ErrorMapper.mapToUserMessage(err)}'),
-              ),
-              data: (_) {
-                return switch (taskState) {
-                  TaskListStateInitial() || TaskListStateLoading() => const Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                  TaskListStateError(:final message) => Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+      body: ResponsiveContainer(
+        maxWidth: 1100,
+        child: Column(
+          children: [
+            const OfflineBanner(),
+            Expanded(
+              child: membersAsync.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (err, stack) => Center(
+                  child: Text('Failed to load organization members: ${ErrorMapper.mapToUserMessage(err)}'),
+                ),
+                data: (_) {
+                  return switch (taskState) {
+                    TaskListStateInitial() || TaskListStateLoading() => const Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                    TaskListStateError(:final message) => Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('Failed to load tasks', style: Theme.of(context).textTheme.titleMedium),
+                            const SizedBox(height: 8),
+                            Text(message, style: TextStyle(color: Colors.red[400])),
+                            const SizedBox(height: 16),
+                            ElevatedButton(
+                              onPressed: _loadTasksAndMembers,
+                              child: const Text('Retry'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    TaskListStateEmpty() => const Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.assignment_outlined, size: 64, color: Colors.grey),
+                            SizedBox(height: 16),
+                            Text('No tasks yet'),
+                            SizedBox(height: 8),
+                            Text('Create your first task using the button below'),
+                          ],
+                        ),
+                      ),
+                    TaskListStateSuccess(:final tasks, :final filter) => Column(
                         children: [
-                          Text('Failed to load tasks', style: Theme.of(context).textTheme.titleMedium),
-                          const SizedBox(height: 8),
-                          Text(message, style: TextStyle(color: Colors.red[400])),
-                          const SizedBox(height: 16),
-                          ElevatedButton(
-                            onPressed: _loadTasksAndMembers,
-                            child: const Text('Retry'),
+                          _buildActiveFiltersBar(context, filter, membersMap),
+                          Expanded(
+                            child: _buildTaskListContent(context, tasks, filter, membersMap),
                           ),
                         ],
                       ),
-                    ),
-                  TaskListStateEmpty() => const Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                    TaskListStateRefreshing(:final tasks, :final filter) => Column(
                         children: [
-                          Icon(Icons.assignment_turned_in_outlined, size: 64, color: Colors.grey),
-                          SizedBox(height: 16),
-                          Text('No tasks yet'),
+                          const LinearProgressIndicator(),
+                          _buildActiveFiltersBar(context, filter, membersMap),
+                          Expanded(
+                            child: _buildTaskListContent(context, tasks, filter, membersMap),
+                          ),
                         ],
                       ),
-                    ),
-                  TaskListStateRefreshing(:final tasks, :final filter) ||
-                  TaskListStateSuccess(:final tasks, :final filter) =>
-                    Column(
-                      children: [
-                        _buildActiveFiltersBar(context, filter, membersMap),
-                        Expanded(
-                          child: _buildTaskListContent(context, tasks, filter, membersMap),
-                        ),
-                      ],
-                    ),
-                };
-              },
+                  };
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         key: const Key('add_task_fab'),
@@ -359,22 +372,46 @@ class _TaskListPageState extends ConsumerState<TaskListPage> {
 
     return RefreshIndicator(
       onRefresh: _onRefresh,
-      child: ListView.builder(
-        itemCount: filteredTasks.length,
-        itemBuilder: (context, index) {
-          final task = filteredTasks[index];
-          final assigneeName = task.assigneeId != null ? membersMap[task.assigneeId] : null;
+      child: Responsive.isWide(context)
+          ? GridView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: AppTheme.spacingMd, vertical: AppTheme.spacingSm),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: Responsive.gridCrossAxisCount(context, mobile: 1, tablet: 2, desktop: 2),
+                mainAxisExtent: 180,
+                crossAxisSpacing: AppTheme.spacingMd,
+                mainAxisSpacing: AppTheme.spacingSm,
+              ),
+              itemCount: filteredTasks.length,
+              itemBuilder: (context, index) {
+                final task = filteredTasks[index];
+                final assigneeName = task.assigneeId != null ? membersMap[task.assigneeId] : null;
 
-          return TaskCard(
-            key: ValueKey(task.id),
-            task: task,
-            assigneeName: assigneeName,
-            onTap: () {
-              context.go('/projects/${widget.projectId}/tasks/${task.id}');
-            },
-          );
-        },
-      ),
+                return TaskCard(
+                  key: ValueKey(task.id),
+                  task: task,
+                  assigneeName: assigneeName,
+                  onTap: () {
+                    context.go('/projects/${widget.projectId}/tasks/${task.id}');
+                  },
+                );
+              },
+            )
+          : ListView.builder(
+              itemCount: filteredTasks.length,
+              itemBuilder: (context, index) {
+                final task = filteredTasks[index];
+                final assigneeName = task.assigneeId != null ? membersMap[task.assigneeId] : null;
+
+                return TaskCard(
+                  key: ValueKey(task.id),
+                  task: task,
+                  assigneeName: assigneeName,
+                  onTap: () {
+                    context.go('/projects/${widget.projectId}/tasks/${task.id}');
+                  },
+                );
+              },
+            ),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/offline_banner.dart';
 import '../../../domain/entities/entities.dart';
 import '../../notifications/state/notification_notifier.dart';
@@ -59,19 +60,22 @@ class DashboardScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          const OfflineBanner(),
-          Expanded(
-            child: switch (state) {
-              DashboardStateInitial() || DashboardStateLoading() =>
-                const Center(child: CircularProgressIndicator()),
-              DashboardStateError(:final message) => _buildErrorView(context, ref, message, isDark),
-              DashboardStateSuccess(:final summary) => _buildContentView(context, ref, summary, isDark),
-              DashboardStateRefreshing(:final summary) => _buildContentView(context, ref, summary, isDark),
-            },
-          ),
-        ],
+      body: ResponsiveContainer(
+        maxWidth: 1100,
+        child: Column(
+          children: [
+            const OfflineBanner(),
+            Expanded(
+              child: switch (state) {
+                DashboardStateInitial() || DashboardStateLoading() =>
+                  const Center(child: CircularProgressIndicator()),
+                DashboardStateError(:final message) => _buildErrorView(context, ref, message, isDark),
+                DashboardStateSuccess(:final summary) => _buildContentView(context, ref, summary, isDark),
+                DashboardStateRefreshing(:final summary) => _buildContentView(context, ref, summary, isDark),
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
