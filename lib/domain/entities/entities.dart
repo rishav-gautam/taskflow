@@ -8,3 +8,5 @@ export 'project.dart';
 export 'task.dart';
 export 'comment.dart';
 export 'notification.dart';
+export 'task_filter.dart';
+
